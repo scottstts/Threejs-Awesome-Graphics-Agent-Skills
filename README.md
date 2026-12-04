@@ -11,15 +11,19 @@
 ![Example Library](assets/example_gallery.jpeg)
 ***Example gallery to visually inspect included examples***
 
-This is a Three.js agent skills pack for producing awesome graphics.
+This is a Three.js Awesome Graphics Agent Skills.
 
-It includes mesh design, lighting, PBR materials, textures, shaders, TSL/WebGPU, GLSL, post-processing, realism, stylization, particles, procedural visuals, color management, tone mapping, etc. Graphics excellence is the **main focus** of this skill pack, with sophisticated design aesthetics, philosophy, ergonomics, sensibility, taste. It brings the sophistication of good graphics and eliminates cheap hacks.
+It covers the entire rendering pipeline and 3D work procedure, including geometry design and quality gate, lighting, materials, textures, shaders, shadows and AO, post-processing, realism, stylization, particles, procedural visuals, color management, tone mapping, etc. Graphic excellence is the **main focus** of this skill pack, that means sophisticated design aesthetics, philosophy, ergonomics, sensibility, and taste.
 
-This is NOT a three.js API cheat sheet, it skips basic 3D production fundamentals and concepts (any decent LLM already has that internal knowledge) as well as three.js API technicalities (just look up docs or use existing API oriented agent skills). Fundamentally, you cannot just prompt the agent for "good graphics" and expect the agent to produce it. The agent needs to see the exact implementation of said good graphics. That's what this skill pack aims to provide, the **vocabulary** of sophisticated graphics implementations. It's a skill pack with an attached example library to teach the agent not just what to do but also exactly how to do it.
+What you need to know is: this skill pack skips 3D fundamentals and concepts (any LLM today has that internal knowledge) and three.js API technicalities (that's what docs are for). 
 
-This skill pack will be continuously updated as more three.js projects with awesome graphics emerge. I hope it can help everyone build awesome scenes and games with out-of-the-box sophisticated graphics, so you can focus on things like game logic and story.
+The frontier models are already very good at 3D design, but it takes good references, the ability to adhere to said references, iterations, inspections, and audits to achieve truly phenomenal graphics, which this skill pack teaches the agent.
 
-![One example: spectral ocean](assets/spectral_ocean.jpeg)
+In addition, it helps the agents if they can see the exact implementation examples of good graphics. That's another focus of this skill pack, the **vocabulary** of sophisticated graphics implementations. It's a skill pack with an attached example library to teach the agent not just what to do but also exactly how to do it.
+
+This skill pack will be continuously updated as more awesome three.js projects emerge. I hope it can help everyone build awesome scenes and games with out-of-the-box sophisticated graphics, so you can focus on things like game logic and story.
+
+![One example: spectral ocean](assets/photoreal_ocean.jpeg)
 ***E.g., A realistic ocean such as this would have taken hours if not days to create and finetune, now it's out of the box***
 
 ## Operating model
