@@ -14,7 +14,7 @@ export function createWindowRainMaterial({
   backgroundResolution = new THREE.Vector2(1920, 1080),
 } = {}) {
   if (!background) throw new Error("createWindowRainMaterial requires a background texture");
-  if (!fragmentShader) throw new Error("createWindowRainMaterial requires the copied rain fragment shader");
+  if (!fragmentShader) throw new Error("createWindowRainMaterial requires the rain fragment shader");
 
   return new THREE.ShaderMaterial({
     uniforms: {
@@ -44,11 +44,14 @@ export function updateWindowRainMaterial(material, {
   width,
   height,
   debugMode = "final",
+  blurIterations = 16,
+  blurIntensity = 0.5,
+  normalStrength = 0.5,
 } = {}) {
   material.uniforms.u_time.value = elapsed % 21600;
-  material.uniforms.u_resolution.value.set(width, height);
-  material.uniforms.u_blur_iterations.value = debugMode === "drops" ? 1 : 16;
-  material.uniforms.u_blur_intensity.value = debugMode === "drops" ? 0 : 0.5;
+  material.uniforms.u_resolution.value.set(Math.max(1, width), Math.max(1, height));
+  material.uniforms.u_blur_iterations.value = debugMode === "drops" ? 1 : THREE.MathUtils.clamp(Math.trunc(blurIterations) || 1, 1, 64);
+  material.uniforms.u_blur_intensity.value = debugMode === "drops" ? 0 : blurIntensity;
   material.uniforms.u_post_processing.value = debugMode !== "raw";
-  material.uniforms.u_normal.value = debugMode === "no-refraction" ? 0 : 0.5;
+  material.uniforms.u_normal.value = debugMode === "no-refraction" ? 0 : normalStrength;
 }

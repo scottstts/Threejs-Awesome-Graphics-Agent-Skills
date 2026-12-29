@@ -7,10 +7,6 @@ description: Author procedural planetary bodies in Three.js. Use for spherical t
 
 Build a planet as a coupled field system evaluated on a unit direction. The same geological causes must drive geometry, color, roughness, normal, atmosphere handoff, and distance filtering.
 
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
-
 ## Required build order
 
 1. Establish planet-space direction, radius, sea level, and world-unit scale.
@@ -23,11 +19,6 @@ when relevant and do NOT blindly skip them.
 8. Couple the material to atmosphere and lighting using the same planet transform.
 
 Read [references/planet-field-and-atmosphere-systems.md](references/planet-field-and-atmosphere-systems.md) for terrain, biome, gas-giant, material, altitude-LOD, and atmosphere-handoff mechanisms, including a known CPU/GPU field-parity failure mode.
-
-Read the [procedural planet surface implementation](examples/procedural-planet-surface/planet-system.js)
-and its [shared terrain field](examples/procedural-planet-surface/terrain-field.js)
-for undeformed sphere coordinates, shared CPU/GLSL terrain, coupled biome and
-material causes, derivative bump, and altitude-filtered detail.
 
 ## Non-negotiable constraints
 

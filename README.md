@@ -3,50 +3,51 @@
 [![GitHub stars](https://img.shields.io/github/stars/scottstts/Threejs-Awesome-Graphics-Agent-Skills?style=flat&logo=github)](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/stargazers)
 [![npm version](https://img.shields.io/npm/v/threejs-awesome-graphics-agent-skills?style=flat)](https://www.npmjs.com/package/threejs-awesome-graphics-agent-skills)
 [![npm downloads](https://img.shields.io/npm/dm/threejs-awesome-graphics-agent-skills?style=flat)](https://www.npmjs.com/package/threejs-awesome-graphics-agent-skills)
-![three.js](https://img.shields.io/badge/three.js-agent%20skills-blue?style=flat)
-![Codex](https://img.shields.io/badge/Codex-compatible-purple?style=flat)
-![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-orange?style=flat)
-![Cursor](https://img.shields.io/badge/Cursor-compatible-blue?style=flat)
 
 ![Example Library](assets/example_gallery.jpeg)
-***Example gallery to visually inspect included examples***
+***The example gallery lets you inspect each subject up close and in motion.***
 
-This is a Three.js Awesome Graphics Agent Skills.
+This skill pack helps agents build exceptional Three.js scenes and games. It covers the whole 3D workflow, from reading a reference and composing the first view to modeling, lighting, materials, animation, and rendering.
 
-It covers the entire rendering pipeline and 3D work procedure, including geometry design and quality gate, lighting, materials, textures, shaders, shadows and AO, post-processing, realism, stylization, particles, procedural visuals, color management, tone mapping, etc. Graphic excellence is the **main focus** of this skill pack, that means sophisticated design aesthetics, philosophy, ergonomics, sensibility, and taste.
+Frontier models are already good at 3D. The hard part is getting the details to work together. A room can look great from one camera and feel cramped at the entrance. A chair can look grounded while one foot floats above the floor.
 
-What you need to know is: this skill pack skips 3D fundamentals and concepts (any LLM today has that internal knowledge) and three.js API technicalities (that's what docs are for). 
-
-The frontier models are already very good at 3D design, but it takes good references, the ability to adhere to said references, iterations, inspections, and audits to achieve truly phenomenal graphics, which this skill pack teaches the agent.
-
-In addition, it helps the agents if they can see the exact implementation examples of good graphics. That's another focus of this skill pack, the **vocabulary** of sophisticated graphics implementations. It's a skill pack with an attached example library to teach the agent not just what to do but also exactly how to do it.
-
-This skill pack will be continuously updated as more awesome three.js projects emerge. I hope it can help everyone build awesome scenes and games with out-of-the-box sophisticated graphics, so you can focus on things like game logic and story.
+The skills give agents a process for catching those problems early, tools to measure what’s hard to see, and a library of examples worth studying or adapting. They assume the agent knows 3D fundamentals and can look up the Three.js API.
 
 ![One example: spectral ocean](assets/photoreal_ocean.jpeg)
-***E.g., A realistic ocean such as this would have taken hours if not days to create and finetune, now it's out of the box***
+***The spectral ocean example shows how waves, reflections, and foam work together across viewing distances.***
 
 ## Operating model
 
-Every graphics system is expected to expose:
+Use the router to find the smallest useful set of skills. Follow the workflow
+for the task. Bring in a tool when a decision can be measured, such as a
+mesh contact, a camera solve, sunlight on a receiver or a frame-time spike.
+Study a focused implementation when its code or visual result adds something
+the instructions alone cannot convey.
 
-- deterministic or reproducible inputs;
-- named controlling fields and perceptual parameters;
-- diagnostic outputs;
-- scale, distance, and temporal stability rules;
-- an intentional mechanism-backed quality or resolution tier when the system defines one;
-- a no-post baseline that still reads.
+For a walkable interior, check [sunlight on the focal area](skills/threejs-scene-composition/scripts/daylight.mjs)
+and [local light coverage](skills/threejs-lighting-and-gi/scripts/light-grid.mjs).
+For an assembly, check [geometry and contact](skills/threejs-procedural-geometry/references/geometry-quality-gates.md),
+[actuator reversals](skills/threejs-procedural-animation/scripts/stroke-plan.mjs)
+and [ground relief](skills/threejs-terrain-and-landscapes/scripts/contact-field.mjs).
+Compare [frame times](skills/threejs-rendering-performance/scripts/frame-stats.mjs)
+over the same route before and after each change.
+
+The gallery stages each subject independently. Its lighting, supporting
+scenery and controls make the mechanism legible while the reusable code
+stays with the owning skill.
 
 ## Skills
 
 | Skill | Expertise |
 | --- | --- |
+| `threejs-scene-composition` | Entrance and first-turn staging, focal hierarchy, daylight queries and circulation checks. |
+| `threejs-rendering-performance` | GPU pass attribution, frame statistics, warm-up, resource budgets and recovery tests. |
 | `threejs-skill-router` | Decompose a visual target into the smallest relevant expert systems. |
 | `threejs-reference-reading` | Decode visual references into physical identities, construction methods, light evidence, style-decides-method rules, misreading prevention, and open design. |
 | `threejs-camera-direction` | Pinhole camera solving and real-world scale cues, authored lenses and shots, chase/side/orbit rigs, body-relative frames, handoffs, pointer look, floating origins. |
 | `threejs-procedural-animation` | Analytic timelines, gravity turns, staging, rotating-frame docking, springs, quaternion alignment, debris motion. |
 | `threejs-procedural-fields` | Shared scalar/vector fields, frequency bands, domain warping, causal masks, procedural normals. |
-| `threejs-procedural-materials` | Simulated paper burning, luminescent jellyfish tissue and appendages, articulated luminescent butterfly scales and wing illumination; physical PBR albedo/metal/roughness ranges, scan measurement, TSL triplanar whiteout normals, derived maps for basecolor-only models; hybrid texture-backed PBR soil/moss with procedural displacement and masks, atlas filtering, specular AA, planetary materials, terrain wetness, deformable granular sand with mass-coupled grain shading, simulated tearable denim with implicit yarn mechanics and frayed fibres, lava/emissive surfaces, raytraced diamond/gem refraction, physics-based diffraction grating, dispersive glass transmission, softbody jelly materials with refractive caustics, frame PBR, per-instance dissolve. |
+| `threejs-procedural-materials` | Simulated paper burning, luminescent jellyfish tissue and appendages, articulated luminescent butterfly scales and wing illumination; physical PBR albedo/metal/roughness ranges, scan measurement, TSL triplanar whiteout normals, derived maps for basecolor-only models; hybrid texture-backed PBR soil/moss with procedural displacement and masks, atlas filtering, specular AA, planetary materials, terrain wetness, deformable granular sand with mass-coupled grain shading, simulated tearable denim with implicit yarn mechanics and frayed fibres, lava/emissive surfaces, raytraced diamond/gem refraction, physics-based diffraction grating, dispersive glass transmission, softbody jelly materials with refractive caustics, per-instance dissolve. |
 | `threejs-parallax-occlusion-mapping` | TSL height marching, clipped flat and curved silhouettes, inflated relief shells, self-shadowing, relief-aware shadow depth. |
 | `threejs-procedural-geometry` | Polygon modeling, loft/revolve/sweep/solidify/bevel, smooth-shading crease rules, pixel-footprint detail sizing, crafted assemblies, semantic joins, faceting/support/clearance/coplanar mesh and scene defect audits. |
 | `threejs-procedural-vegetation` | Growth hierarchies, multi-species botanical archetypes, surface-following ivy, stylized and GPU-computed grass, culled procedural flower field, area-conserving structural LOD, branch-ring geometry, foliage normals, solid-clearance pruning, rooted wind. |
@@ -55,13 +56,13 @@ Every graphics system is expected to expose:
 | `threejs-procedural-planets` | Spherical terrain, ridges, craters, biomes, procedural normals, altitude filtering. |
 | `threejs-spectral-ocean` | Validated FFT synthesis, 3-cause horizon-barcode immunity, slope-integrated sky and planar mirror reflections, Cox–Munk roughness hand-off, finite-volume ocean beach waves with wet sand and impact spray, breaking-wave volumetric life cycles, hybrid FFT/Gerstner water, stylized above/below optics, submerged Snell windows, total internal reflection, aquatic perspective, caustic god rays, spectral cascades, choppy derivatives, Jacobian foam, ocean shading. |
 | `threejs-water-optics` | Luminescent shallow-water river flow, foam and RGB caustics; photoreal shallow-water FFT optics, dispersive caustics and diffraction glare; shared analytic waves/normals, bounded pool heightfields, guard-band refraction, shadowed caustics, fountains, object ripples, refraction, absorption, reflection. |
-| `threejs-precipitation-surfaces` | Falling snow and rain coupled to accumulation, snow caps, wet puddles, ripple normals, splashes, and shared weather envelopes. |
+| `threejs-precipitation-surfaces` | Falling snow and rain coupled to accumulation, snow caps, wet asphalt, ripple normals, splash flipbooks, scheduled impacts, and shared weather envelopes. |
 | `threejs-atmosphere-aerial-perspective` | Shared Rayleigh/Mie atmosphere, built sky and sun aureole, shell/post handoff, depth-based scattering, veil auditing, world-space participating media (god rays, mist, fog banks). |
 | `threejs-volumetric-clouds` | Weather-shaped density, bounded raymarching, spherical-shell march planning, cloud lighting, amortisation safeguards, history, cloud shadows. |
 | `threejs-raymarched-space-effects` | Curved-ray and null-geodesic integration, black holes, accretion disks, traversable wormhole throats with transported observer frames, footprint-filtered lensed celestial spheres and star fields, bounded quality. |
 | `threejs-procedural-vfx` | Finite-footprint raymarched aurora curtains, uniform emissive-volume integration, filmic lens flare, WebGPU voxel fire and smoke, coupled fluid fields, mesh emitters, SDF collisions, reentry shells/wakes, sparks, dissolving debris, dense pools, HDR hierarchy. |
-| `threejs-temporal-surfaces` | Persistent touch history, frost composite, wet-window droplets, background refraction, and blur. |
-| `threejs-temporal-stability` | Whole-renderer frame-to-frame stability, MSAA and specular AA vs TAA, stochastic and amortised pass contracts, full-quality still paths, 15–20% guard bands, update-rate parity, motion bisection. |
+| `threejs-temporal-surfaces` | Persistent frost history, refractive window rain, normalized blur and wind-driven beads on moving panes. |
+| `threejs-temporal-stability` | Whole-renderer frame-to-frame stability, MSAA and specular AA vs TAA, stochastic and amortised pass contracts, full-quality still paths, measured guard bands, update-rate parity, motion bisection. |
 | `threejs-lighting-and-gi` | Single-sun alignment, physical clear-sky sun-to-sky ratios, sun-stripped HDRI fill, practical and emissive illumination, character lighting, GPU-baked irradiance probe grids (`LightProbeGrid`), planar and cube-probe reflections. |
 | `threejs-shadow-systems` | Stable cascades (`CSMShadowNode`) and cached clipmap shadows with tight depth-range bias, static vs dynamic update budgets, matte test-plane isolation, and invalidation. |
 | `threejs-screen-space-ambient-occlusion` | Native WebGPU/TSL `GTAONode` + `builtinAOContext` indirect-only AO, horizon-barcode masking and far fade, horizon sampling, bent normals, bilateral reconstruction. |
@@ -132,15 +133,7 @@ Inspect every included graphics example from one development surface:
 npm run dev
 ```
 
-The gallery is meant for visual inspection of each example included in the 
-skill pack. The skills only include the implementation and assets for the example itself 
-respectively, while scene setup, camera rig, supporting implementation, supporting assets are owned 
-by the gallery dev shim only.
-
-This split is intentional:
-
-- The agent using this skill only needs the implementation and the assets for the example itself
-- The gallery is for viewing purpose, the agent doesn't need to know that scene setup
-
-The gallery contract is documented in
+The overview uses the saved previews. Select a subject to inspect its live
+scene. Run `npm run test:rain:gpu` for the optional WebGL regressions.
+See the gallery contract in
 [`example-gallery/README.md`](example-gallery/README.md).

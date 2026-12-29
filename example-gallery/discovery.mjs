@@ -94,6 +94,9 @@ async function loadExample(projectRoot, candidate, origin) {
     .join("/");
   const skill = origin === "skill" ? candidate.segments[0] : null;
   const slug = candidate.segments.at(-1);
+  const thumbnail = skill && await isFile(path.join(projectRoot, "skills", skill, "examples", slug, "example-render.jpeg"))
+    ? `/skills/${skill}/examples/${slug}/example-render.jpeg`
+    : null;
   const id = origin === "skill" ? `${skill}/${slug}` : `fixture/${slug}`;
 
   const title = typeof metadata.title === "string" && metadata.title.trim()
@@ -109,6 +112,7 @@ async function loadExample(projectRoot, candidate, origin) {
     origin,
     skill,
     slug,
+    thumbnail,
     title,
     description:
       typeof metadata.description === "string" ? metadata.description : "",

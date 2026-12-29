@@ -48,7 +48,6 @@
 html,
 body {
   width: 100%;
-  min-width: 960px;
   height: 100%;
   margin: 0;
   overflow: hidden;
@@ -479,6 +478,26 @@ kbd {
   min-height: 0;
 }
 
+.single-view:has(.toolbar:not([hidden])) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+#toggle-controls {
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  margin-right: 12px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#toggle-controls:hover,
+#toggle-controls[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
 .toolbar {
   z-index: 2;
   flex-wrap: wrap;
@@ -548,6 +567,11 @@ kbd {
 
 /* A fixed viewport reads as a plate on an easel; a responsive one runs edge to
    edge with no rule doubling the surrounding frame. */
+.stage[data-fit="fixed"] {
+  overflow: auto;
+  place-items: safe center;
+}
+
 .stage[data-fit="fixed"] iframe {
   box-shadow: 0 0 0 1px var(--line);
 }
@@ -610,6 +634,10 @@ kbd {
 }
 
 #frame-metrics {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -911,4 +939,23 @@ kbd {
   .overview {
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   }
+}
+
+@media (max-width: 940px) {
+  .main-layout { grid-template-columns: minmax(0, 1fr); }
+  .catalog { display: none; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .topbar-actions, .search { min-width: 0; }
+  .brand { flex: none; }
+  .overview { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+  .toolbar { max-height: 32vh; overflow-y: auto; }
+  .toolbar select { max-width: 60vw; }
+}
+
+@media (max-width: 720px) {
+  .brand h1, .search kbd, #frame-size, .topbar-actions .button-icon { display: none; }
+  .topbar-actions { flex: 1; }
+  .search { flex: 1; }
+  .button { padding-inline: 8px; }
+  .overview { gap: 14px 10px; padding: 10px; }
 }

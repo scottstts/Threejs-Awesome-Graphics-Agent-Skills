@@ -66,7 +66,7 @@ void main() {
   color += weight.w * texture(inputBuffer, vec2(vCenterUv4)).rgb;
 
   // WORKAROUND: Avoid screen flashes if the input buffer contains NaN texels.
-  // See: https://github.com/takram-design-engineering/three-geospatial/issues/7
+
   if (any(isnan(color))) {
     gl_FragColor = vec4(vec3(0.0), 1.0);
     return;

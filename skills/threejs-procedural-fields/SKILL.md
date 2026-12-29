@@ -43,11 +43,6 @@ Read [references/field-stack-recipes.md](references/field-stack-recipes.md)
 before implementation. It records sphere, terrain, water, and
 structured-placement field contracts plus common parity defects.
 
-Read the
-[procedural planet surface](../threejs-procedural-planets/examples/procedural-planet-surface/planet-system.js)
-for a shared CPU/GLSL field bundle whose height, continents, climate, biomes,
-roughness, and normals remain independently inspectable.
-
 ## Non-negotiable rules
 
 - Independent noise per channel produces visual soup. Share structure.
@@ -57,6 +52,17 @@ roughness, and normals remain independently inspectable.
 - Do not displace geometry with frequencies the mesh cannot represent.
 - Keep categorical masks broad enough to avoid isolated “bubble” regions.
 - Parameter names must describe perception: `ridgeWidth`, `coastBlend`, `cavityDarkening`, not `noise3Amount`.
+
+## Agree on the sampling domain
+
+Give fields an explicit owner, units, origin, axis order, wrap, texel centre
+and reconstruction filter. At a known world position, compare raw values
+before thresholds on the CPU, in the shader and in a false-color view. Sample
+both sides of every tile boundary, rotated and mirrored instances, and one
+point at high minification. A linear texture lookup blends adjacent events.
+Read categorical IDs and event clocks by integer texel index. Interpolate
+distances and continuous masks, then threshold them. Keep placement randomness
+keyed to the stable cell so a culling or batching change cannot reshuffle it.
 
 ## Routing boundary
 

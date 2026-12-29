@@ -7,15 +7,15 @@ contains the reusable effect and exposes the GPU solver and pointer methods.
 
 ## Contents
 
-1. Coordinate and material contract
-2. Plain-weave texture construction
-3. Sheet state and constraint data
-4. Integration and contact order
-5. Cloth grabbing
-6. Reusable API contract
-7. Limits and observed failure patterns
-8. Diagnostics
-9. Failure diagnosis
+- Coordinate and material contract
+- Plain-weave texture construction
+- Sheet state and constraint data
+- Integration and contact order
+- Cloth grabbing
+- Reusable API contract
+- Limits and observed failure patterns
+- Diagnostics
+- Failure diagnosis
 
 ## Coordinate and material contract
 

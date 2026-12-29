@@ -74,10 +74,7 @@ crater-like: 3 octaves, pow(1 - noise, 3.2)
 This mismatch is an observed defect, not a recommended pattern. The material
 mixes only `8%` actual geometry displacement into shader macro height. A new
 implementation should share one deterministic field or validate CPU/GPU parity
-at fixed sphere directions. The `procedural-planet-surface` example under
-`$threejs-procedural-planets` demonstrates the shared-field form: one
-deterministic `sharedTerrain` stack evaluated identically for CPU displacement
-and GLSL shading.
+at fixed sphere directions. Compare height, slope and threshold masks independently at poles, seams and near the shoreline. A small height error near sea level can invert a whole biome.
 
 Derived climate causes in this field stack:
 

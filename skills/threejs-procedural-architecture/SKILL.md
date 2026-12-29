@@ -7,10 +7,6 @@ description: Build authored procedural buildings, architectural kits, and compos
 
 Separate design planning from mesh emission and construct architectural elements the way real masonry, stone, and timber are built. A building generator should produce an inspectable structural plan — with real wall thickness, through-openings, resolved junctions, and composed ornament — before emitting triangles.
 
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
-
 ## Required architecture
 
 ```text
@@ -28,12 +24,6 @@ Read [references/grammar-and-mesh-compiler.md](references/grammar-and-mesh-compi
 Read [references/architectural-construction-and-junctions.md](references/architectural-construction-and-junctions.md) for full-thickness walls with through-openings, curved-wall sweeps, classical orders, arches/vaults/domes, roofs/stairs, exact-contact versus safe-sinking junction rules, and the architectural junction catalogue.
 
 Read [references/ornament-and-relief-systems.md](references/ornament-and-relief-systems.md) for carved versus applied relief, complete ornament composition vocabulary (rinceau scrolls, mirrored scrolls, candelabra, cartouches, acanthus clusters, rhythmic friezes, strapwork, coffers, swags), motif geometry (Euler spirals, cupped leaves, rosettes), `max`-union height-field relief, and banned stand-ins.
-
-Read the
-[procedural financial tower compiler](examples/procedural-financial-tower/building-system.js)
-for seeded tier planning, semantic façade placement, reserved zones,
-material-slot BufferGeometry output, projected detail, and mechanism-specific
-diagnostics.
 
 Read the
 [sculpted castle keep compiler](examples/sculpted-castle/sculpted-castle.js)
@@ -64,6 +54,22 @@ The generated architecture must survive:
 - seed variation without broken bays, overlapping ownership, coplanar flicker, or floating ornament;
 - triangle and module-count reporting.
 
+## Prove the opening
+
+Keep a single record for the rough cut, reveal depth, clear opening, swing
+or slide, hardware and adjoining spaces. Generate jambs, collision, light
+spill and visibility from those dimensions. A doorway that reaches the floor
+is a boundary notch. An interior hole that merely touches the outline can
+leave a degenerate sill. Close the reveals through every finish layer.
+
+Test the leaf shut, cracked, half open and parked. Draw its swept edge
+including handles, the clear width and the actual traversable route.
+Recheck from both sides with one room hidden and with the light reversed.
+A second room can be visible through an intermediate doorway or a reflection
+even when the main frustum misses its walls.
+
 ## Routing boundary
+
+Use `$threejs-scene-composition` for spatial staging, first-turn views and circulation.
 
 Use `$threejs-procedural-geometry` for general hard-surface/vehicle modeling, reusable mesh-writer primitives, and whole-scene geometry audits (`geometry-quality-kit`). Use `$threejs-terrain-and-landscapes` for building-to-slope foundations, retaining walls, and distant city/horizon tiers. This skill owns building grammars, architectural construction patterns, junctions, composed ornament/relief, and building-plan compilation.

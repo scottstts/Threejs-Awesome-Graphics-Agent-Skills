@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Rendering Performance"
+  short_description: "Measure stalls, GPU cost, memory and first-use hitches"
+  default_prompt: "Use $threejs-rendering-performance to isolate a slow view, separate first-use compilation from steady GPU cost and verify a measured change at equal visual quality."

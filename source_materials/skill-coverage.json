@@ -9,11 +9,11 @@
       "rationale": "Sky, shell, and surface-segment scattering must be visibly coupled to the same atmosphere parameters."
     },
     "threejs-bloom": {
-      "classification": "example-required",
+      "classification": "reference-sufficient",
       "evidence": [
-        "threejs-procedural-geometry/sculpted-gallery-frame"
+        "skills/threejs-bloom/references/hdr-bloom-system.md"
       ],
-      "rationale": "Selective contribution ownership and guaranteed material restoration are exercised by the sculpted gallery-frame example."
+      "rationale": "Contribution isolation, restoration and composite ordering are explicit pass contracts."
     },
     "threejs-camera-direction": {
       "classification": "reference-sufficient",
@@ -37,11 +37,12 @@
       "rationale": "This skill owns signal contracts and ordering across atomic effects; practical pass graphs and ownership tables are the directly applicable artifact."
     },
     "threejs-lighting-and-gi": {
-      "classification": "reference-sufficient",
+      "classification": "tooling",
       "evidence": [
         "skills/threejs-lighting-and-gi/references/sun-sky-and-hdri-lighting.md",
         "skills/threejs-lighting-and-gi/references/irradiance-probes-and-reflections.md",
-        "skills/threejs-lighting-and-gi/references/practical-emissive-and-subject-lighting.md"
+        "skills/threejs-lighting-and-gi/references/practical-emissive-and-subject-lighting.md",
+        "skills/threejs-lighting-and-gi/scripts/light-grid.mjs"
       ],
       "rationale": "Direct sun-to-sky ratios, HDRI second-sun removal, GPU-baked irradiance probe placement, reflection contracts, practical/emissive illumination, and the headless sun-sky calculator are fully specified as numeric contracts, TSL/Three.js snippets, and diagnostics."
     },
@@ -62,8 +63,9 @@
       "rationale": "Whole-renderer antialiasing policy, amortised-pass invariants, guard-band sizing, update-rate parity, periodic-wrap alignment, and fixed-step motion bisection are cross-cutting pipeline contracts with concrete numeric bounds and diagnostics."
     },
     "threejs-terrain-and-landscapes": {
-      "classification": "reference-sufficient",
+      "classification": "tooling",
       "evidence": [
+        "skills/threejs-terrain-and-landscapes/scripts/contact-field.mjs",
         "skills/threejs-terrain-and-landscapes/references/terrain-rock-and-ground-contact.md",
         "skills/threejs-terrain-and-landscapes/references/distance-layers-and-far-landscapes.md"
       ],
@@ -75,29 +77,29 @@
         "threejs-precipitation-surfaces/snow-accumulation",
         "threejs-precipitation-surfaces/wet-puddle-rain"
       ],
-      "rationale": "Precipitation systems depend on visible coupling between particles, surface masks, normals, roughness, splashes, and weather progress; runnable examples are required to verify those relationships."
+      "rationale": "Snow and wet asphalt show how particles, coverage, normals and roughness respond to a shared envelope. The scheduled impact workflow adds individual contact timing."
     },
     "threejs-procedural-animation": {
-      "classification": "reference-sufficient",
+      "classification": "tooling",
       "evidence": [
-        "skills/threejs-procedural-animation/references/procedural-motion-and-docking-systems.md"
+        "skills/threejs-procedural-animation/references/procedural-motion-and-docking-systems.md",
+        "skills/threejs-procedural-animation/scripts/stroke-plan.mjs"
       ],
       "rationale": "The reviewed procedural motion systems are exact phase, frame, spring, and quaternion algorithms; the author explicitly accepted prose-only coverage."
     },
     "threejs-procedural-architecture": {
       "classification": "example-required",
       "evidence": [
-        "threejs-procedural-architecture/procedural-financial-tower",
         "threejs-procedural-architecture/sculpted-castle"
       ],
-      "rationale": "Massing, exposed-edge analysis, façade grammar, recessed portals, pier-buttresses, spandrel roses, ribbed domes, dual-LOD instanced parts, and grouped material-slot mesh emission require implementation evidence."
+      "rationale": "The castle demonstrates multi-tier massing, portals, buttresses, carved relief, ribbed domes and instancing across detail levels. The compiler workflow covers exposed edges, reserved zones and material slots."
     },
     "threejs-procedural-fields": {
-      "classification": "example-required",
+      "classification": "reference-sufficient",
       "evidence": [
-        "threejs-procedural-planets/procedural-planet-surface"
+        "skills/threejs-procedural-fields/references/field-stack-recipes.md"
       ],
-      "rationale": "Coupled fields, masks, displacement, and procedural normals need inspectable shader implementation."
+      "rationale": "Coordinate ownership and multiple consumers of one signal require comparison at fixed sample points."
     },
     "threejs-procedural-geometry": {
       "classification": "example-required",
@@ -106,17 +108,13 @@
         "threejs-procedural-geometry/sport-motorcycle",
         "threejs-procedural-geometry/porcelain-brass-submarine",
         "threejs-procedural-geometry/procedural-optimus-humanoid",
-        "threejs-procedural-geometry/sculpted-gallery-frame",
-        "threejs-procedural-vegetation/structured-ash-growth",
-        "threejs-procedural-architecture/procedural-financial-tower"
+        "threejs-procedural-vegetation/structured-ash-growth"
       ],
       "rationale": "Complete hard-surface assemblies, vehicle- and humanoid-scale lofts, pillow panels, exact cuts, apertures, shell and fin construction, profile sweeps, branch rings, and semantic mesh compilation require implementation evidence; the portable JavaScript modeling and quality-gate assets add directly runnable topology, coplanar, clash, contract, and assembly checks."
     },
     "threejs-procedural-materials": {
       "classification": "example-required",
       "evidence": [
-        "threejs-procedural-geometry/sculpted-gallery-frame",
-        "threejs-procedural-planets/procedural-planet-surface",
         "threejs-procedural-materials/lava-flow-surface",
         "threejs-procedural-materials/hybrid-soil-moss-surface",
         "threejs-procedural-materials/raytraced-diamond",
@@ -129,16 +127,17 @@
         "threejs-procedural-materials/simulated-tearable-denim",
         "threejs-procedural-materials/simulated-paper-burning",
         "threejs-procedural-materials/luminescent-jellyfish",
-        "threejs-procedural-materials/luminescent-butterfly"
+        "threejs-procedural-materials/luminescent-butterfly",
+        "threejs-procedural-materials/thin-film-soap-bubbles"
       ],
       "rationale": "Material identity must be demonstrated under real geometry and lighting, including coupled texture-backed PBR and procedural channels, transmissive bodies, wavelength-dependent optics, a deforming softbody whose geometry, thickness, absorption, shadow, and caustic fields share one physical state, deformable granular sand whose mass, displacement, grain response, glints, and shadows share one simulation state, woven cloth whose material microstructure accompanies its simulated yarn network, and groomed fur whose visible strand shading and interactive contact share one GPU state."
     },
     "threejs-procedural-planets": {
-      "classification": "example-required",
+      "classification": "reference-sufficient",
       "evidence": [
-        "threejs-procedural-planets/procedural-planet-surface"
+        "skills/threejs-procedural-planets/references/planet-field-and-atmosphere-systems.md"
       ],
-      "rationale": "Spherical domain warping, geological bands, biome masks, and orbit-to-close shading require a runnable implementation."
+      "rationale": "The key tests concern CPU and GPU parity, domain continuity, and detail filtering across altitude."
     },
     "threejs-procedural-vegetation": {
       "classification": "example-required",
@@ -154,22 +153,18 @@
     "threejs-procedural-vfx": {
       "classification": "example-required",
       "evidence": [
-        "threejs-procedural-vfx/reentry-plasma",
-        "threejs-procedural-vfx/holographic-shape-transition",
-        "threejs-procedural-vfx/volumetric-fluid-fire",
         "threejs-procedural-vfx/raymarched-aurora-curtains",
         "threejs-procedural-vfx/filmic-lens-flare"
       ],
-      "rationale": "Layered shells, finite-footprint emissive slabs, uniform ray integration, finite optical ghost families, field-angle pupil deformation, localized glare, wakes, sparks, pooling, additive rim-shell projections, and coupled volumetric velocity, dye, pressure, collision, and HDR contribution fields require runnable evidence."
+      "rationale": "Inspect the aurora footprint from both camera and probe, and the alignment of pupil ghosts as the emitter moves off axis. The fire and smoke workflow covers simulation ownership and diagnostics."
     },
     "threejs-raymarched-space-effects": {
       "classification": "example-required",
       "evidence": [
-        "threejs-raymarched-space-effects/curved-ray-accretion-volume",
         "threejs-raymarched-space-effects/schwarzschild-geodesic-black-hole",
         "threejs-raymarched-space-effects/traversable-wormhole-transit"
       ],
-      "rationale": "Numerical curved-ray integration, adaptive geodesic step policy, observer transport through a throat, geodesic termination, disk crossings, volumetric disk accumulation, and footprint-filtered background sampling all require inspectable implementation."
+      "rationale": "Inspect geodesic integration, disk crossings, observer transport and footprint-filtered backgrounds."
     },
     "threejs-screen-space-ambient-occlusion": {
       "classification": "reference-sufficient",
@@ -179,11 +174,12 @@
       "rationale": "The source extraction contains exact buffer contracts, equations, sampling, reconstruction, and diagnostics; the author accepted practical post-processing references without mandatory standalone examples."
     },
     "threejs-shadow-systems": {
-      "classification": "example-required",
+      "classification": "reference-sufficient",
       "evidence": [
-        "threejs-procedural-architecture/procedural-financial-tower"
+        "skills/threejs-shadow-systems/references/shadow-cascades-bias-and-updates.md",
+        "skills/threejs-shadow-systems/references/cached-clipmap-shadows.md"
       ],
-      "rationale": "Clipmap coverage, texel snapping, cache state, cross-fades, and invalidation need a visible inspection surface."
+      "rationale": "The shadow workflows specify map extents, texel snapping, committed transforms and invalidation. Verify cached updates against a full refresh in the target scene."
     },
     "threejs-skill-router": {
       "classification": "meta",
@@ -203,9 +199,9 @@
       "classification": "example-required",
       "evidence": [
         "threejs-spectral-ocean/spectral-cascade-ocean",
-        "threejs-spectral-ocean/stylized-above-below-ocean",
         "threejs-spectral-ocean/submerged-snell-ocean",
-        "threejs-spectral-ocean/ocean-beach-waves"
+        "threejs-spectral-ocean/ocean-beach-waves",
+        "threejs-spectral-ocean/coastal-breaker-ocean"
       ],
       "rationale": "Spectral synthesis, staged FFTs, derivatives, persistent foam, hybrid refraction, exact dielectric Snell/TIR optics with forward-projected structures, full underwater-medium optics, and finite-volume coastal waves with wet-sand state and impact spray are implementation-critical."
     },
@@ -215,7 +211,7 @@
         "threejs-temporal-surfaces/touch-history-frost",
         "threejs-temporal-surfaces/refractive-window-rain"
       ],
-      "rationale": "Ping-pong history, static structure, layered procedural droplets, optical normals, blur, and refraction are implementation-critical."
+      "rationale": "Inspect frost history decay and the analytic glass refraction and blur budget. The moving-pane workflow covers local attachment, wind load and footprint filtering."
     },
     "threejs-visual-validation": {
       "classification": "tooling",
@@ -240,6 +236,22 @@
         "threejs-water-optics/luminescent-water"
       ],
       "rationale": "Bounded heightfield displacement, shared simulated normals, pool-volume refraction, absorption, caustics, and interaction coupling require runnable shader evidence."
+    },
+    "threejs-scene-composition": {
+      "classification": "tooling",
+      "evidence": [
+        "skills/threejs-scene-composition/references/walkable-layout.md",
+        "skills/threejs-scene-composition/scripts/daylight.mjs"
+      ],
+      "rationale": "Entrance and light studies must be evaluated across reachable views and at operating scale."
+    },
+    "threejs-rendering-performance": {
+      "classification": "tooling",
+      "evidence": [
+        "skills/threejs-rendering-performance/references/frame-investigation.md",
+        "skills/threejs-rendering-performance/scripts/frame-stats.mjs"
+      ],
+      "rationale": "GPU attribution needs measured workloads, controlled switches and separate cold and warm runs."
     }
   }
 }

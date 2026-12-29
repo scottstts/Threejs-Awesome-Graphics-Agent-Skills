@@ -7,17 +7,20 @@ description: Route ambitious Three.js graphics work to the smallest expert skill
 
 Treat the model's Three.js knowledge and official documentation as prerequisites. Load only the expertise that changes the visual result.
 
-This pack goes beyond procedural guidance: its working examples and supporting
-assets contain much of its practical implementation value. When they are
-relevant, give them particular attention.
+Start from the decision blocking progress. For a known defect, load its
+owner directly. For broad work, revisit the route after the first blockout,
+motion test or measured bottleneck. Load a tool or example only for the
+specific mechanism it supplies.
 
 ## Route by the visual system being authored
 
 | Required result | Load |
 | --- | --- |
+| walkable rooms, entrance and first-turn framing, focal hierarchy, daylight reach, circulation, negative space, environmental storytelling, set dressing | `$threejs-scene-composition` |
+| GPU pass timing, CPU submission stalls, shader compilation, warm-up, first-use hitches, texture binding, pixel budgets, DPR, render target memory, device loss | `$threejs-rendering-performance` |
 | decoding a visual reference into physical element identities, construction methods, light evidence, style-decides-method rules, misreading prevention, open design for silent or off-frame areas | `$threejs-reference-reading` |
 | pinhole camera solving from image cues (FOV, pitch, roll, eye height, back-projected landmarks, real-world scale cues), level true-shaped layout, shot composition, chase/side/orbit rigs, camera handoffs, projection ownership, pointer look, floating origins | `$threejs-camera-direction` |
-| launch and docking timelines, procedural transform phases, springs, staging, rotating-frame alignment, debris motion | `$threejs-procedural-animation` |
+| planted gait, foot contacts, articulated mechanisms, launch and docking timelines, procedural transform phases, springs, staging, rotating-frame alignment, debris motion | `$threejs-procedural-animation` |
 | reusable scalar/vector fields, domain warping, causal masks, procedural normals | `$threejs-procedural-fields` |
 | simulated paper burning with coupled sheet combustion and pyro fluids, luminescent jellyfish with simulated appendages and layered tissue optics, luminescent butterflies with articulated scale glints and finite wing emitters, physical PBR albedo/metal/roughness ranges, scan measurement, TSL triplanar whiteout normals, multi-scale tiling breakup, derived shader maps for basecolor-only models, atlas-filtered blocks, planetary surfaces, hybrid texture-backed PBR soil/moss with procedural displacement and masks, ground and model moss accumulation, terrain wetness, deformable granular sand with mass-coupled grain shading, simulated tearable denim with implicit yarn mechanics and frayed fibres, woven cloth with GPU XPBD and yarn microstructure, simulated fur with interactive grooming and strand shading, lava/emissive surfaces, reflective wave-optical diffraction gratings, thin-film soap bubbles with Airy interference, raytraced diamond/gem refraction, dispersive glass transmission with internal reflection and volume absorption, deforming softbody jelly materials with XPBD mechanics and refractive caustics, authored frame PBR, specular AA | `$threejs-procedural-materials` |
 | height-field ray marching, silhouette-aware POM, curved relief shells, relief self-shadowing | `$threejs-parallax-occlusion-mapping` |
@@ -30,11 +33,11 @@ relevant, give them particular attention.
 | weather-driven raymarched clouds, spherical-shell march planning, amortisation safeguards, and cloud shadows | `$threejs-volumetric-clouds` |
 | FFT oceans, 3-cause horizon-barcode elimination, slope-integrated sky and planar mirror reflections, Cox-Munk roughness hand-off, coastal breaker transitions, breaking-wave volumetric life cycles, finite-volume shallow-water beach waves, signed-distance coastlines, shallow-water swash chains, wet sand, rock-impact spray, stylized above/below ocean optics, submerged Snell windows, total internal reflection, forward-refracted structures, pixel-footprint spectral LOD, aquatic perspective, caustic god rays, spectral cascades, choppy derivatives, Jacobian whitecaps | `$threejs-spectral-ocean` |
 | luminescent shallow-water rivers with coupled flow, bioluminescent excitation, advected foam and RGB caustics, photoreal shallow water with gravity-capillary FFT waves, dispersive caustics and diffraction glare, authored analytic waves, bounded heightfield pools, guard-band refraction, shadowed caustics, fountains, object ripples, differential-area caustics, ray-traced pool volume optics, shared normals, heuristic refraction, fallback absorption, crest foam | `$threejs-water-optics` |
-| falling snow, snow accumulation, model snow caps, wet asphalt puddles, procedural ripple normals, splash flipbooks, rain streaks, shared weather envelopes, surface wetness | `$threejs-precipitation-surfaces` |
+| falling snow, snow accumulation, model snow caps, scheduled rain impacts, wet asphalt puddles, procedural ripple normals, splash flipbooks, rain streaks, shared weather envelopes, surface wetness | `$threejs-precipitation-surfaces` |
 | curved-ray black holes, accretion disks, wormholes and throat transits, null-geodesic integration, lensed celestial spheres and star fields | `$threejs-raymarched-space-effects` |
-| filmic HDR lens-flare compositors, highlight-derived radial ghosts, field-angle pupil deformation, spectral pupil rings, localized glare and bloom, raymarched aurora curtains, finite-footprint emissive slabs, uniform volume integration, equirectangular radiance probes, WebGPU voxel fire and smoke, volumetric fluid fields, mesh-surface emitters, SDF fire collisions, ship-conforming reentry shells/wakes, particles, trails, plasma, shockwaves, sparks, dissolving debris, dense pools, holographic projections, Fresnel rim shells, scanline banding, HDR hierarchy | `$threejs-procedural-vfx` |
-| accumulated screen frost, touch clearing, wet-window rain, view-aligned droplet refraction and blur | `$threejs-temporal-surfaces` |
-| general frame-to-frame temporal stability, MSAA and specular AA versus TAA smear, stochastic and amortised pass contracts, full-quality still paths, 15-20% screen-space guard bands, update-rate parity, eliminating camera-following artifacts and wrap seams, motion bisection | `$threejs-temporal-stability` |
+| filmic HDR lens-flare compositors, highlight-derived radial ghosts, field-angle pupil deformation, spectral pupil rings, localized glare and bloom, raymarched aurora curtains, finite-footprint emissive slabs, uniform volume integration, equirectangular radiance probes, WebGPU voxel fire and smoke, volumetric fluid fields, mesh-surface emitters, SDF fire collisions, causal surface impacts, ship-conforming reentry shells/wakes, particles, trails, plasma, shockwaves, sparks, dissolving debris, dense pools, holographic projections, Fresnel rim shells, scanline banding, HDR hierarchy | `$threejs-procedural-vfx` |
+| accumulated screen frost, touch clearing, refractive window rain, wet-window rain, pane-local droplets, frost refraction and blur | `$threejs-temporal-surfaces` |
+| general frame-to-frame temporal stability, MSAA and specular AA versus TAA smear, stochastic and amortised pass contracts, full-quality still paths, screen-space guard bands, update-rate parity, eliminating camera-following artifacts and wrap seams, motion bisection | `$threejs-temporal-stability` |
 | single-sun alignment, physical clear-sky sun-to-sky ratios, sun-stripped HDRI fill, flat/overcast lighting diagnosis, practical and emissive fixtures lighting surroundings, character lighting, GPU-baked irradiance probe grids (LightProbeGrid GI), planar and cube-probe reflections | `$threejs-lighting-and-gi` |
 | stable large-world shadows, CSMShadowNode cascades, cached clipmaps, tight depth-range bias and peter-panning fixes, static versus dynamic caster update budgets, matte test-plane isolation | `$threejs-shadow-systems` |
 | GTAO, native WebGPU/TSL builtinAOContext indirect-only AO, horizon-barcode masking and far fade, bent normals, bilateral reconstruction | `$threejs-screen-space-ambient-occlusion` |
@@ -45,22 +48,18 @@ relevant, give them particular attention.
 
 ## Execution order
 
-For a new procedural or reference-driven scene:
-
-1. Define a visual contract — or load `$threejs-reference-reading` when building from a visual reference — to lock physical identities, construction methods, scale, style category, and frame budget.
-2. Load `$threejs-camera-direction` when solving lens/landmarks from a reference or authoring framing, rigs, or camera handoffs.
-3. Load the subject-generation skills (`$threejs-procedural-geometry`, `$threejs-procedural-architecture`, `$threejs-terrain-and-landscapes`, `$threejs-procedural-vegetation`, water/planets/VFX) and settle massing and junctions in **single-sided clay** before look work.
-4. Add `$threejs-procedural-animation` when object motion requires authored phases, moving frames, or spring convergence, and `$threejs-procedural-fields` when multiple channels share coherent structure.
-5. Add `$threejs-lighting-and-gi`, `$threejs-shadow-systems`, `$threejs-screen-space-ambient-occlusion`, and `$threejs-atmosphere-aerial-perspective` / `$threejs-volumetric-clouds` only after silhouette, clay proportions, and material masks read cleanly.
-6. Add `$threejs-image-pipeline` and only the atomic post skills actually needed (`$threejs-bloom`, `$threejs-exposure-color-grading`) last.
-7. Verify motion stability with `$threejs-temporal-stability` and close out with `$threejs-visual-validation` for deterministic, measured, per-layer evidence.
+1. Establish intent, constraints, reachable views and hardware. Decode supplied images with `$threejs-reference-reading` where needed.
+2. Stage the view sequence with `$threejs-scene-composition` and solve the lens with `$threejs-camera-direction`. Block scale, silhouettes, motion envelopes and light access together.
+3. Prove the highest-risk feature early. That may be a load-bearing contact, material response under a grazing light, an animated joint or an expensive nested view. Use the owning skill and a small representative build.
+4. Refine the geometry, material, lighting and motion together. Inspect single-sided clay and the lit view. Revisit framing after changes to mass or illumination.
+5. Establish image and history ownership before dependent passes. Measure cold and warm cost with `$threejs-rendering-performance`. Check motion with `$threejs-temporal-stability` and the complete route with `$threejs-visual-validation`.
 
 ## Routing constraints
 
 - Do not load a skill for API setup alone. Inspect the installed Three.js version and use official docs.
 - Do not route “make it beautiful” directly to post-processing. Find the missing authored system and fix every gap at its owning layer.
-- **Style decides method (anchor principle):** a stylized target alters shading, light, and grade, never geometry integrity or core physical representations; confine deliberate impossibilities so they survive orbit.
-- **Cost by redesign:** when a feature exceeds budget, bake static transport, apply structural LOD, or use stable amortisation with a full-quality path — never slash quality across the board or swap in banned proxies.
+- Preserve intentional stylization in geometry, motion, light and image treatment. Check structural coherence in the views the user can reach.
+- If a feature exceeds budget, isolate the cost first. Test baking, projected-size detail tiers or stable reuse on the same route with a full-quality comparison.
 - Prefer one strong, inspectable visual rule over several independent noise layers.
 - When adapting a supplied reference, preserve the mechanism that creates its character. Do not reduce it to a generic effect category.
 - Keep object-space, world-space, and screen-space systems separate unless the composition explicitly requires coupling.
@@ -68,10 +67,7 @@ For a new procedural or reference-driven scene:
 
 ## Acceptance gate
 
-A routed task is incomplete until the implementation exposes:
-
-- deterministic seed or reproducible inputs;
-- visual debug modes for its controlling fields;
-- parameters grouped by perceptual role;
-- an intentional mechanism-backed quality or resolution tier when the system defines one;
-- a no-post baseline that still reads.
+Use evidence proportionate to the request. Reproduce the failing input, inspect
+the owning system and recheck the finished result. For a full scene, include
+motion, reachable views, a useful layer isolation and representative cost.
+For a focused repair, test the failure and the nearest valid case.

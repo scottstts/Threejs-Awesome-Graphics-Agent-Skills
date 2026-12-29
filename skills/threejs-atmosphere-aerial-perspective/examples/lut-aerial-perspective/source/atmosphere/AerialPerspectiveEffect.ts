@@ -370,7 +370,7 @@ export class AerialPerspectiveEffect extends Effect {
       // Calculate interpolation alpha
       // Interpolation values are picked to match previous rough globe scales to
       // match the previous "camera height" approach for interpolation.
-      // See: https://github.com/takram-design-engineering/three-geospatial/pull/23
+
       uniforms.get('idealSphereAlpha').value = saturate(
         remap(projectedScale.y, 41.5, 13.8, 0, 1)
       )

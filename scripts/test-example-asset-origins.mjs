@@ -78,6 +78,13 @@ try {
       `gallery server should not serve source_materials/ assets; got HTTP ${response.status}`,
     );
   }
+  for (const example of examples) {
+    const path = `/skills/${example.skill}/examples/${example.slug}/example-render.jpeg`;
+    const preview = await fetch(new URL(path, url), { method: "HEAD" });
+    if (example.thumbnail !== path || !preview.ok || preview.headers.get("content-type") !== "image/jpeg") {
+      errors.push(`${example.id}: missing gallery preview or unexpected content type`);
+    }
+  }
   for (const example of examples.filter(example => example.threePackage)) {
     const documentResponse = await fetch(new URL(example.entry, url));
     const html = await documentResponse.text();

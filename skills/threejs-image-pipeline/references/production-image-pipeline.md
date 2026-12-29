@@ -67,13 +67,12 @@ opaque depth + normalView prePass
 ```
 
 - **Single tone-map invariant:** when `pipeline.outputColorTransform = true`, `outputNode` is scene-referred and tone mapping runs automatically after it. When adding display-referred grading or lens traits after tone mapping, set `pipeline.outputColorTransform = false` and call `renderOutput(...)` once.
-- **AA policy:** rely on `4x` MSAA on `scenePass`, specular AA in materials, and mipmapped/anisotropic textures (`$threejs-temporal-stability`). Keep TAA light or off; TAA without MSAA smears moving geometry.
-- **Guard bands (`15–20%` overscan):** whenever screen-space refraction, SSR, GTAO, or wide blurs read outside `[0, 1]`, render internal buffers `15–20%` wider/taller than the display viewport and crop at presentation, blending residual out-of-band rays toward the pixel's own UV or a local probe rather than clamping edge rows.
+- This graph uses 4× MSAA. Compare edge coverage, temporal stability and attachment cost for the target backend.
+- Measure lookup reach, include the filter radius and reserve overscan where justified. Check the crop and out-of-frame fallback with `$threejs-temporal-stability`.
 
 ## Selective gallery graph
 
-The gallery scene — the `sculpted-gallery-frame` example under
-`$threejs-procedural-geometry` — owns three composers:
+For independent glow radii on neon and chandeliers, split the graph into three composers.
 
 ```text
 neon selective bloom

@@ -13,7 +13,7 @@
   "debugModes": [
     { "value": "final", "label": "Final" },
     { "value": "drops", "label": "Unblurred Drops" },
-    { "value": "raw", "label": "Raw Color" },
+    { "value": "raw", "label": "No Color Shift" },
     { "value": "no-refraction", "label": "No Refraction" }
   ],
   "controls": ["pause", "timeScale", "dpr", "debugMode", "capture"]

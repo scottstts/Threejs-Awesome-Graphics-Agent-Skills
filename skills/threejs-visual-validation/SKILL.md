@@ -51,6 +51,26 @@ glow/barcode metrics, sub-pixel flicker sweeps, and cost-by-redesign rules.
 - temporal artifacts are judged from still images;
 - comparison thresholds ignore intentional stochastic pixels without stabilizing them.
 
+## Test the route and the lifecycle
+
+Record the entrance, first turn, approach, reverse view, a grazing junction
+and a worst-cost view. Add the exact cut, click or pose that changes the
+system. Preserve camera matrices, physical buffer sizes, time and render
+settings. Take matched clips with one dependency isolated. Include an
+unflattering reachable angle and inspect at final size and thumbnail scale.
+
+For cached shadows, nested views and LOD, compare the ordinary path to a
+forced-refresh or high-detail control at the same instant. Check changed
+pixels inside named regions and the first frame after a cut. Separately test
+cold start, hidden then visible, resize, failed initialization and teardown.
+Report backend, frame counts, incomplete checks and which claims remain visual.
+A counter or color statistic can locate a discrepancy. Judge staging,
+plausibility and readability in the actual moving image.
+
 ## Routing boundary
+
+Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls.
+
+Use `$threejs-scene-composition` for spatial staging, first-turn views and circulation.
 
 This skill evaluates an implementation and attributes gaps to owning layers; it does not supply rendering mechanisms. Use `$threejs-reference-reading` to decode a visual reference up front, `$threejs-temporal-stability` for motion-only bisection, and the owning subject/lighting/post skill to implement each fix.

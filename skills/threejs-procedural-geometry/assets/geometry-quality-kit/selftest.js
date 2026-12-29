@@ -1,5 +1,7 @@
 /** Run after copying this folder: `node selftest.js`. */
 import {
+  BoxGeometry,
+  PlaneGeometry,
   BufferAttribute,
   BufferGeometry,
   Group,
@@ -65,6 +67,7 @@ import {
   writeInto,
 } from "./procedural-mesh.js";
 import {
+  auditBearings,
   auditFaceting,
   auditGeometry,
   auditGroupClearance,
@@ -84,6 +87,7 @@ import {
   runGeometryContract,
 } from "./geometry-contract.js";
 import {
+  auditMotion,
   buildMergedAssembly,
   buildNamedAuditGroup,
   disposeHierarchy,
@@ -555,6 +559,8 @@ function triangleMesh(points, name = "triangle") {
 {
   const root = new Group();
   root.add(quad(0, false), quad(0.003, false));
+  check("scene audit: scaled tolerances are independent of obsolete plane cells",
+    auditGeometry(root, { angleRadians: .03, planeDistance: .03 }).counts.zfight === 1);
   check("scene audit: planeDistance option controls separation", auditGeometry(root, { clash: false }).zfight.length === 0 && auditGeometry(root, { clash: false, planeDistance: 0.004 }).zfight.length === 1);
   check("scene audit: overlapArea option controls reportable area", auditGeometry(root, { clash: false, planeDistance: 0.004, overlapArea: 2 }).zfight.length === 0);
   disposeHierarchy(root, true);
@@ -962,6 +968,12 @@ function triangleMesh(points, name = "triangle") {
   check("faceting: catches material.flatShading", flagged.has("column:flatShading-flag"), JSON.stringify(fReport.hits));
   check("faceting: passes smoothAngleForSegments(8)", !flagged.has("column:smooth-by-crease-rule"), JSON.stringify(fReport.hits));
   check("faceting: skips userData.faceted opt-out", !flagged.has("gem:intended-facets"), JSON.stringify(fReport.hits));
+  badMesh.geometry.deleteAttribute("normal");
+  goodMesh.geometry.setAttribute("normal", new BufferAttribute(new Float32Array(3), 3));
+  flatMatMesh.geometry.deleteAttribute("normal");
+  const missing = auditFaceting(root);
+  check("faceting: absent and short normals count as skipped", missing.summary.meshesChecked === 1 && missing.summary.skipped.meshes === 3);
+  check("faceting: flat shading is known without vertex normals", missing.hits.length === 1 && missing.hits[0].facetEdges === null);
   disposeHierarchy(root, true);
 }
 
@@ -991,6 +1003,102 @@ function triangleMesh(points, name = "triangle") {
   const cReport = auditGroupClearance(root, { between: ["plant", "solid"], seat: 0.01 });
   check("group clearance: catches plant piercing solid", cReport.hits.length === 1 && cReport.hits[0].meshes[0] === "branch:piercing", JSON.stringify(cReport.hits));
   disposeHierarchy(root, true);
+}
+
+{
+  for (const n of [1, 8]) {
+    const root = new Group();
+    const a = new Mesh(new BoxGeometry(.1,.1,.1,n,n,n));
+    const b = a.clone();
+    b.position.set(.051,.013,.017);
+    root.add(a,b);
+    check("clash survives subdivision " + n, auditGeometry(root).clash.length === 1);
+    disposeHierarchy(root,true);
+  }
+  const root = new Group();
+  const a = new Mesh(new PlaneGeometry());
+  const b = a.clone();
+  b.rotation.y = .001;
+  b.position.z = .0006;
+  root.add(a,b);
+  for (const x of [0,50,-10000]) {
+    root.position.x = x;
+    const r = auditGeometry(root, { top:0 });
+    check("plane overlap survives translation " + x, r.zfightTotalCm2 > 9999);
+    check("display cap retains failure " + x, !r.zfight.length && r.counts?.zfight === 1 && r.status === "fail");
+  }
+  const instances = new InstancedMesh(a.geometry,a.material,1);
+  const landscape = new Mesh(new PlaneGeometry(10000, 10000));
+  landscape.rotation.x = -Math.PI / 2;
+  landscape.userData.ground = true;
+  const post = new Mesh(new BoxGeometry(0.1, 1, 0.1));
+  post.position.y = .5;
+  const terrain = new Group().add(landscape,post);
+  check("large receiver retains support", auditSupport(terrain).hits.length === 0);
+  post.position.y += .1;
+  check("large receiver rejects hover", auditSupport(terrain).hits.length === 1);
+  disposeHierarchy(terrain,true);
+  const support = auditSupport(instances).summary;
+  check("disabled instances leave no phantom support", support.components === 0);
+  check("support reports uninspected instances", support.skipped?.instances === 1);
+  check("faceting reports uninspected instances", auditFaceting(instances).summary.skipped?.instances === 1);
+  check("clearance reports uninspected instances", auditGroupClearance(instances).summary.skipped?.instances === 1);
+  a.scale.x = -1;
+  b.rotation.y = 0;
+  b.position.z = 0;
+  check("a reflected draw still faces forward", auditGeometry(root).counts.zfight === 1);
+  disposeHierarchy(root,true);
+}
+
+{
+  const parts=[0,1,2,3].map(i=>({name:"foot"+i,slot:"oak",meshData:box(i,0,i===3?.003:0,i+.1,.1,.5)}));
+  const mat=new MeshBasicMaterial();
+  const root=buildMergedAssembly(parts,{oak:mat},{retainParts:true});
+  const geom=root.children[0].geometry;
+  check("merged part ID resolves name",root.userData.parts[geom.getAttribute("part").getX(36)].name==="foot1");
+  check("merged range is contiguous",geom.userData.partRanges[3].start===108);
+  const floor=new Mesh(new BoxGeometry(10,.2,10),mat);
+  floor.position.y=-.1;
+  floor.name="floor";
+  root.add(floor);
+  const options={feet:n=>n.includes("oak"),supports:n=>n.includes("floor")};
+  const r=auditBearings(root,options);
+  check("one short foot despite three seated", r.bearings.length===4 && r.hits.length===1 && Math.abs(r.hits[0].nearestGap-.003)<1e-5, JSON.stringify(r));
+  root.scale.x = -1;
+  const reflected = auditBearings(root, options);
+  check("mirrored feet keep bearing direction", reflected.hits.length === 1 && reflected.bearings.length === 4);
+  check("merged bearing resolves to the failing foot", r.hits[0].partName === "foot3");
+  root.scale.x = 1;
+  floor.position.y+=.004;
+  check("buried feet",auditBearings(root,options).hits.every(b=>b.penetration>.009));
+  check("missing selection is incomplete",auditBearings(root,{...options,feet:()=>false}).status==="incomplete");
+  disposeHierarchy(root,true);
+}
+{
+  const root=new Group();
+  const a=new Mesh(new BoxGeometry()), b=a.clone();
+  root.add(a,b);
+  b.position.set(-2,.13,.17);
+  const result=auditMotion({poses:[-2,.2,2],apply:x=>b.position.x=x,inspect:()=>auditGeometry(root,{strictContact:true}),
+    restore:()=>b.position.x=-2});
+  check("intermediate interference and restoration",result.failures.length===1 && result.failures[0].pose===.2 && b.position.x===-2);
+  b.position.set(1,0,0);
+  check("opposed bearing is informational",auditGeometry(root).opposed[0]?.areaCm2===10000);
+  b.scale.setScalar(.2);
+  b.position.set(0,0,0);
+  const inside=auditGroupClearance(root,{sampleStep:.01,maxPointsPerComp:4});
+  check("contained solid with sample cap",inside.hits.length===1 && inside.summary.capped>0 && inside.hits[0].depth>.39,JSON.stringify(inside));
+  disposeHierarchy(root,true);
+}
+{
+  const g=new BufferGeometry();
+  g.setAttribute("position",new BufferAttribute(new Float32Array([-1,0,0,1,0,0,0,1,0, 0,.3,-1,0,.3,1,0,.7,0]),3));
+  const m=new Mesh(g);
+  check("self crossing between open triangles",auditGeometry(m,{selfIntersections:true}).counts.selfIntersections===1);
+  disposeHierarchy(m,true);
+  const wedge=meshObj([[0,0,0],[1,0,0],[0,1,0],[0,0,.01]],[[0,1,2],[0,3,1]]);
+  const normal=toTriangles(smoothShade(wedge,100,"area")).normals;
+  check("large face dominates smooth bevel", Math.abs(normal[1])>.99,JSON.stringify(normal.slice(0,3)));
 }
 
 console.log(`${checks - failures}/${checks} checks passed`);

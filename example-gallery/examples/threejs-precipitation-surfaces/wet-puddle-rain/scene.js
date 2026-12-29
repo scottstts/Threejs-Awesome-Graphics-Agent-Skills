@@ -13,6 +13,25 @@ import {
   wetPuddleRainAssetPaths,
 } from "/skills/threejs-precipitation-surfaces/examples/wet-puddle-rain/rain-puddle-system.js";
 
+// The metre-wide display fades into the backdrop. Apply the same coverage
+// to airborne splashes at their point of contact.
+function coverage({ x, z }) {
+  return 1 - THREE.MathUtils.smoothstep(Math.hypot(x, z), 0.35, 0.5);
+}
+
+function displayMask(size = 256) {
+  const pixels = new Uint8Array(size * size * 4);
+  for (let i = 0; i < size * size; i++) {
+    const x = (i % size + 0.5) / size - 0.5;
+    const z = (Math.floor(i / size) + 0.5) / size - 0.5;
+    pixels[i * 4 + 1] = Math.round(255 * coverage({ x, z })); // alphaMap reads green
+  }
+  const map = new THREE.DataTexture(pixels, size, size);
+  map.minFilter = map.magFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+}
+
 async function loadTrashMaterial(resolveAsset) {
   const loader = new THREE.TextureLoader();
   const load = async (name, srgb = false) => {
@@ -58,11 +77,14 @@ export default {
   controls: {
     target: [0, 0, 0],
     minDistance: 0.25,
-    maxDistance: 4,
-    maxPolarAngle: Math.PI * 0.49,
+    maxDistance: 1.65,
+    minPolarAngle: Math.PI * 0.12,
+    maxPolarAngle: Math.PI * 0.44,
+    screenSpacePanning: false,
     enablePan: true,
   },
-  async setup({ renderer, scene, camera, resolveAsset }) {
+  async setup({ renderer, scene, camera, controls, resolveAsset }) {
+    controls.maxTargetRadius = 0.25;
     const hdr = await new RGBELoader().loadAsync(
       resolveAsset("assets/cyberpunk.hdr"),
     );
@@ -78,6 +100,7 @@ export default {
       paths: wetPuddleRainAssetPaths.road,
       anisotropy: renderer.capabilities.getMaxAnisotropy(),
     });
+    maps.alphaMap = displayMask();
     const puddleMaterial = createPuddleMaterial({ maps, rainProgress });
 
     const floorGroup = new THREE.Group();
@@ -108,14 +131,16 @@ export default {
     );
     splashTexture.colorSpace = THREE.SRGBColorSpace;
     const splashes = await createSplashSystem({
-      targetGroup: floorGroup,
+      targetGroup: floor,
+      coverage,
       texture: splashTexture,
       count: 1000,
       rainProgress,
     });
     scene.add(splashes.mesh);
 
-    let debugMode = "final";
+    const autoReset = renderer.info.autoReset;
+    renderer.info.autoReset = false;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.05, 0.0, 1.0));
@@ -123,17 +148,21 @@ export default {
 
     return {
       setDebugMode(mode) {
-        debugMode = mode;
+        renderer.domElement.style.filter = mode === "final" ? "contrast(1.2) saturate(1.1) brightness(1.1)" : "none";
         const value = rainPuddleDebugModes.get(mode) ?? 0;
         puddleMaterial.userData.rainUniforms.uDebugMode.value = value;
+        drops.mesh.visible = mode === "final";
+        splashes.mesh.visible = mode === "final" || mode === "splashes";
+        floor.visible = mode !== "splashes";
+        trash.visible = mode === "final";
         drops.setDebugMode(mode);
         splashes.setDebugMode(mode);
       },
       update({ delta, elapsed }) {
         rainProgress.value = Math.min(1, elapsed / 5);
-        puddleMaterial.userData.rainUniforms.uTime.value += delta;
-        drops.update({ camera, delta });
-        splashes.update({ camera, delta });
+        puddleMaterial.userData.rainUniforms.uTime.value = elapsed;
+        drops.update({ camera, delta, elapsed });
+        splashes.update({ camera, delta, elapsed });
       },
       metrics() {
         return {
@@ -147,13 +176,16 @@ export default {
         composer.setSize(width, height);
       },
       render({ state }) {
+        renderer.info.reset();
         if (state.debugMode === "final") composer.render();
         else renderer.render(scene, camera);
       },
       dispose() {
         drops.dispose();
         splashes.dispose();
+        for (const pass of composer.passes) pass.dispose?.();
         composer.dispose();
+        renderer.info.autoReset = autoReset;
         renderer.domElement.style.filter = previousFilter;
         floor.geometry.dispose();
         puddleMaterial.dispose();

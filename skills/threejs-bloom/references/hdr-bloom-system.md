@@ -67,8 +67,7 @@ For realistic daylight and interior scenes, treat whole-scene bloom as **optical
 
 ## Gallery selective ownership
 
-The `sculpted-gallery-frame` example under `$threejs-procedural-geometry` uses
-two separate selective bloom pipelines:
+Use separate selective passes when two emitter classes need different radii or thresholds.
 
 ```text
 neon layer -> neon UnrealBloomPass
@@ -90,8 +89,8 @@ explicit layer membership with material-level HDR/display behavior.
 
 ## Material substitution invariant
 
-For each selective pass, the gallery scene traverses visible meshes and
-replaces every non-member material with one shared black material.
+For each selective pass, traverse visible meshes and
+replace every non-member material with one shared black material.
 
 Required transaction:
 
@@ -176,6 +175,8 @@ it and the scene cannot afford multiple full renders. Validate that decision
 against the target scene’s measured cost and contribution masks.
 
 ## Diagnostics
+
+A failure confined to glow isolation belongs to contribution selection. Inspect the occluder depth and emissive mask before changing the final grade.
 
 Expose:
 

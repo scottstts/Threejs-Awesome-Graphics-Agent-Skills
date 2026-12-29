@@ -11,9 +11,9 @@ Use this reference for practical planet-space field, material, LOD, biome, giant
 5. Objective geometry/material mismatch
 6. Altitude-filtered detail
 7. Climate and biome causes
-8. Pelagia terrestrial path
-9. Astra rocky path
-10. Verdance rocky path
+8. Continents and oceans
+9. Cratered rocky surface
+10. Dusty volcanic surface
 11. Gas and ice giants
 12. Procedural bump and specular anti-aliasing
 13. Atmosphere handoff and limb clipping
@@ -26,7 +26,7 @@ At geometry construction, write the normalized pre-displacement direction into
 a dedicated attribute:
 
 ```ts
-surfaceDirection[i] = normalize(originalSpherePosition)
+surfaceDirection[i] = normalize(undeformedSpherePosition)
 ```
 
 Use that attribute for all shader geology:
@@ -92,8 +92,10 @@ topology.
 
 ## 3. Geometry LOD contract
 
-Build four complete sphere meshes and switch through `THREE.LOD` with `0.16`
-hysteresis.
+For whole-body views, choose transition distances from projected silhouette
+error at the intended lens and resolution. These four-tier starting points
+use `THREE.LOD` with 0.16 hysteresis. Approach and retreat across each
+threshold to check for visible jumps.
 
 Terrestrial:
 
@@ -170,9 +172,9 @@ This is a visual alignment correction, not true function parity.
 
 ## 5. Objective geometry/material mismatch
 
-The geometry path uses CPU value noise. The material path uses
-`mx_noise_float` with different frequencies, seed offsets, warp behavior, and
-body-specific fields.
+A common failure couples CPU value noise for geometry to `mx_noise_float`
+for shading. Even with the same seed, different noise bases, frequencies
+and warps yield different surfaces.
 
 Consequences:
 
@@ -183,22 +185,17 @@ biome altitude can disagree with actual displaced height
 LOD silhouette remains stable, but material causes are only approximately tied
 ```
 
-Mitigate this mismatch by:
+Use the same deterministic field, seed, warp and units for all relief
+resolved by the mesh. Alternatively, pass the actual displaced height as
+a vertex attribute and use it to classify altitude. Reserve shader-only
+noise for detail below the mesh spacing.
 
-- preserving `surfaceDirection`;
-- blending 8% actual displacement into material macro height;
-- reducing detail by camera altitude;
-- keeping geometric terrain amplitude modest.
-
-The target skill should improve this when possible:
-
-1. implement one shared deterministic field in CPU and shader forms;
-2. validate sampled parity at fixed directions;
-3. derive biome altitude from that shared field;
-4. reserve material-only detail for sub-mesh-scale normal/roughness variation.
-
-Do not treat this mismatch as evidence that independent geometry/material
-fields are ideal.
+Check fixed directions at the poles, longitude seam, ridges and coastlines.
+Compare CPU height with the decoded GPU height before grading. Report the
+worst error in metres and the number of land/water classification flips.
+Test each mesh level with the same probes. If discrepancies are concentrated
+at a transition, inspect interpolation and frequency filtering before
+changing the biome thresholds.
 
 ## 6. Altitude-filtered detail
 
@@ -217,8 +214,8 @@ near = max(radius * 0.022, 6.5 world units)
 mid  = max(radius * 0.11, 24 world units)
 far  = max(radius * 0.50, 140 world units)
 
-nearWeight = 1 - smoothstep(near, mid, altitude)
-farWeight = smoothstep(mid, far, altitude)
+nearWeight = 1 - smoothstep(near, mid, detailAltitude)
+farWeight = smoothstep(mid, far, detailAltitude)
 midWeight = saturate(1 - nearWeight - farWeight)
 ```
 
@@ -265,9 +262,9 @@ rock: slope + ridges + inverse humidity + jitter magnitude
 The body-specific paths expand these causes rather than switching to arbitrary
 color noise.
 
-## 8. Pelagia terrestrial path
+## 8. Continents and oceans
 
-Pelagia’s definition:
+Illustrative body parameters, with terrain amplitude expressed as a fraction of radius.
 
 ```text
 radius 12000 km
@@ -286,7 +283,7 @@ coast jitter: 0.0024
 coast micro-jitter: 0.0085
 ```
 
-The implementation keeps two coast widths:
+Use separate widths in the normalized coast field for color and water classification.
 
 ```text
 visual color edge:
@@ -314,9 +311,9 @@ Terrain causes include:
 This path is useful because land color, roughness, normal, snow, wetness, and
 water identity share causes.
 
-## 9. Astra rocky path
+## 9. Cratered rocky surface
 
-Astra’s definition:
+Illustrative body parameters, with terrain amplitude expressed as a fraction of radius.
 
 ```text
 radius 5600 km
@@ -345,9 +342,9 @@ field-shaped rather than explicit geodesic crater stamps. Treat it as a
 multi-scale material-causality pattern, not as a final crater geometry
 algorithm.
 
-## 10. Verdance rocky path
+## 10. Dusty volcanic surface
 
-Verdance’s definition:
+Illustrative body parameters, with terrain amplitude expressed as a fraction of radius.
 
 ```text
 radius 13600 km
@@ -455,8 +452,10 @@ minimum world-space fade range
 camera detail altitude
 ```
 
-Pelagia and Verdance disable the clip beyond about `10000 km` altitude with a
-`1200 km` fade range.
+For the terrestrial and dusty presets above, a 1,200 km transition near
+10,000 km altitude illustrates a gradual handoff. Check the limb at the
+actual output resolution. Keep visible ridges outside the base sphere when
+they own the silhouette.
 
 Atmosphere rendering uses one model across shell and post paths, with
 front/back shell opacity blended as the camera crosses the atmosphere. Preserve

@@ -1,16 +1,12 @@
 ---
 name: threejs-precipitation-surfaces
-description: Build coupled precipitation and affected surfaces in Three.js. Use for falling snow, snow accumulation, model snow caps, wet asphalt puddles, procedural ripple normals, splash flipbooks, rain streaks, shared weather envelopes, and surface wetness or coverage transitions.
+description: Build coupled precipitation and affected surfaces in Three.js. Use for falling snow, snow accumulation, model snow caps, wet asphalt puddles, procedural ripple normals, splash flipbooks, scheduled rain impacts, rain streaks, shared weather envelopes, and surface wetness or coverage transitions.
 ---
 
 # Precipitation Surfaces
 
 Treat weather as a coupled event, particle, and surface-response system. Do not
 add rain or snow particles that are visually disconnected from the ground.
-
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
 
 ## Build order
 
@@ -25,8 +21,7 @@ weather envelope
 
 Read [references/precipitation-surface-systems.md](references/precipitation-surface-systems.md)
 for snow accumulation, object capping, wrapped precipitation volumes, wet
-puddle masks, procedural ripple normals, splash placement, debug outputs, and
-licensing boundaries.
+puddle masks, procedural ripple normals, splash placement, and diagnostics.
 
 Read the
 [snow accumulation implementation](examples/snow-accumulation/snow-system.js)
@@ -34,14 +29,14 @@ for camera-wrapped snowfall, shared wind/time uniforms, world-space snow masks,
 single-source snow height and normals, model snow capping, and optional ice
 surface composition.
 
-Read the
-[wet puddle rain implementation](examples/wet-puddle-rain/rain-puddle-system.js)
-for rain-progress wetness, asphalt puddle masks, procedural ripple normals,
-instanced rain streaks, upward-surface splash sampling, and flipbook splashes.
-This example includes GPL-licensed source material;
-preserve its license boundary when copying or publishing it.
+Use [wet puddle rain](examples/wet-puddle-rain/rain-puddle-system.js)
+(GPL-3.0) for staged asphalt wetting, instanced streaks, ripple slopes and
+surface-weighted splash flipbooks. Its layers share weather progress.
+Where individual impacts can be followed, use the
+[scheduled impacts workflow](references/precipitation-surface-systems.md#scheduled-impacts)
+to synchronize flight and ring position, phase and visibility.
 
-## Required controls
+## Controls to expose for the active systems
 
 - precipitation density and speed;
 - wind direction and strength;
@@ -59,14 +54,13 @@ preserve its license boundary when copying or publishing it.
 - model snow sticks to vertical faces without an upward-facing filter;
 - puddles only lower roughness without a mask, normal response, or ripples;
 - splashes appear on downward or hidden faces;
-- rain streaks allocate per drop or fail to wrap around the camera;
-- temporal wetness is faked with unrelated time noise;
-- the license boundary for GPL-derived rain code is removed or obscured.
+- streaks rebuild geometry per frame or expose the edge of a moving rain volume;
+- temporal wetness is faked with unrelated time noise.
 
 ## Routing boundary
 
 Use `$threejs-terrain-and-landscapes` for static landform snow distribution, rock/cliff strata, dunes, and ground foundations without active falling weather particles. Use `$threejs-water-optics` for bounded pool simulation, caustics, Fresnel,
 refraction, and Beer-Lambert water volumes. Use `$threejs-procedural-vfx` for
 general sparks, plasma, trails, and non-weather particles. Use
-`$threejs-temporal-surfaces` for screen-space touch history or frost clearing.
+`$threejs-temporal-surfaces` for rain adhering to glazing, touch history or frost clearing.
 This skill owns precipitation events and the surfaces they visibly alter.

@@ -42,12 +42,6 @@ wake right = cross(up, forward)
 wake origin = hull support point along fall direction
 ```
 
-The `reentry-plasma` example demonstrates the same grammar standalone: closed
-layered wake shells with authored per-shell configs, flow-axis deformation,
-advected filament fields, and opacity shaping, without requiring a host ship
-mesh. Its shell constants are its own contract; read the example for exact
-values.
-
 ## Reentry shell shading
 
 The shell mask uses actual flow-facing geometry:
@@ -176,19 +170,16 @@ the moved instance.
 
 ## Holographic projection shells
 
-A projected hologram is a rim effect, not a surface effect. The
-`holographic-shape-transition` example implements this tier: one shell pass per
-shape, front faces only, `AdditiveBlending`, `depthWrite: false`, `transparent:
-true`. Additive composition is order independent, so no sorting or depth prepass
-is required, and disabling depth write is what stops the shell from reading as a
-solid body.
+For a projected rim, use front faces, additive blending, depth testing and
+no depth writes. Opaque foreground shapes should occlude the rim. Separate
+transparent occluders need an explicit ordering or depth policy.
 
 Three terms build the response, in this order:
 
 ```text
 density  = mix(0.25, pow(mod((worldY - t*0.2) * 20.0, 1.0), 3.0), bandKeep)
 fresnel  = pow(1.0 - abs(dot(N, V)), 2.0)
-falloff  = smoothstep(0.8, 0.0, fresnel)
+falloff  = 1.0 - smoothstep(0.0, 0.8, fresnel)
 alpha    = (density * fresnel + fresnel * 1.25) * falloff
 ```
 
@@ -203,15 +194,15 @@ Scanline phase is world height, so the bands belong to the world and a rotating
 shape turns inside them. The band field has no mip chain, so filter it by
 footprint: measure periods crossed per pixel with `fwidth` on the cycle
 coordinate and fade to the band's own mean, which for `pow(fract(x), 3.0)` is
-exactly `0.25`. Fade the keep out between two samples per period and one
-(`smoothstep(0.25, 0.5, footprint)`). Fading a radiance band to zero instead
+exactly `0.25`. Fade the keep out between four samples per period and two
+(`bandKeep = 1.0 - smoothstep(0.25, 0.5, footprint)`). Fading a radiance band to zero instead
 makes a receding projection lose brightness with distance, which is a different
 defect from the aliasing being fixed.
 
 Vertex glitch is a gated band, not noise on everything:
 
 ```text
-glitchTime = time - worldY
+gt         = time - worldY
 gate       = smoothstep(0.5, 1.0, (sin(gt)*sin(gt*3.45) + sin(gt*8.76)) / 3.0)
 offsetXZ  += (random(worldXZ + time) - 0.5) * gate * 2.0
 ```
@@ -224,13 +215,13 @@ Handover between shapes is a shared sweep plus complementary discards. One
 normalised range spans the union of every shape's bounding box:
 
 ```text
-minY = min(all boundingBox.min.y) + positionY - 0.1
-maxY = max(all boundingBox.max.y) + positionY + 0.1
+minY = min(world-space corners across all poses, Y) - margin
+maxY = max(world-space corners across all poses, Y) + margin
 n    = (worldY - minY) / (maxY - minY)
 
 discard if index is neither current nor next
 discard if index == current && n < progress
-discard if index == next    && n > progress
+discard if index == next    && n >= progress
 ```
 
 The range must be the union, never per shape: a per-shape range normalises two

@@ -4,16 +4,16 @@ Use this reference when a procedural architectural generator must retain deliber
 
 ## Contents
 
-1. Compilation boundary
-2. Mass grammar
-3. Compound footprints
-4. Placement grammar
-5. Module compilation
-6. Material-slot writer
-7. Structural closure
-8. Assertions and limitations
-9. Adaptation workflow
-10. Diagnostics
+- 1. Preserve the compilation boundary
+- 2. Use dimensional constants as grammar anchors
+- 3. Decompose compound footprints into rectangles
+- 4. Compile façade roles separately
+- 5. Compile modules in local frames
+- 6. Preserve material-slot ownership
+- 7. Close the mass independently
+- 8. Preserve exact assertions and limitations
+- 9. Adapt in this order
+- 10. Required diagnostics
 
 ## 1. Preserve the compilation boundary
 
@@ -53,7 +53,9 @@ without changing mass grammar.
 
 ## 2. Use dimensional constants as grammar anchors
 
-The dimensional contract fixes:
+Choose a bay and storey scale from the intended building. The following
+worked dimensions describe a multistorey masonry façade. The names in the
+pseudocode describe planning stages and data structures.
 
 ```text
 BAY_WIDTH = 3.2 m
@@ -88,7 +90,8 @@ Randomness adjusts shaft floor splits, setback progression, directional
 insets, crown inset, and twin-tower narrowing. It does not choose arbitrary
 boxes.
 
-Every upper span retains at least four bays:
+In this layout, reserve four bays for the minimum upper span. Derive a
+different minimum when the core or corner modules need more room.
 
 ```text
 clampedSpan(span, inset) = max(4 * BAY_WIDTH, span - 2 * inset)
@@ -96,20 +99,13 @@ clampedSpan(span, inset) = max(4 * BAY_WIDTH, span - 2 * inset)
 
 Without that invariant, upper tiers collapse into non-architectural slivers.
 
-### Exact mass patterns
+### Mass patterns
 
-The mass grammar supports:
-
-```text
-single tower
-outer ring / free court
-twin towers with optional skybridge
-```
-
-`classic-bank` keeps one shaft slice. `corner-hq` usually creates two. The
-setback-tower path creates three when floor count permits.
-
-Twin towers derive:
+Start with one shaft, a courtyard ring or a pair of towers. Divide a tall
+shaft into setback tiers only when each can retain a complete floor rhythm.
+For a pair, check that the gap plus two minimum spans fits the available
+width before using these dimensions. Otherwise reduce the bay count or
+choose a single shaft.
 
 ```text
 gap = max(2.2 bays, 18% full width)
@@ -118,7 +114,7 @@ towerDepth = 82% full depth
 towerOffset = gap / 2 + towerWidth / 2
 ```
 
-The optional bridge is a real `BuildingTier`:
+Represent an optional bridge as a `BuildingTier` so it participates in the same edge and soffit tests.
 
 ```text
 y = podiumHeight + clampedBridgeFloor * FLOOR_HEIGHT
@@ -153,8 +149,8 @@ courtyard block:
 The free-court path clamps the inner court so every bar retains at least
 `1.8 * BAY_WIDTH`, then applies bounded X/Z offsets.
 
-Do not union the pieces before façade planning. The implementation keeps pieces and
-computes exposed intervals per rectangle.
+Retain each rectangle's identity through façade planning so the final
+exposed intervals can still be traced to their owner.
 
 ### Exposed-edge subtraction
 
@@ -185,10 +181,10 @@ type FacadeEdge = {
 This prevents façades on shared walls between courtyard bars and compound
 wings. Use interval subtraction, not center-point tests.
 
-Observed limitation: the implementation marks both endpoints as inner
-corners whenever a surviving segment is shorter than the original side. It
-does not preserve which endpoint was clipped. Derive endpoint flags from the
-subtraction result if corner semantics matter.
+Track which end each blocker clips. Shortening a side at one end must
+leave the opposite corner intact. A blocker in the middle creates two
+segments with independent endpoints. Classify each junction from the
+adjoining faces before placing corner trim.
 
 ## 4. Compile façade roles separately
 
@@ -238,7 +234,7 @@ back:
   security doors elsewhere
 
 sides:
-  service-bank loading docks
+  loading docks on designated service frontages
   service doors at edges
   lobby windows elsewhere
 ```
@@ -323,8 +319,8 @@ flat/service:
   railings + equipment gated by density thresholds
 ```
 
-Equipment thresholds are `0.12`, `0.32`, `0.58`, and `0.66`; each adds a
-specific equipment group rather than scaling one generic clutter count.
+Add equipment in functional groups. Reserve access paths and parapet
+clearances before increasing density.
 
 ## 5. Compile modules in local frames
 
@@ -400,10 +396,9 @@ vSpan = min(1, subquadWorldHeight / 1.45)
 
 This prevents one stone sample stretching across a tower wall.
 
-Observed behavior: `chooseStoneAtlasCell()` returns cell `4` for both limestone
-and ornament in this implementation. The constants permit multiple cells,
-but the current implementation produces coherent stone rather than per-quad
-random variation.
+Choose cells by masonry unit or course and keep albedo and normal maps
+aligned. Inspect an atlas-ID view for unwanted repetition or changes of
+stone within a continuous moulding.
 
 ## 7. Close the mass independently
 
@@ -416,8 +411,8 @@ Before placement compilation, the mass compiler adds:
 
 This prevents holes at setbacks and compound-footprint seams.
 
-The implementation skips decks for shaft tiers but still creates their
-soffits. Adapt that decision if upper shaft roofs can be visible.
+Close any exposed shaft roof, including the ledges left by a narrower
+tier above. Omit a deck only where the adjoining mass fully covers it.
 
 Structural closure belongs to the mass compiler, not window or cornice
 modules.

@@ -18,63 +18,63 @@
         "js/palace.js": "34e203e05c19aba360f53ae62964689e8d59414edc328402de951d30497460aa"
       }
     },
-  "author-local-luminescent-water": {
-    "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-    "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
-    "license": "MIT",
-    "localDirectory": "luminescent-water",
-    "files": {
-      "index.html": "9b90beb1e260b9d2669d299ff04513a3a225e922aa4414d72950a75286ba5a05"
+    "author-local-luminescent-water": {
+      "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
+      "license": "MIT",
+      "localDirectory": "luminescent-water",
+      "files": {
+        "index.html": "9b90beb1e260b9d2669d299ff04513a3a225e922aa4414d72950a75286ba5a05"
+      },
+      "assets": {
+        "rock-ao.jpg": "f47f951afbc63b593d22e1d7c545ea4616398d5ced8682b31a33780058633531",
+        "rock-basecolor.jpg": "7296d674b3ac581f6368d3a8b9c52157d9859a33268eaaad64ce2a5c17d95f37",
+        "rock-displacement.jpg": "ef4cea86525081ad1d39142f0a54c4c4d4b092d5108f1c10373c05d165074a8d",
+        "rock-normal.jpg": "50b9c1f2163a33a9ae733686793e5b1473122d18aed061930ddcd4c056150e1f",
+        "rock-roughness.jpg": "a8abff8c731ebf1ca89a2e845f16255f3c2d7bd3fe9674b7866fbd9fa9824fde",
+        "bg.hdri": "452072b8b262bff5fb4799d3cecb85abb186ce9b658b25f328a1d66da6b18954"
+      }
     },
-    "assets": {
-      "rock-ao.jpg": "f47f951afbc63b593d22e1d7c545ea4616398d5ced8682b31a33780058633531",
-      "rock-basecolor.jpg": "7296d674b3ac581f6368d3a8b9c52157d9859a33268eaaad64ce2a5c17d95f37",
-      "rock-displacement.jpg": "ef4cea86525081ad1d39142f0a54c4c4d4b092d5108f1c10373c05d165074a8d",
-      "rock-normal.jpg": "50b9c1f2163a33a9ae733686793e5b1473122d18aed061930ddcd4c056150e1f",
-      "rock-roughness.jpg": "a8abff8c731ebf1ca89a2e845f16255f3c2d7bd3fe9674b7866fbd9fa9824fde",
-      "bg.hdri": "452072b8b262bff5fb4799d3cecb85abb186ce9b658b25f328a1d66da6b18954"
-    }
-  },
-  "author-local-simulated-paper-burning": {
-    "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-    "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
-    "license": "MIT",
-    "localDirectory": "burning-paper",
-    "files": {
-      "index.html": "a9b1fc54eecf2f06ae7e55100ef452742ac0bdc58d0cad569acd576f6c3002e7"
+    "author-local-simulated-paper-burning": {
+      "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
+      "license": "MIT",
+      "localDirectory": "burning-paper",
+      "files": {
+        "index.html": "a9b1fc54eecf2f06ae7e55100ef452742ac0bdc58d0cad569acd576f6c3002e7"
+      },
+      "assets": {
+        "floor-basecolor.jpg": "5a47acac60eb0499a55b1c2dca6b462ab436fc343c0e98986cafa0d4983a506a",
+        "floor-height.jpg": "b2d1c82ea364320530699c6dc8c84e8ae98261fecaf055916d5f37bfead97cd5",
+        "floor-normal.jpg": "dad60b08eaf1c26736bbc0e4bf45d6e1b0a85368e0b0e297fd973187c62b2d0a",
+        "floor-roughness.jpg": "5591f60f5be2d3746187abd7a4af5847f73a00221d28b4db194463dd02ff7488",
+        "env-daylight.hdr": "d9581004963990b0e740e26f6468b87903bc2b79c1efd54adfbac985fbf7ec1b",
+        "tibo.png": "9c3ae7be6758d679d6c58008c3e2f25bc952afb2433c347453b77fd5963b0bf7"
+      }
     },
-    "assets": {
-      "floor-basecolor.jpg": "5a47acac60eb0499a55b1c2dca6b462ab436fc343c0e98986cafa0d4983a506a",
-      "floor-height.jpg": "b2d1c82ea364320530699c6dc8c84e8ae98261fecaf055916d5f37bfead97cd5",
-      "floor-normal.jpg": "dad60b08eaf1c26736bbc0e4bf45d6e1b0a85368e0b0e297fd973187c62b2d0a",
-      "floor-roughness.jpg": "5591f60f5be2d3746187abd7a4af5847f73a00221d28b4db194463dd02ff7488",
-      "env-daylight.hdr": "d9581004963990b0e740e26f6468b87903bc2b79c1efd54adfbac985fbf7ec1b",
-      "tibo.png": "9c3ae7be6758d679d6c58008c3e2f25bc952afb2433c347453b77fd5963b0bf7"
-    }
-  },
-  "author-local-luminescent-jellyfish": {
-    "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-    "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
-    "license": "MIT",
-    "localDirectory": "luminescent-jellyfish",
-    "files": {
-      "index.html": "eedf048c99cdfc74ae0a789a4f8600aefe8ebd7c1f7207ddfdd74dd131b534ba"
-    }
-  },
-  "author-local-luminescent-butterfly": {
-    "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-    "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
-    "license": "MIT",
-    "localDirectory": "luminescent-butterfly",
-    "files": {
-      "index.html": "e92fc8af775ffe7d5d2769789bc44846040880ea0b462fc3a3f039637f441fd3"
+    "author-local-luminescent-jellyfish": {
+      "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
+      "license": "MIT",
+      "localDirectory": "luminescent-jellyfish",
+      "files": {
+        "index.html": "eedf048c99cdfc74ae0a789a4f8600aefe8ebd7c1f7207ddfdd74dd131b534ba"
+      }
     },
-    "assets": {
-      "textures/rock-basecolor.jpg": "7d387e01cad601ce49c35d9d9161f7f8f097de0e32e60f8f2108ae1787854ccf",
-      "textures/rock-normal.jpg": "003dcaa856ce97d2673379a26a444cc0637f0cdd46d7f5de5c3dd263dfbf3f76",
-      "textures/rock-roughness.jpg": "1b3834e6d15be99c06653688ed6c43b492163f6eaacfa56bd7397cf59165e8d6"
-    }
-  },
+    "author-local-luminescent-butterfly": {
+      "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "revision": "897aaa0a49f9346f342993e1eb74a30479f82614",
+      "license": "MIT",
+      "localDirectory": "luminescent-butterfly",
+      "files": {
+        "index.html": "e92fc8af775ffe7d5d2769789bc44846040880ea0b462fc3a3f039637f441fd3"
+      },
+      "assets": {
+        "textures/rock-basecolor.jpg": "7d387e01cad601ce49c35d9d9161f7f8f097de0e32e60f8f2108ae1787854ccf",
+        "textures/rock-normal.jpg": "003dcaa856ce97d2673379a26a444cc0637f0cdd46d7f5de5c3dd263dfbf3f76",
+        "textures/rock-roughness.jpg": "1b3834e6d15be99c06653688ed6c43b492163f6eaacfa56bd7397cf59165e8d6"
+      }
+    },
     "author-local-coastal-breaker-ocean": {
       "repository": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
       "revision": "98453747cc0678f6a5d910f38d7483596a5f9a40",
@@ -1175,6 +1175,85 @@
         "public/drape.bin": "f19a848ed17dca0a6ae2aa3b70e45331c36d9439cd6b00caca094adc2d5ce9bb"
       },
       "assetEncoding": "The exact drape.bin bytes are serialized as base64 in a JavaScript module. The intake clone retains public/drape.bin."
+    },
+    "Stormwatch": {
+      "repository": "https://github.com/scottstts/Stormwatch",
+      "revision": "11c6c302dbb737c7c870c42aa5b0dba5498bd695",
+      "license": "MIT (maintainer permission)",
+      "files": {
+        "tools/bays.ts": "80f6e1cde5415c4a0be02cc4ac76ca8cc135c071a992f9d1f344dc1dc952e9f3",
+        "tools/contact.ts": "d4a4ec4dcdd9890f9b0db61f0fc9283862fd85216e571d33a6d611034281f383",
+        "tools/volume.ts": "cfa6ff8a4c8048c59d1dad30ed58c80dde1eee9e649a36a7dd9c20f976b96977",
+        "tools/support.ts": "4eb38fe948b328ab0075ce2f4c5c8b08f55fb783fff91f13349bc2f31fd90103",
+        "tools/motion-audit.ts": "391c42033ba5f1c59ccb46baf579f899ea5a8f5f491df1ef8f546b0f3c470980",
+        "src/render/windowRain.ts": "084f4bfd162009e66800a507e6a626b3da76b4f450ba1363126569baf92b1508",
+        "src/render/signals.ts": "bad0d98972e883fc3f12b29ac5c23f2913c9fe0ed595942838d8bf84430e609f",
+        "src/geometry/types.ts": "30cf3a7d642ce0e21b274c75d2f7d86a4c772ea78334c5851b3b70db05211213",
+        "src/render/practicals.ts": "5a2e90258bf6d2049e4ecb863a552063513a5c87aa37b49266ff43039506a014",
+        "src/render/lightCull.ts": "6a1101afffff04220950df80741c33c5e7eb22328a58c5eff2dcb2439c381711",
+        "src/render/sun.ts": "1c103ba994341ef6d5c1a64165e0d5c7da927e57ea12b323e95f8f523559d8ff",
+        "src/motion/stroke.ts": "78d25b949c90c1d51c3d566fda31144711565b62414b47cb98cd25d21c014594",
+        "src/motion/ramp.ts": "ec74ff46e6785c05088e0caed3d150af4b43f2c17451fd52382f70ded4473809"
+      }
+    },
+    "Mystique": {
+      "repository": "https://github.com/scottstts/Mystique",
+      "revision": "1032f9c5f2367c880d377cf129baee1e9a7c28b3",
+      "license": "MIT (maintainer permission)",
+      "files": {
+        "tools/contact.mjs": "211a1cc4a4bf15a01ec7e28919d64384f54850470725bd398d0eeb15888418fa",
+        "tools/walkways.mjs": "98f7a0caf0b9e539b1278b134dd0ad1770b1b5208eae1a1bebf37fcf11ce3e5a",
+        "tools/joints.mjs": "d049a442bd97ce477d02cd4959ccadaac6ce842555b3b075aadc0194c48b8bc5",
+        "tools/maps.mjs": "6135658e67b2ccca4afc65e38321c51ae0fb66ba1739f3c944b7bba289ce26a6",
+        "tools/profileWarmup.mjs": "27e2a8f63dddf6976541b173cea89b4189166f063ab9bdb05581be3f2cc6e1e2",
+        "tools/passTiming.mjs": "6f84d0b7f668fd85200e4c1e3891973a044d8df7600bc7e8c6cdca0d31656e93",
+        "src/platform/warm.ts": "85ac0ea2fc098b8f9ab899262f48a271b2597d73d54d19dac6467fee80f80e8e",
+        "src/platform/viewport.ts": "52069cc1fb5370cc22a529ffee838b6f5c6876b1ffe8f63151a28e875deddf67",
+        "src/platform/device.ts": "0bd476541fd366c80a93a2f84e714b62d7d3a38fd148898cb78cee4d4795b9e7",
+        "src/optics/showers.ts": "6f93d300c2a9c0ee476059b39fa892c8cf3aaa5fe1b4d3c4daeb5ecc17a0d93a",
+        "src/house/rain/weather.ts": "04b705fdcf73c1199692501e32512534263fa174c5514a97edc59864597d05ff",
+        "src/house/rain/plan.ts": "67e09d26ca001a4e5bc0f7e3b09d391c21815ba3f20fb7d831142b79dcd343c6",
+        "src/craft/random.ts": "de43ad4e64dd8f3cb6723a93f6aa1a2f98386f306236d48ccb8b4e83919787c6",
+        "src/craft/workshop.ts": "c824fdce6772d863c5000d16ade9528198644b73c1d1ea8bed0e2d391d5c993b",
+        "src/optics/portals.ts": "0b1ceb8047c370c58fc48000f456e6a3dff05e7bf2caccc7478c5a681ea67fc2"
+      }
+    },
+    "MaplesWorld": {
+      "repository": "https://github.com/scottstts/Maples-World",
+      "revision": "c9ecb712ed4a2f9c4f443ba691a6e0039c0032dd",
+      "license": "MIT (maintainer permission)",
+      "files": {
+        "tools/city-seating.ts": "7c801e024d55347b033ad718a560cf52ad892304abe893bccc447bc58d09f094",
+        "tools/city-support.ts": "274819359e7e2d4a391f41643d69c47798000239b0241c6bc23a4a2e43aaad2d",
+        "src/city/contact.ts": "a9bbdc0786c93be2f9684a0da26f4299ebd57d50150701b4cf6d818b4f3d14fe",
+        "docs/canine-motion.md": "5cfcdeedec10446bccfc57dabf7b61dd02331017a32c282bd9445aac4cff9612"
+      }
+    },
+    "Dracarys": {
+      "repository": "https://github.com/scottstts/Dracarys",
+      "revision": "f275d82f0ca1702985d80dd96691f9be58d799b9",
+      "license": "MIT (maintainer permission)",
+      "files": {
+        "src/structure/blueprint.ts": "389e2deba2c385fbb4834641f77a79c8814e0c7e5c5626346f3afcbd92f68935",
+        "src/game/contact.ts": "430575f1256a87f79f162a6ea224815167170bb524fab9c8582166fbc72d4b5c",
+        "src/fx/impact.ts": "b5db40b5c580ab1d354119990913d56206ee72b0cd482131c114b0a160a0e466",
+        "tests/levelOfDetail.test.ts": "2310253f572363cf185e986df6419de78b037eb0aaa0d4a25fa536dac5c4a85e",
+        "tests/impactStudy.test.ts": "66c1b7f66bb29f3de9d5f793364e8017dfbe39e4a4a9bda25cbeef2fcff84be6"
+      }
+    },
+    "exponential": {
+      "repository": "https://github.com/scottstts/Exponential",
+      "revision": "845b20373258a84f42163b2881652453b7ff4b07",
+      "license": "MIT (maintainer permission)",
+      "files": {
+        "docs/expansion_SOP.md": "82c7218541d602bffb476bf0e5958f0aca5837337356f5aeac0eb5dbf4733c52",
+        "tools/sun-patch.mjs": "33fb3257f13647211508ad4598def77c60952fa28ea2206079e1fdbfb92a3c84",
+        "tools/sun-lit.mjs": "8afc001df3c77b549ed6197a3d8c332427812e20c2f6bc4bb4cbd8740764dea0",
+        "src/geometry/meshkit.ts": "5f62172f38f394dd74f4aee48442a1d23ed0723112c8ceb673dc68fb34b19377",
+        "src/geometry/kit.ts": "de345cf4f3b4269c60b6a31a81a69ae71c1b479b22c2df97e3cbd6c56a52a444",
+        "src/lighting/portalLedger.ts": "31a7323fdb1979305300c7e340d692cd90595195c8c1af01efce7aabb50a090e",
+        "src/lighting/casterMotion.ts": "d22396efb9ddd778f4162bfac8d717b0e73de405b7b6972f01f9c19338c10393"
+      }
     }
   }
 }

@@ -27,7 +27,7 @@ Read [references/style-method-and-open-design.md](references/style-method-and-op
 - **Name physical identity before technique:** decide what an object is and how a builder or nature made it before picking mesh or shader tricks.
 - **The frame is a window onto a larger world:** elements cut at the border continue past it unless closure is visibly shown.
 - **Never deform world geometry to fit one frame:** keep floors level, walls plumb, circles circular, and repeated bays uniform; solve alignment through the camera (`$threejs-camera-direction`).
-- **Style lives in shading, light, and grade — never broken geometry:** a stylized target simplifies shading or art-directs light, not structural coherence or core physical representations.
+- Identify the intended exaggerations in silhouette, scale, perspective, shading and motion. Preserve usable joints and clearances under the chosen viewing constraints. Verify deliberate cheats from every reachable angle.
 - **Anchor every deviation:** keep a realistic structural base and confine deliberate impossibilities so they still hold when the viewer orbits.
 - **Follow precedence when cues conflict:** explicit user instructions → spatial integrity and physical sense → clear reference evidence → plausible invention for silent areas.
 - **Refine rather than copy noise:** replace AI-generated inconsistencies with clean, plausible construction matching the reference's character.
@@ -44,5 +44,7 @@ Read [references/style-method-and-open-design.md](references/style-method-and-op
 - leaving off-frame, rear, or silent regions empty or filled with unrelated generic clutter.
 
 ## Routing boundary
+
+Use `$threejs-scene-composition` for spatial staging, first-turn views and circulation.
 
 This skill owns visual decoding, structural interpretation, style-to-method decisions, and open-design intent before and during a build. Use `$threejs-camera-direction` to solve lens FOV, pitch, eye height, and back-projected landmark coordinates; `$threejs-lighting-and-gi` to realize decoded sun/sky ratios, HDRI fill, and GI; `$threejs-procedural-geometry`, `$threejs-procedural-architecture`, `$threejs-terrain-and-landscapes`, or `$threejs-procedural-vegetation` to build the decoded subjects; and `$threejs-visual-validation` for side-by-side captures, quantitative region metrics, and per-layer gap attribution.

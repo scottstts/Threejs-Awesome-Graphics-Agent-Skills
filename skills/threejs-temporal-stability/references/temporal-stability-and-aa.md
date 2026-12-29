@@ -28,7 +28,7 @@ type TemporalSurfaceEntry = {
 }
 ```
 
-Every item in the table must have both a verified **in-motion stability strategy** and an explicit **full-quality switch** for stills and offline captures.
+Record an in-motion check and an appropriate comparison mode for each affected subsystem.
 
 ## Antialiasing hierarchy
 
@@ -37,7 +37,7 @@ Layer antialiasing by defect mechanism rather than expecting one post-process pa
 1. **Geometric edges — MSAA (`samples: 4` on scene pass):** resolves silhouette edges and thin architectural bars cleanly without motion blur.
 2. **Dense specular detail — Specular AA in materials (`$threejs-procedural-materials`):** increases effective roughness from screen-space normal variance (`fwidth(normalWorld)`) so gold relief, wet pavement, and fine mouldings do not sparkle in motion.
 3. **Texture minification — Mipmaps + anisotropic filtering (`anisotropy: 8–16`):** prevents crawling brick courses and floor tiles at grazing angles.
-4. **Optional light TAA:** use TAA only as a gentle final refinement after MSAA + specular AA are working. Relying on TAA alone without MSAA produces smeared detail while panning and jagged-to-smooth snapping when the camera stops.
+4. **Temporal reconstruction.** For subpixel geometry and deferred shading, compare a jittered temporal resolve against MSAA where supported. Test motion vectors for moving vertices, depth rejection at disocclusions, neighborhood clipping, foliage and high-contrast camera turns. Clear invalid history on cuts, resizing and projection or view identity changes. MSAA alone cannot filter interior specular variation.
 5. **Eased camera settle threshold:** damped orbit/flight cameras whose exponential velocity asymptotically approaches zero (`1e-5` per frame) can keep bilinear temporal reprojection blurring indefinitely. Snap negligible camera translation/rotation deltas (`< 1e-4` units/rad) cleanly to zero.
 
 ## Stochastic and amortised pass contract
@@ -47,15 +47,17 @@ Stochastic passes (volumetric clouds, participating-media god rays, GTAO, SSR) a
 1. **Per-frame stability:** allocate enough samples or a depth/normal-aware spatial denoise (bilateral filter / bilateral upsample) so a moving frame does not collapse into visible grain while history resets.
 2. **Matching untraced fill:** when tracing `1` pixel per `2×2` or `4×4` tile per frame, fill untraced neighbours from the current low-resolution trace — never from a stale or mismatched environment cube that produces a visible dark checkerboard grid.
 3. **Direction-correct disocclusion fallback:** on a fast camera turn, newly revealed pixels at the viewport edge have no valid prior-frame history. Fill disocclusions from a direction-correct fallback (such as a low-cost baked sky cube or current-frame low-res march) instead of stretching the previous direction's buffer into slanted fading stripes.
-4. **Mandatory full-quality path:** every amortised, half-resolution, or temporally accumulated pass must expose a clean flag (`fullQuality = true`) that traces all pixels at full resolution every frame with zero history reuse. The full-quality render must depict the exact same image with higher fidelity, never different lighting or geometry.
+4. **Control run.** Compare against full-rate evaluation where practical. For an inherently temporal effect use a converged or supersampled control with the same physical time. Preserve its simulation state.
 
 ## Screen-space guard bands and edge fallbacks
 
 Screen-space lookups — refraction through thick glass or bounded water, SSR, GTAO, and wide screen-space blurs — sample neighbours offset from the current pixel UV. Near the viewport border, those offsets step outside `[0, 1]`.
 
 ```text
-Internal render dimensions:
-  guardMargin = 0.15 to 0.20   (15-20% wider and taller than display viewport)
+For a symmetric projection, a required reach r pixels on each side of width W
+needs total horizontal margin 2r/W. Include the filter radius. Do the same for
+height and choose the larger ratio for uniform scaling. Example dimensions
+  guardMargin = max(2 * reachX / displayWidth, 2 * reachY / displayHeight)
   renderWidth  = round(displayWidth  * (1 + guardMargin))
   renderHeight = round(displayHeight * (1 + guardMargin))
   expand projection FOV to match overscan ratio, then crop center display region on output
@@ -65,7 +67,7 @@ When an extreme refraction or reflection ray still exits the guard band:
 
 - **Blend smoothly toward the pixel's own screen position** or a matched local reflection probe.
 - **Never clamp directly to the border texel (`clamp(uv, 0, 1)`):** clamping maps an entire strip of out-of-frame rays onto one edge row/column, smearing horizontal/vertical streaks that trail behind camera motion.
-- **Disable temporal history inside the guard band** so border fallbacks never smear into the active viewport as the camera turns.
+- Track the valid previous rectangle, view ID and depth. Reject history outside that region. A genuinely rendered margin can provide useful history.
 
 ```js
 // Overscan camera sizing + smooth guard-band fallback helper
@@ -88,7 +90,7 @@ export function computeGuardBandProjection(displayWidth, displayHeight, displayV
 
 ### Full-quality non-amortised switch contract
 
-Every reduced-resolution or amortised subsystem must expose one uniform contract so stills, regression captures, and offline exports bypass all temporal compromises cleanly:
+A spatially reduced pass can use this comparison interface. Set tolerances from near-plane scale and the smallest important screen motion.
 
 ```ts
 type TemporalQualityMode = {
@@ -100,13 +102,13 @@ type TemporalQualityMode = {
 }
 ```
 
-Confirm parity by rendering one static frame with `fullQuality = false` (after `30` frames) beside `fullQuality = true` (`1` frame): mean brightness, color, and silhouette placement must match within `< 1%` (`$threejs-visual-validation`), differing only in edge crispness and noise floor.
+Compare a settled static view and a moving sequence against the control. Inspect edges, regional brightness, newly revealed pixels and first-frame history. Tune tolerances to the shot and noise floor.
 
 ## Update-rate parity and detail-tier stability
 
-- **Dynamic casters and reflections update every frame:** wind-animated trees, characters, vehicles, and moving water reflections must update at full frame rate (`1:1` with presentation). Updating shadows every `2–4` frames or rotating `1` of `6` cube-map faces per frame produces obvious stepped stutter during smooth pans.
+- **Visible change drives refresh.** Compare against updating all views each frame. Reject a schedule if moving contacts lag or adjacent cube faces disagree. Reuse stable data when the measured difference stays within the visual budget.
 - **Projected-size detail tiers with hysteresis:** switch LOD tiers by projected screen footprint (pixels covered) rather than rigid world-distance rings, and apply hysteresis or a short dithered/geometric blend band so hovering near a threshold never oscillates.
-- **Tier parity:** neighbouring LOD tiers must match in mean color, projected coverage, normals, and translucency (`$threejs-procedural-vegetation`, `$threejs-terrain-and-landscapes`). Never distance-cull visible world layers inside the view frustum.
+- **Tier parity:** neighbouring LOD tiers must match in mean color, projected coverage, normals, and translucency (`$threejs-procedural-vegetation`, `$threejs-terrain-and-landscapes`). Fade contributions only where their loss falls below the visual budget. Test the handover in a moving shot.
 
 ## Camera-dependent bans and periodic wrap invariance
 
@@ -119,13 +121,13 @@ Confirm parity by rendering one static frame with `fullQuality = false` (after `
 | Symptom | Root mechanism | Confirmation test | Engineering fix |
 | --- | --- | --- | --- |
 | Grainy only while camera moves | Low sample count relying on temporal accumulation that rejects during motion (plus film grain stacked on top) | Compare static converged frame vs slow pan | Raise per-frame samples or add bilateral spatial denoise; remove film grain over render noise |
-| Soft, smeared edges in motion | TAA without MSAA, or aggressive history alpha (`> 0.9`) | Inspect thin high-contrast silhouettes during pan | Enable `4x` MSAA + specular AA; lighten or disable TAA |
+| Soft, smeared edges in motion | Bad velocity, history rejection or aggressive history alpha (`> 0.9`) | Inspect thin high-contrast silhouettes during pan | Enable `4x` MSAA + specular AA; lighten or disable TAA |
 | Blur never settles after stopping | Bilinear reprojection softening every frame while damped camera velocity never hits `0` | Log camera delta per frame; hard-zero camera | Snap sub-threshold camera deltas (`< 1e-4`) to `0`; use sharper history filter (Catmull-Rom) |
 | Dark checkerboard/grid in clouds or volumetrics | Amortised `1`-in-`N` tracing filling untraced pixels from mismatched fallback | Freeze frame during turn and inspect `4x` crop | Fill untraced pixels from current low-res trace; verify full-quality still path |
 | Slanted fading stripes after fast turn | Disoccluded pixels sampling previous-direction history | Fast `90°` yaw turn stepped frame by frame | Fill disocclusions from direction-correct baked sky cube or current-frame trace |
 | Streaks trailing along viewport edges | Screen-space lookup clamped to border texel | Slow pan watching left/right/bottom margins | Render `15–20%` guard band + crop; fade out-of-band samples toward pixel position or probe |
 | Bare disc or dark ring under camera | Horizontal `xz` distance clearing or distance-from-camera darkening | Look straight down from `2 m`, `10 m`, and `50 m` | Remove horizontal distance hacks; clear only `3D` lens intersection |
-| Stepped shadows or reflections | Shadow maps updated every `N` frames or cube faces rotated across frames | Step consecutive frames during smooth motion | Update dynamic shadows and all `6` cube faces every frame |
+| Stepped shadows or reflections | Shadow maps updated every `N` frames or cube faces rotated across frames | Step consecutive frames during smooth motion | Compare with full refresh, then invalidate affected casters and probe faces together where the error is visible |
 | Flashing seam on periodic loop | One lookup (foam, texture, shadow, or noise) wraps with a different period | Step frames across the exact wrap boundary | Derive all periodic wraps from one shared loop constant |
 
 ## Observed limits and defects

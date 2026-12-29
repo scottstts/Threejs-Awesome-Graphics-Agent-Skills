@@ -269,7 +269,11 @@ function selfTest() {
   console.log("camera-solve self-test passed");
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}`;
+// Fall back to the entry path on Node versions without import.meta.main.
+const isMain = typeof process !== "undefined" && process.argv?.[1] &&
+  (import.meta.main ??
+    decodeURIComponent(new URL(import.meta.url).pathname) ===
+      process.argv[1].replace(/\\/g, "/").replace(/^([A-Za-z]:)/, "/$1"));
 if (isMain) {
   const arg = process.argv[2];
   if (!arg || arg === "--help") {
@@ -278,7 +282,14 @@ if (isMain) {
   }
   if (arg === "--self-test") selfTest();
   else {
-    const fs = await import("node:fs");
-    console.log(JSON.stringify(solveCamera(JSON.parse(fs.readFileSync(arg, "utf8"))), null, 2));
+    // Resolve the CLI-only file reader at runtime so solveCamera stays portable.
+    const reader = "node:fs/promises";
+    import(reader).then(async ({ readFile }) => {
+      const input = JSON.parse(await readFile(arg, "utf8"));
+      console.log(JSON.stringify(solveCamera(input), null, 2));
+    }).catch(error => {
+      console.error(error.message);
+      process.exitCode = 1;
+    });
   }
 }

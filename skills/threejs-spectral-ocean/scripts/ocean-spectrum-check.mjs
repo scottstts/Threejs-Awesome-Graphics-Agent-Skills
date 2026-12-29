@@ -210,7 +210,11 @@ export function defaultCascades({ U = 8, fetch = 200e3, N = 256 } = {}) {
   return out;
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}`;
+// Fall back to the entry path on Node versions without import.meta.main.
+const isMain = typeof process !== "undefined" && process.argv?.[1] &&
+  (import.meta.main ??
+    decodeURIComponent(new URL(import.meta.url).pathname) ===
+      process.argv[1].replace(/\\/g, "/").replace(/^([A-Za-z]:)/, "/$1"));
 if (isMain) {
   if (process.argv[2] === "--self-test") {
     let failed = 0;

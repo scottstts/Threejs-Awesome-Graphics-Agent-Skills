@@ -40,7 +40,11 @@ assert.deepEqual(
   "router table must contain every atomic skill exactly once",
 );
 
+const exercised = new Set();
+const requests = new Set();
 for (const fixture of fixtures.cases) {
+  assert.ok(!requests.has(fixture.request), "duplicate request: " + fixture.request);
+  requests.add(fixture.request);
   assert.ok(
     typeof fixture.request === "string" && fixture.request.length >= 40,
     "routing case request is too weak",
@@ -54,6 +58,7 @@ for (const fixture of fixtures.cases) {
       atomicSkills.includes(route.skill),
       `${fixture.request}: unknown skill ${route.skill}`,
     );
+    exercised.add(route.skill);
     const row = routeRows.get(route.skill);
     assert.ok(row, `${fixture.request}: ${route.skill} is unreachable`);
     assert.ok(
@@ -62,6 +67,8 @@ for (const fixture of fixtures.cases) {
     );
   }
 }
+
+assert.deepEqual([...exercised].sort(), atomicSkills, "every skill needs a routing case");
 
 for (const boundary of fixtures.boundaries) {
   const skillText = await readFile(
@@ -73,9 +80,11 @@ for (const boundary of fixtures.boundaries) {
     /^## (?:Routing boundary|Route elsewhere)$/m,
     `${boundary.skill}: missing explicit routing boundary`,
   );
+  const section = skillText.split(/^## (?:Routing boundary|Route elsewhere)$/m)[1].split(/^## /m)[0];
+  const pointers = new Set(section.match(/\$threejs-[a-z0-9-]+/g));
   for (const target of boundary.mustMention) {
     assert.ok(
-      skillText.includes(target),
+      pointers.has(target),
       `${boundary.skill}: boundary must mention ${target}`,
     );
   }
@@ -103,6 +112,6 @@ for (const skill of atomicSkills) {
 }
 
 console.log(
-  `Agent routing semantics passed: ${fixtures.cases.length} forward cases, ` +
+  `Routing coverage passed: ${fixtures.cases.length} forward cases, ` +
   `${fixtures.boundaries.length} ambiguity boundaries, ${atomicSkills.length} atomic routes.`,
 );

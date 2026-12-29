@@ -21,14 +21,14 @@ Read [references/terrain-rock-and-ground-contact.md](references/terrain-rock-and
 
 Read [references/distance-layers-and-far-landscapes.md](references/distance-layers-and-far-landscapes.md) for near/mid/far/horizon methods per content type, backlit/front-lit/side-lit mountain value rules, handover matching, and eliminating voids, sky leaks, and blob proxies.
 
-## Non-negotiable rules
+## Visual checks
 
 - **Fracture geometry at real scale:** cliffs and boulders are built from joint sets, bedding planes, overhangs, and ledges — never smooth spheres or noise cones with rock texture painted on.
 - **Matched displacement and shading projection:** apply rock height displacement using the identical triplanar axes, scale, and offset as the base color, normal, and roughness maps, with vertex density sufficient to resolve near fractures.
 - **No stretched slopes or visible tiling:** use triplanar or slope-aware projection on steep faces and multi-scale breakup checked from grazing and high-overhead views.
 - **Resolve every structure-to-ground interface:** cut level terraces into slopes and build foundations, plinths, or retaining walls; never let terrain slice straight through walls or leave bare decal rings around building feet.
 - **No voids or terminating world edges:** run ground, sea, or cloud fields continuously past the visible horizon so no sky band leaks beneath distant ranges or straight down from high orbit.
-- **Real reduced structure, never blobs:** distant woods, towns, and ridges use lower-detail structural tiers of the real generator — never lumpy blobs, flat mountain cards, or distance culling in view.
+- **Distant structure:** reduce geometry where parallax remains legible. Use baked views beyond that range if the silhouette, density, lighting and handover hold through motion. Cull only where the loss is imperceptible.
 
 ## Failure conditions
 
@@ -39,6 +39,24 @@ Read [references/distance-layers-and-far-landscapes.md](references/distance-laye
 - buildings float above slopes, get sliced diagonally by terrain, or sit inside wide bare rings cleared of grass;
 - sky shows underneath distant mountain ranges or a scene floats on a cut-off square plane in a void;
 - distant ridges pop in piece by piece as the camera moves, or backlit mountains appear flat and equal in value to the sky behind them.
+
+## Seat fine relief under actual contacts
+
+Keep broad foundation shading separate from a narrow displacement exclusion.
+Slice the rendered solids just above their local support height. Rasterize
+the intersection segments in ground coordinates including small feet in a
+merged mesh. Store distance to the perimeter in a separate linear channel.
+A whole-object bounding rectangle would erase joints under an entire bench.
+
+Use the [contact field baker](scripts/contact-field.mjs) for static world-space
+triangles. See [upload and sampling](references/terrain-rock-and-ground-contact.md#contact-field-baking)
+for coordinates, cost and limits. It stores unsigned distance divided by 2.5 texels,
+saturated. Sample level zero with bilinear filtering. Multiply relief by
+`smoothstep(0.4, 0.98, distanceChannel)`. This leaves a one-texel flush
+strip and recovers full relief at 2.45 texels. Verify with a post at a texel
+corner, at a tile seam and on a step. Recompute for changed ground or moved
+supports. Provide a separate mask for moving contacts. Inspect the mask,
+displaced depth, side silhouette and contact shadow together.
 
 ## Routing boundary
 

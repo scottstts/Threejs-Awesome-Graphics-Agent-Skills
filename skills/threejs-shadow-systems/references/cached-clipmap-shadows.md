@@ -5,7 +5,7 @@ Use this reference for stable directional shadows across a large procedural scen
 ## Contents
 
 1. Identify the representation correctly
-2. Preserve the exact default envelope
+2. Size the clipmap levels
 3. Store committed map state
 4. Stabilize X/Y by the actual texel footprint
 5. Derive the light-space frame once
@@ -35,14 +35,17 @@ one ordinary shadow texture per level
 Every level consumes a sampled shadow texture in the material stage. Check the
 target device's sampled-texture limit before increasing level count.
 
-## 2. Preserve the exact default envelope
+## 2. Size the clipmap levels
 
-Default construction:
+Choose the smallest level from the required contact detail and the largest
+from visible receiver distance. The following values illustrate one large
+outdoor layout. Recalculate the level count and check texture limits and
+refresh cost before adopting it.
 
 ```text
 first half-width       12 m
 scale factor           2.5
-maximum distance       2000 m
+outer half-width       2000 m
 light margin           100 m
 shadow near            1 m
 shadow far cap         3000 m
@@ -54,7 +57,7 @@ maximum cache age      64 frames
 direction epsilon      0.002 radians
 ```
 
-Level count:
+For outer half-width `maxDistance` at least `firstRadius`, compute the level count.
 
 ```text
 ceil(log(maxDistance / firstRadius) / log(scaleFactor)) + 1
@@ -66,9 +69,12 @@ Each half-width is:
 min(firstRadius * scaleFactor^level, maxDistance)
 ```
 
-The last level is forced to `maxDistance` exactly.
+With a 15% guard band the last map covers only 1,700 m from its center
+along each axis before the fade reaches zero. For full shadow weight out
+to a required radius R, allow for center drift and choose at least
+`(R + maxDrift) / ((1 - guardBand) * (1 - blendRatio))` as outer half-width.
 
-Clamp adaptation controls to safe ranges:
+Example tuning limits for this layout
 
 ```text
 firstRadius >= 1
@@ -156,13 +162,15 @@ tens-of-meters jumps.
 Each frame:
 
 ```text
-lightDirection = normalize(light.target.position - light.position)
+lightDirection = normalize(targetWorldPosition - lightWorldPosition)
 lightOrientation = lookAt(origin, lightDirection, worldUp)
 worldToLight = inverse(lightOrientation)
 cameraLight = worldToLight * cameraWorld
 ```
 
-The direction is considered changed when:
+Use a stable alternate up axis when the light approaches the world up axis.
+Keep the committed basis for both sampling and snapping until the direction
+change triggers a coherent refresh.
 
 ```text
 dot(currentDirection, lastCommittedDirection)
@@ -202,9 +210,8 @@ explicitly invalidated levels:
   bypass the cached budget
 ```
 
-Although invalidation may be described as “rate-limited”, `forceDirty` renders
-without consuming or checking the ordinary budget. Preserve that exception
-intentionally or change both behavior and documentation together.
+In this schedule, `forceDirty` bypasses the ordinary update budget. Track
+forced refreshes separately. A large invalidation can cost a full refresh.
 
 On first update or light-direction change:
 
@@ -218,31 +225,26 @@ Otherwise:
 budget = updateBudget
 ```
 
-Age increments every frame and resets after render. Initial ages are staggered:
-
-```text
-age(level) = floor(-level * maxCacheAge / levelCount)
-```
-
-This prevents all coarse levels expiring together.
+Measure age from the last successful render. A full refresh resets all
+ages together. To spread the next refreshes, stagger the first deadlines
+within the maximum age, then schedule from each actual completion.
+Prioritize levels about to expose invalid texels. If the budget cannot
+cover a deadline, force a refresh or fall back to a valid coarser map.
 
 ## 7. Commit camera and map atomically
 
-When a level renders:
-
-1. commit snapped X/Y/Z to `LevelState`;
-2. clear `forceDirty`;
-3. reset age;
-4. place the light at:
+Prepare the snapped transform without changing the state used for sampling.
+In light space, with the camera looking down negative Z, place the light at
 
 ```text
 (centerX, centerY, centerZ + halfWidth + lightMargin)
 ```
 
-5. transform that position back from light space;
-6. aim the target one light-direction unit away;
-7. force light and target matrices current;
-8. render the shadow map immediately from that committed transform.
+Transform that position back to world space, aim along the committed light
+direction, and update the light and target matrices. Render the map before
+publishing its new center, matrices and validity. Clear the dirty flag and
+reset age only on success. If an in-place render fails, mark the level
+invalid until a complete refresh.
 
 The level's orthographic depth range is:
 
@@ -254,7 +256,12 @@ far = max(
 )
 ```
 
-Every cloned shadow has:
+Check both caster and receiver bounds in light space. With a 2,000 m
+half-width and 100 m margin, the full depth span would reach 4,100 m.
+A 3,000 m cap clips the far portion. Fit the depth range to the actual
+bounds or increase the cap before relying on full coverage.
+
+For manual scheduling, keep idle clones in this state.
 
 ```text
 autoUpdate = false
@@ -301,13 +308,13 @@ multiply the result by its weight afterward
 Do not put comparison sampling behind a per-pixel conditional. Doing so can
 produce view-dependent flicker and undefined derivatives.
 
-`BoundedShadowNode` still evaluates the filter function, then selects `1`
-outside the level's projected XYZ range. This keeps the comparison sample in
+Evaluate the shadow filter, then select `1` outside the level's projected
+XYZ range. This keeps the comparison sample in
 uniform control flow while preventing out-of-bounds projection from shadowing.
 
 ## 9. Scale normal bias by texel size
 
-Capture the original directional-light bias values before cloning.
+Record the directional light’s bias values before cloning.
 
 Per level:
 
@@ -317,7 +324,7 @@ shadow.bias = baseBias
 shadow.normalBias = baseNormalBias * texelScale
 ```
 
-The implementation keeps depth bias unchanged and scales only world-space normal bias.
+This starting point holds normalized depth bias constant. Recheck its world-space effect if the depth span changes between levels.
 
 Inspect acne and peter-panning separately per level. A single normal bias
 across 12 m and 2000 m levels is not coherent.
@@ -332,10 +339,12 @@ With a world-space bounding sphere:
 2. for each level compute:
 
 ```text
-reach = halfWidth + sphereRadius
+reach = halfWidth + sphereRadius + filterPaddingWorld
 ```
 
-3. invalidate when both projected X and Y distances are below `reach`.
+3. Invalidate when both projected X and Y distances from the committed center
+   are at most `reach`. Check the old and new bounds for moved casters and
+   the last visible bounds for removed casters.
 
 Use this for:
 

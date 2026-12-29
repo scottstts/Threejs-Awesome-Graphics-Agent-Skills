@@ -20,6 +20,7 @@ const elements = {
   stage: document.querySelector("#stage"),
   frame: document.querySelector("#example-frame"),
   toolbar: document.querySelector(".toolbar"),
+  toggleControls: document.querySelector("#toggle-controls"),
   frameStatus: document.querySelector("#frame-status"),
   frameMetrics: document.querySelector("#frame-metrics"),
   frameSize: document.querySelector("#frame-size"),
@@ -72,6 +73,8 @@ function exampleUrl(example) {
 }
 
 function sendState() {
+  const active = selectedExample();
+  if (active) elements.standalone.href = exampleUrl(active);
   elements.frame.contentWindow?.postMessage(
     {
       source: "threejs-example-gallery",
@@ -349,6 +352,8 @@ function renderList() {
   syncListSelection();
 }
 
+const liveThumbnails = new URLSearchParams(location.search).get("liveThumbnails") === "1";
+
 function renderOverview() {
   clearOverview();
 
@@ -394,6 +399,18 @@ function renderOverview() {
     article.append(thumbnailShell, footer);
     elements.overview.append(article);
 
+    if (example.thumbnail && !liveThumbnails) {
+      thumbnail.addEventListener("error", () => {
+        if (!thumbnailShell.isConnected) return;
+        thumbnailShell.dataset.state = "loading";
+        thumbnailShell.dataset.message = "Rendering thumbnail…";
+        renderOverviewThumbnail(example).then(result =>
+          applyOverviewThumbnailResult(thumbnailShell, thumbnail, result));
+      }, { once: true });
+      applyOverviewThumbnailResult(thumbnailShell, thumbnail, { status: "ready", src: example.thumbnail });
+      continue;
+    }
+
     const cached = overviewThumbnailCache.get(example.id);
     if (cached) {
       applyOverviewThumbnailResult(thumbnailShell, thumbnail, cached);
@@ -426,6 +443,7 @@ function renderMode() {
 
 function showOverview() {
   state.mode = "overview";
+  elements.frame.removeAttribute("src");
   const url = new URL(window.location.href);
   url.searchParams.delete("example");
   history.replaceState(null, "", url);
@@ -464,7 +482,7 @@ function selectExample(id, { reload = true } = {}) {
   history.replaceState(null, "", url);
 }
 
-function applyFilter() {
+function updateFilteredExamples() {
   const query = elements.search.value.trim().toLowerCase();
   state.filtered = state.examples.filter((example) => {
     if (!query) return true;
@@ -479,6 +497,15 @@ function applyFilter() {
       .toLowerCase();
     return haystack.includes(query);
   });
+  const count = state.filtered.length;
+  const total = state.examples.length;
+  elements.count.textContent = query
+    ? `${count} of ${total} ${total === 1 ? "example" : "examples"}`
+    : `${total} ${total === 1 ? "example" : "examples"}`;
+}
+
+function applyFilter() {
+  updateFilteredExamples();
   renderList();
   if (state.mode === "overview") renderOverview();
 }
@@ -496,10 +523,7 @@ async function loadExamples({ preserveSelection = true } = {}) {
   }
   const payload = await response.json();
   state.examples = payload.examples;
-  state.filtered = payload.examples;
-  elements.count.textContent = `${payload.count} ${
-    payload.count === 1 ? "example" : "examples"
-  }`;
+  updateFilteredExamples();
   setRuntimeSummary("runtime ready", "ready");
 
   const requested = new URL(window.location.href).searchParams.get("example");
@@ -510,9 +534,11 @@ async function loadExamples({ preserveSelection = true } = {}) {
     state.examples.some((example) => example.id === id)
   ) ?? null;
 
+  if (!state.examples.some(example => example.id === state.selectedId)) state.selectedId = null;
   renderList();
-  renderMode();
   if (nextId) selectExample(nextId);
+  else if (requested || previous) showOverview();
+  else renderMode();
 }
 
 function adjacentExample(offset) {
@@ -520,9 +546,8 @@ function adjacentExample(offset) {
   const index = state.filtered.findIndex(
     (example) => example.id === state.selectedId,
   );
-  const next =
-    (Math.max(index, 0) + offset + state.filtered.length) %
-    state.filtered.length;
+  const start = index < 0 && offset < 0 ? 0 : index;
+  const next = (start + offset + state.filtered.length) % state.filtered.length;
   selectExample(state.filtered[next].id);
 }
 
@@ -547,6 +572,10 @@ elements.refresh.addEventListener("animationiteration", () => {
 elements.toggleView.addEventListener("click", () => {
   if (state.mode === "overview") return;
   showOverview();
+});
+elements.toggleControls.addEventListener("click", () => {
+  elements.toolbar.hidden = !elements.toolbar.hidden;
+  elements.toggleControls.setAttribute("aria-expanded", String(!elements.toolbar.hidden));
 });
 elements.viewport.addEventListener("change", () => {
   state.viewport = elements.viewport.value;
@@ -590,6 +619,7 @@ elements.capture.addEventListener("click", () => {
 });
 
 elements.frame.addEventListener("load", () => {
+  if (state.mode !== "single") return;
   setFrameStatus("loaded");
   sendState();
   elements.frame.contentWindow?.postMessage(
@@ -636,7 +666,7 @@ window.addEventListener("keydown", (event) => {
     elements.search.focus();
     return;
   }
-  if (typing) return;
+  if (typing || event.defaultPrevented || (event.code === "Space" && event.target instanceof HTMLButtonElement)) return;
 
   if (event.key === "j" || event.key === "ArrowDown") {
     event.preventDefault();
@@ -644,11 +674,11 @@ window.addEventListener("keydown", (event) => {
   } else if (event.key === "k" || event.key === "ArrowUp") {
     event.preventDefault();
     adjacentExample(-1);
-  } else if (event.key.toLowerCase() === "r") {
+  } else if (event.key.toLowerCase() === "r" && state.mode === "single") {
     elements.reload.click();
   } else if (event.key.toLowerCase() === "g") {
     elements.toggleView.click();
-  } else if (event.code === "Space") {
+  } else if (event.code === "Space" && state.mode === "single") {
     event.preventDefault();
     elements.pause.click();
   }

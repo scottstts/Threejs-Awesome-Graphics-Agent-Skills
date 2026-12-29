@@ -16,8 +16,7 @@ Use this reference for reusable profile sweeps, rail skins and caps, oriented br
 
 ## Sculpted frame profile
 
-In the `sculpted-gallery-frame` example, the frame is not a beveled box. A
-normalized rail coordinate `t` drives a profile assembled from named lobes:
+For a shaped frame, use a normalized rail coordinate `t` to evaluate named profile lobes.
 
 ```text
 crown:
@@ -46,14 +45,16 @@ cove:
 terminal depths, preventing a crown shape from meeting the artwork or wall
 with an accidental vertical edge.
 
-The profile uses `92` samples. This is deliberate high curvature
-resolution for close hero framing, not a universal default.
+For a close view, try 92 samples across the profile. Reduce them until
+the narrow grooves or their grazing highlights begin to shift, then refine
+the affected intervals. Keep the end samples identical on adjoining rails.
 
 ## Rail mesh emission
 
 Each of four orientations has its own coordinate mapping. The profile travels
-across the rail width while `s` travels along the frame side. Top/bottom rails
-use `132` length segments; left/right use `156`.
+across the rail width while `s` travels along the frame side. For a straight
+rail with a constant profile, connect two end rings. Add length segments
+where bending, displacement or changing relief needs them.
 
 For every profile sample and length sample, emit:
 
@@ -73,16 +74,20 @@ outer wall
 two end caps
 ```
 
-The index winding helper emits:
+For a quad with a at (s,t), b along +s, c along +t and d opposite a,
+choose the order for each skin from its intended outward direction.
 
 ```text
-a, b, c
-b, d, c
+if dot(cross(b - a, c - a), outward) > 0
+    (a,b,c), (b,d,c)
+else
+    (a,c,b), (b,c,d)
 ```
 
-Normals are computed after all faces are assembled; a bounding sphere is also
-computed. Four rail meshes meet at miter-like endpoints because their length
-shrinks/expands as `t` moves from inner to outer edge.
+Check for degenerate faces first. Test edge orientation across every seam
+and positive signed volume per closed rail. Split shading vertices at sharp
+edges before computing vertex normals. At a miter, interpolate the length
+endpoints from inner to outer corners with the same t on both rails.
 
 ## Semantic dimensions and material fit
 
@@ -100,9 +105,9 @@ art card Z = rail offset + profileDepth(innerRimT)
 This keeps artwork, mat, frame profile, and backing coupled. Avoid tuning their
 Z positions independently.
 
-The same file pairs the geometry with walnut, antique-gold, and ebony material
-bundles. Geometry is judged under grazing spotlights and shadow maps, so profile
-depth must create readable highlights without bloom.
+Inspect the profile in clay, then in the intended finish under grazing
+light. Check that the beads catch distinct highlights with bloom disabled.
+Use the same rail cross-section to compare varnished wood and metal.
 
 ## Tree ring emission
 
@@ -131,12 +136,11 @@ geometric face normals.
 
 ## Semantic mesh writer
 
-The `procedural-financial-tower` compiler under
-`$threejs-procedural-architecture` accumulates vertices and indices by
-material slot. Modules emit semantic geometry into a shared writer rather than
-constructing one `Mesh` each.
-
-Preserve this contract:
+For a building, let `$threejs-procedural-architecture` determine which
+module owns each exposed interval. Batch the resolved geometry by material
+slot within a visibility region. Use the [assembly helpers](../assets/geometry-quality-kit/assembly.js)
+with `retainParts: true` to trace a failing draw range back to a named part
+after merging.
 
 ```text
 module plan
@@ -176,10 +180,10 @@ Derive LOD from the generator:
 
 ## Observed limitations
 
-- The gallery frame computes smooth normals across all connected frame faces.
+- Check every rail in single-sided clay. Mirroring a profile across a corner reverses winding. Test signed volume on each closed rail and split normals at intentional creases.
   If hard backing edges become visible, duplicate vertices by smoothing group.
-- Its profile and segment counts are expensive for many frames. Cache geometry
-  by dimension set and add a lower-detail authored profile.
+- For repeated frames, cache geometry by dimension set and simplify the profile
+  at smaller projected sizes.
 - The four rails are separate meshes; a larger gallery may need material-based
   merging after transforms are fixed.
 - Global `computeVertexNormals()` cannot infer semantic hard edges.

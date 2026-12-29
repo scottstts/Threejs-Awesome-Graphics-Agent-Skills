@@ -28,26 +28,38 @@ The development adapter owns its scene, runtime integration, metadata, and
 supporting static assets. No central manifest is edited when an adapter is
 added.
 
-Overview thumbnails are captured in a bounded parallel batch in an isolated
-headless browser, so scene startup and shader compilation do not block the
-gallery page. Each thumbnail remains a 960 × 540 render at DPR 1.5 (a 1440 ×
-810 PNG), and the page keeps completed images for the current gallery session.
+The overview loads each subject's saved 1920 × 1080 `example-render.jpeg`.
+Missing previews fall back to a live capture. Open `/?liveThumbnails=1`
+to check every scene in an isolated browser at 960 × 540 and DPR 1.5.
+Selecting a card always runs its current code. Use **Controls** below the
+scene to change viewport, time scale or diagnostic mode, pause, reload or
+capture. Returning to Overview stops the inspected scene. Regenerate a changed preview
+with `node scripts/render-example-thumbnails.mjs <example-id>` and inspect
+the JPEG. Run `npm run test:rain:gpu` with Playwright Chromium installed to
+exercise rain playback, diagnostic modes and the window shader.
 
 ## Example metadata
 
 ```json
 {
-  "title": "Procedural Planet Surface",
-  "description": "Coupled macro terrain, craters, biomes, and procedural normals.",
-  "backend": "WebGPU / TSL",
-  "techniques": ["tangential domain warp", "crater profiles", "altitude filtering"],
+  "title": "Refractive Window Rain",
+  "description": "Layered static and travelling window droplets derive an optical normal that refracts and stochastically blurs a background image, with aspect-fill, color shift, vignette, and lightning presentation.",
+  "backend": "WebGL2 / GLSL refractive surface",
+  "techniques": [
+    "layered hashed droplet and trail field",
+    "finite-difference optical normals",
+    "background refraction and stochastic disc blur",
+    "aspect-correct background fill"
+  ],
   "defaultViewport": { "width": 1440, "height": 900 },
   "defaultDpr": 1,
   "debugModes": [
     { "value": "final", "label": "Final" },
-    { "value": "macro", "label": "Macro height" }
+    { "value": "drops", "label": "Unblurred Drops" },
+    { "value": "raw", "label": "No Color Shift" },
+    { "value": "no-refraction", "label": "No Refraction" }
   ],
-  "controls": ["pause", "timeScale", "dpr", "capture"]
+  "controls": ["pause", "timeScale", "dpr", "debugMode", "capture"]
 }
 ```
 

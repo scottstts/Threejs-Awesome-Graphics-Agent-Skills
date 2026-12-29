@@ -95,15 +95,16 @@
               <span></span>
             </div>
             <p class="eyebrow">No visual systems registered</p>
-            <h2>Add an example to any skill’s <code>examples/</code> directory.</h2>
+            <h2>Add a gallery scene for a skill example.</h2>
             <p>
-              The gallery discovers it automatically when the directory contains
-              <code>index.html</code> and <code>example.json</code>.
+              Place <code>scene.js</code> and <code>example.json</code> in
+              <code>example-gallery/examples/&lt;skill&gt;/&lt;example&gt;/</code>.
+              Import the subject from the matching skill directory.
             </p>
           </div>
 
           <div id="single-view" class="single-view" hidden>
-            <div class="toolbar" aria-label="Example controls" hidden>
+            <div id="example-controls" class="toolbar" aria-label="Example controls" hidden>
               <label>
                 Viewport
                 <select id="viewport">
@@ -156,6 +157,7 @@
                 ></iframe>
               </div>
               <div class="stage-status">
+                <button id="toggle-controls" type="button" aria-controls="example-controls" aria-expanded="false">Controls</button>
                 <span id="frame-status" data-state="idle">idle</span>
                 <span id="frame-metrics"></span>
                 <span id="frame-size"></span>

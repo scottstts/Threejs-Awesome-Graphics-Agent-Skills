@@ -1379,8 +1379,9 @@ function aperturedPrism(outerPoly, innerPoly, z0, z1, outerBevel = 0, bevelSegme
   if (radius > 0) smoothShade(m, SMOOTH.turned);
   return m;
 }
-function smoothShade(m, angle = SMOOTH.top) {
-  m.shading = { mode: "smooth", angle };
+function smoothShade(m, angle = SMOOTH.top, weighting = "uniform") {
+  if (!["uniform","area"].includes(weighting)) throw new RangeError("unknown normal weighting");
+  m.shading = { mode: "smooth", angle, weighting };
   return m;
 }
 function flatShade(m) {
@@ -1474,7 +1475,8 @@ function toYUp(m) {
   return m;
 }
 function toTriangles(m, uvScale = 1) {
-  const fNormals = m.faces.map((f) => norm(faceNormal(m.verts, f)));
+  const rawNormals = m.faces.map(f => faceNormal(m.verts, f));
+  const fNormals = rawNormals.map(norm);
   const smooth = m.shading.mode === "smooth";
   const cosLimit = smooth ? Math.cos(m.shading.angle * Math.PI / 180) : 2;
   const vFaces = Array.from({ length: m.verts.length }, () => []);
@@ -1492,9 +1494,10 @@ function toTriangles(m, uvScale = 1) {
     for (const ofi of vFaces[vi]) {
       const on = fNormals[ofi];
       if (dot(fn, on) >= cosLimit - 1e-9) {
-        nx += on[0];
-        ny += on[1];
-        nz += on[2];
+        const weighted = m.shading.weighting === "area" ? rawNormals[ofi] : on;
+        nx += weighted[0];
+        ny += weighted[1];
+        nz += weighted[2];
       }
     }
     const l = Math.hypot(nx, ny, nz);
@@ -1597,9 +1600,18 @@ function buildGroup(parts, materials, opts = {}) {
     const colorNames = new Set(list.filter((part) => part.colors).map((part) => part.colorName || "color"));
     if (colorNames.size > 1) throw new Error(`meshdata: slot "${slot}" uses conflicting color attribute names: ${[...colorNames].join(", ")}`);
     const colors = anyColors ? [] : null;
+    const ids = opts.partIds ? [] : null;
+    const ranges = [];
     for (const part of list) {
       const m = opts.clean === false ? part : cleanMesh(part);
       const soup = toTriangles(m, opts.uvScale ?? 1);
+      if (ids) {
+        const id = opts.partIds.get(part);
+        if (!Number.isInteger(id) || id < 0 || id >= 2**32) throw new RangeError("invalid part ID");
+        const count = soup.positions.length / 3;
+        ranges.push({id,start:ids.length,count});
+        for (let i=0;i<count;i++) ids.push(id);
+      }
       for (const v of soup.positions) positions.push(v);
       for (const v of soup.normals) normals.push(v);
       for (const v of soup.uvs) uvs.push(v);
@@ -1614,6 +1626,11 @@ function buildGroup(parts, materials, opts = {}) {
     geometry.setAttribute("normal", new BufferAttribute(new Float32Array(normals), 3));
     geometry.setAttribute("uv", new BufferAttribute(new Float32Array(uvs), 2));
     if (colors) geometry.setAttribute([...colorNames][0] ?? "color", new BufferAttribute(new Float32Array(colors), 3));
+    if (ids) {
+      if (geometry.getAttribute("part")) throw new Error("part attribute already in use");
+      geometry.setAttribute("part",new BufferAttribute(new Uint32Array(ids),1));
+      geometry.userData.partRanges = ranges;
+    }
     const mesh = new Mesh(geometry, material);
     mesh.castShadow = opts.castShadow ?? true;
     mesh.receiveShadow = opts.receiveShadow ?? true;

@@ -55,7 +55,7 @@ In Three.js, `scene.environment` supplies prefiltered diffuse irradiance and pre
 
 **The second-sun problem:** outdoor HDRIs contain an extreme-luminance solar disc (`10^3–10^5` relative to sky). PMREM convolution smears that energy into a broad directional lobe that illuminates shadowed geometry from the sun side with zero shadow attenuation, washing out terminators and flattening cast shadows.
 
-Strip solar energy before generating the PMREM environment:
+When a separate directional light supplies the same sun, suppress the duplicate in the lighting map before generating PMREM. Keep the unmodified display image separate.
 
 1. Locate the peak-luminance solar pixel cluster in the equirectangular HDRI.
 2. Measure the angular radius where radiance drops back to the clean surrounding sky gradient.
@@ -67,7 +67,7 @@ Strip solar energy before generating the PMREM environment:
 - **Azimuth alignment:** rotate `scene.environmentRotation.y` so the HDRI's warm sunward horizon matches `sunDir`'s azimuth. Never leave the warm side of the sky fill opposite the shadow-casting sun.
 - **Lower hemisphere replacement:** many stock HDRIs contain mismatched ground (e.g., an asphalt parking lot under a coastal ocean or snowfield). Replace the lower hemisphere with a luminance-matched tone or darkened reflection of the scene's actual terrain/water so upward bounce and undersides carry coherent color.
 - **Measured calibration:** never assume raw HDRI file exposure matches Three.js `DirectionalLight` units. Place a neutral grey card (`albedo = 0.18`) and matte white sphere (`albedo = 0.80`) in the scene, shade one side, and adjust `scene.environmentIntensity` until the shaded up-facing swatch receives `E_sky = S * (DHI / DNI)`.
-- **Backdrop separation:** keep `scene.background` on a built sky model (`$threejs-atmosphere-aerial-perspective`), never the low-res or mismatched fill HDRI.
+- **Backdrop separation.** A distant panorama works for a fixed exterior when the visual sun, horizon and exposure agree. Use a sky model for moving weather or altitude. Verify on chrome and on a shaded diffuse receiver.
 
 ```js
 // Concrete calibration helper: align sun-stripped HDRI and compute physical sky fill

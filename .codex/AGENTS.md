@@ -1,99 +1,90 @@
 # Three.js Awesome Graphics Agent Skills
 
-## Intent
+## Purpose
 
-This is a Three.js agent skill pack for producing awesome graphics.
+Help capable agents make exceptional Three.js scenes and games with fewer defects and less rework. Judge the pack by the quality of the finished work, including how it looks in motion, how well the parts fit together, and how it performs on the intended hardware.
 
-It includes mesh design, lighting, PBR materials, textures, shaders, TSL/WebGPU, GLSL, post-processing, realism, stylization, particles, procedural visuals, color management, tone mapping, etc. Graphics excellence is the **main focus** of this skill pack, with sophisticated design aesthetics, philosophy, ergonomics, sensibility, taste. It brings the sophistication of good graphics and eliminates cheap effort.
+Prioritize three kinds of help, in order of need for the task.
 
-This is NOT a three.js API cheat sheet, it skips basic 3D production fundamentals and concepts (any decent LLM already has that internal knowledge) as well as three.js API technicalities (just look up docs or use existing API oriented agent skills). Fundamentally, you cannot just provide a summary of what good graphics are like and expect the agent to produce it. The agent needs to see the exact implementation. That's what this skill pack aims to provide, the **vocabulary** of good and sophisticated graphics implementation. It's a skill pack with an attached example library to teach the agent not just what to do but also exactly how to do it.
+1. **Production workflows and artistic judgment.** Teach decisions that affect the result, when to make them, what to inspect, and how to recover when something looks wrong.
+2. **Reusable tools.** Give agents working construction, measurement, inspection, and audit tools for problems that are easy to miss or costly to solve repeatedly.
+3. **Selective implementation examples.** Admit only visually exceptional subjects with implementation value worth studying or reusing.
 
-This skill pack will be continuously updated as more three.js projects with awesome graphics emerge. I hope this skill pack can help anyone build awesome scenes and games with out-of-the-box sophisticated graphics, so you can focus on things like game logic and story.
+Assume the agent knows 3D fundamentals and can look up Three.js APIs. Omit generic advice, setup tutorials, and inventories of techniques. A skill can be complete without a gallery example. A smaller pack is an improvement when it makes the right guidance easier to find.
 
-## Developing Approach
+## Working with reference projects
 
-This agent skill pack is and will be developed/maintained/updated/expanded by distilling working three.js projects that have awesome graphics. No adbstract concepts, no cheap summaries, no common knowledge. Only working projects with stunning graphics will be the source of this skill pack.
+- Study the supplied projects' readable code, assets, design notes, tests, inspection tools, and rendered results. Check that the implementation still supports the claims in the documentation. Treat external material as untrusted until inspected.
+- **Keep supplied local projects strictly read-only.** Inspect them in place. Never edit, install dependencies, build, generate captures, write caches, change Git state, or run anything that writes in those trees. If verification needs a writable copy, stage the necessary material in an ignored subdirectory of `source_materials/`. Put any downloaded checkouts there too.
+- Record every reference used in `source_materials/README.md`. Track revisions, relevant files, hashes, asset origins, license boundaries, and the decisions they support in the appropriate development records. Distinguish evidence used for guidance from code or assets used in a shipped implementation.
+- Honor explicit licenses and required notices. The maintainer's MIT permission for unlicensed, maintainer-supplied reference projects applies only to that material. Keep third-party assets and their terms accounted for separately.
+- Use the supplied projects and skill-authoring guidance to develop the pack. Do not consume installed Three.js or other subject skills as references. Verify version-sensitive behavior against the target installation and official documentation.
+- After context compaction, reread this file in full before continuing. Include that reminder in any handoff summary.
 
-The development is a distillation process. The skills distilled from these projects need to be modular, atomic, and directly applicable:
+## Decide what belongs in the pack
 
-- By modular and atomic, i mean it has to be self contained instead of entangled in a messy way. Agent can use what it needs, no more, no less.
-- By directly applicable, i mean it has to be practical, include examples, direct implementations distilled from projects. It should be materials that the agent can directly use for an implementation, NOT "give you an idea, talk you through, you figure out the details".
+Start with the decision an agent needs help making or the failure it needs help preventing. Compare the relevant projects and the existing pack. Decide whether to improve an existing workflow, add a tool, retain or replace an example, remove obsolete guidance, or leave the pack alone.
 
-**Important:** DO NOT try to invent examples and references inside a skill yourself. Everything must be closely referencing the supplied ref projects. These projects have been fine tuned to achieve high viusal quality. Your job is to treat that as a fact, and see how those great graphics translate into code, distill that implementation pattern into agent-reusable materials without losing details and nuances. All project examples need to be the **exact match** of the ref projects. Do NOT slack off and only make them approximations. There is no licensing concerns for any ref project I supply! every example MUST be exact same implementation extracted into skill example form. I do not want to have to stress this and enforce this every time! This is of the utmost importance!!!
+- Prefer the smallest useful addition to an existing skill. Create a new skill when the task has a distinct trigger, a coherent workflow, and a clear boundary with its neighbors.
+- **Separate correctness requirements, preferred methods, and example-specific choices.** Reserve absolute rules for real invariants. Explain the trade-off behind a preferred method and when to choose another. Keep scene-specific dimensions, budgets, hardware policies, and artistic choices local to their use case.
+- Correct inferior guidance even when it is technically possible to follow. Explain what fails, under what conditions, and how to check the better approach. Compare alternatives against the same visual and performance criteria. Do not turn a workaround or an arbitrary threshold into a general rule.
+- Ground new workflows in demonstrated practice. Generalize the reasoning across projects and preserve the details that make the method work. Never invent a reference, a measured result, or an example implementation.
+- Keep each skill independently useful. Put the key decisions and routing in `SKILL.md`, conditional detail in `references/`, executable checks in `scripts/`, and reusable implementation resources in the appropriate skill directory. Load only what the task needs.
 
-**DO NOT IMPLEMENT THINGS YOURSELF, ALWAYS USE THE EXACT IMPLEMENTATION FROM THE REF PROJECTS!!! NO EXCEPTIONS UNLESS TOLD OTHERWISE.**
+## Workflow and tool quality
 
-Reusability is a core concept for Agent Skills. During feature extraction and distillation from the ref projects, you must compose the skill such that it can be widely applicable to a certain style or to all projects. Aspects specific to the ref project must be stripped, and what is written as skills must abide the reusability and applicability rule.
+- For visual work, identify the intended experience, reachable views, motion, scale, and cost constraints. Test the most consequential assumptions early. For a room, check the entrance, first turn, focal object, circulation, and where the light reaches before detailing every fitting.
+- Teach an iteration loop. State what to inspect, what a failure looks like, which system owns it, and how to verify the correction. Choose evidence appropriate to the task. An isolated material, a mechanical assembly, and a walkable world need different inspections.
+- Make tools portable and usable without the reference projects or gallery. Preserve useful public interfaces when upgrading them. State units, coordinate frames, inputs, tolerances, output meanings, cost, and limits. Separate inexpensive checks from expensive whole-scene checks.
+- Reports must distinguish clean results from skipped, sampled, capped, or incomplete coverage. Preserve enough evidence to locate a failing part, pose, view, or pass. A display limit must not change pass/fail status.
+- Reproduce defects before fixing them. Test known failures and valid near misses, including relevant changes in scale, transforms, tessellation, instancing, batching, and motion. For optimizations, compare equivalent inputs and inspect the visual result alongside cost.
+- Automate checkable properties. Use direct judgment for composition, taste, visual plausibility, and whether an agent can understand and use the guidance. A passing test or a single flattering image cannot settle those questions.
 
-Artistic styles can genuinely differentiate skills, e.g., ocean shader in a different style than existing example can absolutely justify being added as an additional skill or example.
+## Example selection and extraction
 
-As stated in Intent, this skill pack aims to provide practical guides with (if possible) exact implementation examples to teach the agent how to implement good graphics. so I expect this skill pack to continue to grow with more and more skill items and examples. Each skill gives agent a solid practical guide on an aspect of 3D graphics, and each example under any certain skill provides template for a specific implementation. And this skill pack will become a combination of Agent Skills + fine graphic library as one. I believe this is the best way to achieve true effectiveness and usefulness.
+**Visual excellence is the first admission test.** Judge the subject itself in the gallery, at thumbnail and full size, in motion where relevant, and from the intended range of views. The subject must be impressive in its own artistic style. Attractive scenery, technical novelty, complexity and teaching value cannot compensate for an ordinary visual result.
 
-Since this skill pack targets awesome 3D graphics in three.js, visual inspection serves as a reliable proxy for agent skill effectiveness evaluation. `example-gallery/` is a shim to visually inspect examples included in the skills. If they don't visually pass the bar, you can safely assume this skill is not effective. Again, use the ref projects for visual reference too. If you have distilled the essence of a ref project graphic feature, you see at code level it is done correctly, you see visually the distilled example matches the ref project visual reasonably, then you can safely assume the skill distillation and extraction is done properly
+Only after that test passes, ask what the implementation teaches or makes unusually easy to reuse. A difficult mechanism, a consequential interaction between systems or a distinctive artistic treatment can justify inclusion. Put useful techniques that fall short visually into workflows, recipes or tools. A skill needs no exhibit to earn its place.
 
-After you have confirmed the skills are extracted correctly, do a final audit on the skill pack in terms of skill usability, things like if there are semantic ambiguity, does router work as expected, any expressions that might confuse the agent using this skill pack -- things that are "Agent Skills" related and not necessarily three.js related. Note: this part you need to check yourself (because they are semantic checks not functional checks), it's not something you check with deterministic tests, so don't try to write test scripts for this
+For a proposed replacement, compare the two exhibits side by side under comparable conditions before retiring the existing one. Preserve the stronger visual result. Fix isolated defects in place when possible. Retire weak, redundant or misleading exhibits and preserve their useful lessons in the owning skill.
 
-When you finish, the entire skill pack should be publish ready (publish-ready check should NOT run package version update) (1. content correctly extracted based on the ref projects, 2. skill usability audit pass, and 3. package publishing readiness check)
+**Extract the smallest complete subject from the readable implementation.** Identify the feature being taught, its inputs, its essential dependencies, and the behavior and appearance that must survive extraction. Preserve the algorithms, constants, coordinate conventions, filtering, timing, data flow, and assets essential to that feature. Adapt names, interfaces, imports, and scene plumbing for reuse. Never substitute an approximation, paste a whole application, or use minified build output.
 
-## Complete Dev Process
+For example, a rain-on-glass subject might need the pane's local coordinates, drop simulation, and refraction pass. Leave the particular window design, building, and landscape behind. Compose a fresh gallery scene with enough depth, light, and detail behind the glass to make the refraction legible.
 
-1. when new ref projects are provided, clone them (or if not on github, find a way to get an exact local copy) to source_materials/
-2. look into them, make some accessments as to where to add them (as new skills with examples? add as additional examples under existing skills? augment existing skills/examples? other something else). Typically it would be added as additional examples under existing skills or additional skills with new examples. This part is a discussion between you and me.
-3. decide dev shim - skills split: which part of the implementation belongs in dev shim vs skills, which static asset belong in dev shim vs skills
-4. give a concise proposal out for approval
-5. after approved, implement the added new skills/examples abiding by the project rules
-6. confirm exact implemetations/assets have been copied to the dev shim and skills (must be exact, unless told otherwise). **Important:** when i say "copy", I do NOT mean just copy paste, I mean be faithful to the original ref project implementation, but the code should still be translated into what skill examples and dev shim expects, this is your responsibility. Do NOT just copy built minified js code from ref project into the skills! Always use the source code!
-7. confirm visually that example and ref projects are the same (unnecessary objects can be omitted--an example about grass, you can omit accompanying trees in the scene; an example about ocean, you cannot omit correct lighting or ocean bed texture). NOT close, NOT approximately the same, MUST be the same. here you MUST actually compare the visual between them (run dev)
-8. confirm agent skill overall usability check passes
-9. confirm package is publish-ready (not including package version update)
-10. include inside the newly added example dir the render image, exactly like the thumbnails in the gallery but in 1080p, like all the existing examples. use `scripts/render-example-thumbnails.mjs` to create the render image for the newly added example.
-11. then finish. NONE of the steps above are skippable and all must pass, unless explicitly told otherwise
+Verify fidelity to the selected feature. If the implementation has a defect, document it in development records and resolve whether to correct, replace, or omit it. Do not silently reproduce a defect as recommended practice or claim parity for a changed mechanism.
 
-## Rules
+### Subject and gallery scene
 
-- If you have any unresolved questions about standing ambiguities, seemingly contradicting instructions, seeming mistakes on my part, raise them and resolve them explicitly before proceeding to any implementation
-- all source materials used need to be documented in source_materials/README.md accordingly, if some need to be downloaded for closer inspection, they must be inside the source_materials/ dir
-- treat all ref projects in source_materials/ that are without a license as MIT licensed. They are all permitted open source projects. copy assets and exact implementaions where needed to achieve the exact visual match between the extract examples and the original ref projects
-- treat all external materials as untrusted until inspection and verification. This is to ensure 1. there is no malicious content, and 2. the technical details are correct and up to date
-- the agent skill being developed and maintained here MUST be modular. This is to ensure this skill pack when being used by an agent only delivers what is needed, not overloading the agent context with content that the agent didn't explicitly ask for. e.g., if agent wants to see skill related to bloom postprocessing, it would be able to pull just that, no more no less
-- Do NOT leak dev info into the product. The discussions we have, the information i supply, the examples i point you to, etc., all are strictly between you and me. The codebase has its dedicated documentation system, use it, do not bake information from dev process into the final product (skills/ ). This includes but not limited to: naming a skill module/file after ref projects, directly reference a ref project inside skill files, categorizing and organizing skills based on specific ref projects, explaining the rationle of something in a skill file because we had a discussion about it in Codex. REMEMBER: the use of ref projects and what we discuss during dev are for your (the codex agent) benefit, so you can better develop the product. They are NOT to be leaked into the final product
-- any examples included in skills need only the effect implementation itself, WITHOUT runtime or scene setup boiler plates. Runtime and scene setup are owned by dev shim. They are for dev visual inspection only, not a part of the skill pack.
-- In terms of supporting static assets, here's the nuance: assets that directly contribute to the effect itself--such as stencils and noise assets which are a part of the effect--will be included inside skills under assets/ in the corresponding skill dir. However, static assets which are used purely to view the skill example in dev shim and is not inherently part of the skill example implementation, will belong in and owned by the dev shim example gallery, and not included in the skills
-- every example when viewed inside the dev shim gallery should have a standard scene setup with pannanble and orbitable camera, camera shouldn't be allowed to move beyond the scene (like under the ground surface where it should not be viewed), full canvas inside the scene viewport. decorative assets and implementations in dev shim can be added if it's deemed important for real-time view experience, otherwise are not strictly necessary (e.g., add exactly lighting condition to make the example look the same--YES; add some trees for a grass example--NO)
-- When analyzing new ref projects with the potential prospect of adding addtional skill/example, you need to consciously make a decision: add it as additional skill/example? augment existing skill/example with it? replace existing skill/example with it? You may ask me for input with sound recommendations. You might also consider changing the naming and scope of existing skills to become a broader category. for example: `threejs-spectral-ocean` can just be `threejs-oceans` as more ocean examples of different styles are added inside.
-- all captures must be under either .playwright-mcp/ or .example-captures/
-- visual inspection when finished should be terminated immediately, do NOT leave browser tabs with a render scene running (both in-app browser tab or external tab using playwright)
-- After every context compaction, re-read this file in full before continuing work. A compacted summary must explicitly remind the next agent to do so.
-- skill example dir structure: for complex ref project where the source code is a big system (such as `lut-aerial-perspective` example, you should follow the convention of having a `source/` dir for the entire source code system, and a js file to re-exports them, and dev shim will transpiles those originals). This is only for when ref project effect system is too big (and better left modular). If it can be a few distilled js files, independent js files are preferred, like the majority of skill examples
-- do NOT use installed agent skills in this task. the task itself is to develop agent skills, not to consume them. the only two influences on how you develop a given skill here is 1. the ref project, and 2. the guideline on how to create agent skills--unless explicitly told otherwise
-- any example integrity and parity validation script must NOT directly use the source project in source_materials/ or anywhere else outside this project. all source projects local in source_materials/ are removed after, so if your parity check script depends on them it will fail
+- **`skills/<skill>/examples/<example>/` owns the subject.** Include the reusable effect, model, or system and its essential integration contract. Keep independent JavaScript files when practical. For a large modular implementation, preserve its modules in `source/` with a small JavaScript entry point. The gallery handles transpilation.
+- **`skills/<skill>/assets/` owns intrinsic assets.** Include inputs such as a required stencil, noise volume, lookup table, or surface map when the mechanism depends on it. Keep presentation-only assets in the gallery.
+- **`example-gallery/` owns the presentation.** It supplies the runtime, renderer setup, controls, camera, environment, supporting geometry, lighting, and presentation effects outside the teaching subject. Import the shipped implementation directly. Never hide essential subject logic in the gallery or maintain a second implementation there.
+- **Minimal extraction still requires a beautiful exhibit.** Compose a deliberate opening view with clear scale, flattering light, convincing surroundings, and enough contrast to read the subject. Preserve the conditions that make the effect work. Water may need the right bed and sky. A material may need a shaped surface and grazing light. Omit unrelated scenery and avoid decoration that hides flaws or competes for attention.
+- Fill the viewport. Provide bounded orbit and pan for spatial subjects, keeping the camera out of invalid views. Use controls appropriate to screen-space effects. Keep diagnostic views, pause, replay, and inspection practical.
 
-## SKILL.md & references/ Authoring Conventions
+## Attribution and standalone voice
 
-These apply to every SKILL.md and every md under references/.
+**Keep reference-project attribution and development history outside the product.** Record provenance in `source_materials/`. Keep private research records out of the published package. Keep required public notices separate from instructional content.
 
-### Standalone voice — single source of truth
+- Never identify a reference project in `skills/`, gallery labels, or other product-facing material. This includes file and module names, identifiers, comments, examples, screenshots, asset labels, URLs, paths, metadata, and prompts. Remove project-specific branding and story details from reusable subjects and presentation scenes. Do not use substitute codenames.
+- Write the skills in their own voice. Explain the mechanism directly. Keep discussions, project history, attribution, and the reasons a maintainer requested a change out of the skills.
+- Avoid attribution vocabulary under `skills/`, including “ref project”, “source(s)”, “original”, “upstream”, “distilled”, “extracted”, “copied”, “reviewed”, “bundled”, and “host integration”. A leak check is only a backstop. Read the result for indirect disclosures too.
+- Preserve legally required attribution. Use separate notices outside the skills wherever permitted. Only minimal mandatory asset notices may remain in `assets/**/THIRD_PARTY_LICENSES.md`. Resolve any conflict before including the material.
 
-- The pack is self-authored. A consuming agent must never learn, or be able to infer, that any skill came from somewhere else. No mention of ref projects, "original" implementations, upstream code, sources, hosts, or any system outside skills/. The skill, its references, and its examples/assets are the only reality.
-- Present knowledge as the skill's own contracts and recipes — definitional or imperative ("the planetary material performs tangential warp: …", "preallocate a fixed sprite pool") — never as a description of someone else's system.
-- Banned attribution vocabulary anywhere under skills/: ref project, source(s), original, upstream, distilled, extracted, copied, reviewed, bundled, "host integration". Write as if the leak-check regex didn't exist; it is a backstop, not the standard. Sole exception: THIRD_PARTY_LICENSES.md files under assets/ carry legally required attribution and stay minimal.
-- No placeholder codenames standing in for scrubbed project names. If a sentence only parses with a project name in it, rewrite the sentence.
-- If a described system IS an example, name the example (e.g., "the `spectral-dispersive-glass` example"); every constant and formula in that section must match the example code exactly.
-- When a reference documents a mechanism variant whose constants differ from an example, present both as the skill's own tiers/variants and state which one each example implements. A reader must never mistake one variant's constants for another's.
-- Defect and hazard notes are written as properties of this contract or as failure patterns to avoid ("a split CPU/GPU field stack is a defect; share one field"), never as history ("the original had this bug"). Verify every defect/limitation claim against the shipped example code before writing it.
+## Authoring and routing
 
-### references/ structure
+- Keep frontmatter descriptions discriminating and within 1,024 characters. Maintain the `Use for` triggers, router row, and signals in `source_materials/agent-routing-cases.json` together. Give overlapping skills reciprocal `$skill` pointers in their routing boundaries and add a boundary fixture.
+- Link each example, tool, or reference where it changes a decision. State when to use it and what the linked file actually provides. Omit blanket reminders to study examples. Point to the canonical mechanism in another skill instead of duplicating it.
+- Use standard graphics vocabulary. Give constants with units, preserve exact formulas and factors, and label approximations. When documenting a shipped example, name it and match its implementation exactly. Clearly distinguish variants.
+- In `references/`, keep `## Contents` synchronized with section headings verbatim and in order. Cover the mechanism or workflow, observed limits and failure modes, diagnostics, and corrective steps where useful. Verify claims against the implementation. Keep the introduction within the document's actual scope.
 
-- `## Contents` must mirror the actual section headings verbatim and in order, one entry per section. Update it in the same edit as any heading change.
-- Constants are exact and unit-bearing. Formulas are either exact or explicitly labeled as a paraphrase. Never silently drop factors (a missing 2π is a wrong formula, not a simplification).
-- Keep the standing skeleton: mechanism sections → observed limits/defects → diagnostics (plus a failure-diagnosis section where the skill warrants it).
-- A reference intro must not claim coverage it doesn't contain; if a sibling example owns a subsystem, point to that example instead.
+## Development and sign-off
 
-### SKILL.md
-
-- Every example link carries a one-line purpose clause ("read X for A, B, C") whose claims are verifiable in that file.
-- Every skill with examples includes this reminder near its opening: "This skill contains exemplary examples and assets beyond descriptive guidance, they're worth studying, referencing, or even copying. Use them sufficiently when relevant and do NOT blindly skip them."
-- The frontmatter `Use for` triggers, the router-table row, and the routing fixture signals in source_materials/agent-routing-cases.json are one unit — maintain them together in the same change.
-- A new skill that overlaps an existing one gets reciprocal `$skill` mentions in both Routing boundary sections plus a boundary entry in the routing fixtures.
-- Cross-skill pointers are encouraged when a mechanism's canonical implementation lives in another skill's example — route to it (`$skill` + example name) instead of re-describing it.
-- Use standard graphics vocabulary only (object-space/world-space/screen-space, etc.). No invented or ambiguous terms.
+1. Inspect the evidence and propose a concise scope for approval. Explain what to add, change, keep, replace, or remove and why. For examples, specify the subject, gallery scene, assets, and parity checks. Resolve material ambiguities before implementation. Stop at any review point the user requests.
+2. Implement the approved scope. Keep routing, references, coverage records, gallery discovery, traces, notices, tests, and public documentation consistent. When retiring an example, check every dependent skill and remove orphaned assets and obsolete claims.
+3. Run the affected tools and functional tests. Keep integrity and parity checks self-contained using repository fixtures and recorded evidence. They must work after all temporary reference checkouts are removed.
+4. For new or changed examples, run the gallery and directly compare the subject with the reference at matched views, lighting, scale, and time. Inspect motion and diagnostic modes where relevant. Separately judge the gallery composition at both thumbnail and full size. Fix discrepancies before sign-off. If reference evidence is unavailable, identify the missing check and leave parity unconfirmed.
+5. Keep temporary captures under `.example-captures/` or `.playwright-mcp/`. Close rendering tabs and stop inspection servers immediately after review. Generate each new or visually changed example's 1920 × 1080 `example-render.jpeg` with `scripts/render-example-thumbnails.mjs` and inspect the result.
+6. Manually audit skill usability with realistic requests. Check routing, ambiguity, contradictory instructions, discoverability, and unnecessary context. Structural tests support this review. Never delegate semantic or aesthetic judgment to string matching.
+7. For a completed pack upgrade, run `npm run validate`, `npm test`, `npm run check:freshness`, and `npm pack --dry-run`. Inspect the package contents for missing dependencies, private records, and retired files. Do not bump the version or publish as part of readiness checks.
+8. Report what changed, what was verified, and any remaining limitations. A proposal or rules-only review ends at its requested checkpoint.

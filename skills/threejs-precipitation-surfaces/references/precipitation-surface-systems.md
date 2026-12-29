@@ -1,9 +1,8 @@
 # Precipitation Surface Systems
 
-Precipitation reads as real only when particles, surface masks, normals,
-roughness, and impact residue share the same event state. The following
-contracts describe two reusable families: snow accumulation and wet rain
-puddles.
+Share weather progress across particles, surface materials and impact
+residue. For close shots, also synchronize individual events. Choose this
+level of detail by whether the eye can follow a drop to contact.
 
 ## Contents
 
@@ -13,6 +12,7 @@ puddles.
 - Object snow capping
 - Wet puddle contract
 - Rain streaks and splashes
+- Scheduled impacts
 - Debug outputs
 - Boundaries and failure modes
 
@@ -120,37 +120,67 @@ but convert from world units to local units using the mapped normal length.
 
 ## Wet puddle contract
 
-Wet asphalt is a material transition driven by rain progress. Use separate
-progress bands: roughness changes early, ripple normals arrive as the rain
-becomes heavy.
+Separate slow wetting from individual disturbances. Modulate coverage by
+exposure and surface relief, blend wet and dry roughness, then perturb the
+normal only where the film is present. Use actual contact coordinates in
+surface metres. For a finite basin distinguish the stone response, submerged
+bottom and water surface. Inspect occlusion from roofs and bordering trim.
 
-```glsl
-float roughnessProgress = smoothstep(0.0, 0.75, uRainFactor);
-float normalProgress = smoothstep(0.75, 1.0, uRainFactor);
-float puddleNoise = getPuddle(vPosition.xy * 15.0);
-float puddleMask = smoothstep(0.0, 1.0, puddleNoise) * normalProgress;
-```
-
-The puddle roughness is intentionally collapsed toward the `0.0..0.1` range
-inside the mask. Ripple normals are analytic: every local cell emits expanding
-rings with finite-difference slope estimation. Keep the ripple normal separate
-from the static asphalt normal until the final normal handoff.
+In `wet-puddle-rain`, use local XY on a metre-wide plane rotated to face
+up. Roughness blends toward `clamp(1 - mask, 0, .1)` over progress 0–0.75.
+The mask itself multiplies the shaped noise by a 0.75–1 smoothstep. The
+3 × 3 ripple neighbourhood uses local XY × 40, a hashed centre in each
+cell and phase `fract(.9 * seconds + hash)`. Project the two slope components
+onto the view-space surface once. The gallery fades the display edge and
+shares that coverage with splashes. A reusable road needs no radial fade.
 
 ## Rain streaks and splashes
 
-Rain streaks can be instanced quads. Their fragment shape may use an uneven
-capsule SDF and alpha around `0.1 * rainProgress`. Splash placement should use
-surface sampling weighted by upward normals.
+The example's drops fall 2 m at 2.5 m/s. Streak and splash alpha ramp
+over progress 0–0.5. Pass the same elapsed seconds to both systems, even
+on pause or seek. Keep both meshes under an identity world transform.
+Splashes sample visible static triangles by world area after filtering
+geometric normals against world up. Pass exposed receivers only. Rebuild
+after changing transforms or visibility. Use `accept(mesh)` for exclusions
+and `coverage(worldPoint)` for fractional acceptance. The last 30% of each
+splash cycle plays a 4 × 5 flipbook, clamped to tile 19. The gallery
+`splashes` view hides the road and boosts splash opacity tenfold. The ripple field,
+streaks and splash points have independent phases.
 
-```js
-const skyWeight = normal.dot(new THREE.Vector3(0, 1, 0)) >= 0 ? 1 : 0;
-geometry.setAttribute("skyWeight", new THREE.BufferAttribute(weights, 1));
-sampler.setWeightAttribute("skyWeight");
+## Scheduled impacts
+
+For individually legible contacts, one table can drive both bead flight
+and surface response. Each RGBA texel holds x, z, rate and phase. A zero
+rate disables a cell. The instance attribute repeats the same rate and phase.
+Use unfiltered integer reads so neighboring clocks never mix. For example,
+use a 112 × 14 table with jittered positions, rates of `0.713 + 0.428 * rand()`
+cycles per second, and a uniform phase in [0,1). Leave dry strips empty.
+Apply the same density threshold to the same seed in both passes. In this
+calibration, water is 1 over water and 0 over stone.
+
+```text
+p = fract(timeSeconds * speed * rate + phase)
+rise = (1 - (1 - p)^2) * (4.46 + 0.231 * water)
+age = 1 - p
+band = distanceMetres - 0.254 * age
+wave = sin(253 * band) * exp(-1381 * band²)
 ```
 
-Each splash instance owns a progress attribute. A flipbook shader maps progress
-to a tile in a `4 x 5` atlas, fades by rain progress, and uses additive
-blending. The splash mesh should face the camera around Y.
+This treatment runs backwards. A ring contracts to its point as p approaches
+one, then the bead rises on wrap. The ring disappears between 0.064 and
+0.094 m from the event, and between ages 0.182 and 0.442. Its slope fades
+as the pixel footprint grows. Multiply the wave by the two fade factors,
+then by `1 - smoothstep(.85, 3.54, 253 * length(fwidth(surfaceMetres)))`.
+Multiply by the radial offset divided by `max(distanceMetres, .002)` to
+obtain a bounded slope direction. Keep the jittered centre far enough from each
+cell edge for this single-texel lookup. To play forward, evaluate the entire
+event at reversed time. Changing the airborne velocity alone breaks contact.
+
+For irregular ground, resolve the first exposed hit along the weather
+direction, retain receiver ID, local coordinates and normal, and reject
+occluded surfaces. A normal test alone admits sheltered floors. Where
+impacts need a flipbook, align the first visible frame to that same hit.
+Keep the event fixed as the camera moves.
 
 ## Debug outputs
 
@@ -178,5 +208,4 @@ Known failure modes:
 - object snow uses world coordinates and slides under animation;
 - puddle masks are independent of roughness and normal changes;
 - splashes sample all triangles and appear under objects;
-- rain progress affects particles but not the material, or the reverse;
-- license notices are stripped from GPL-derived rain code.
+- rain progress affects particles but not the material, or the reverse.

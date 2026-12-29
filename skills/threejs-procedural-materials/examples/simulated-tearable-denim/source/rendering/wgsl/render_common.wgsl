@@ -25,7 +25,7 @@ struct FrameU {
   // floor: height (m), texture repeats per metre, 1 if drawn, texels per repeat of the base colour and
   // normal maps (they are a crop of the tile at its centre)
   floor: vec4<f32>,
-  // per light (key, overhead), its shadow seen from the floor: angular radius of the source (rad),
+  // per light (key, overhead), its shadow seen from the floor: angular radius of the emitter (rad),
   // depth range of its shadow projection (m), extent of the projection (m), coverage-map texels per side
   keyCov: vec4<f32>,
   overCov: vec4<f32>,

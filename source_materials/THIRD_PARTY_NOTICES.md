@@ -1,7 +1,7 @@
 # Third-Party Notices
 
-This package includes or adapts MIT Three.js reference material and
-assets used by distributed skills. Source revisions and file hashes are recorded
+The following licenses and credits apply to the identified implementations
+and assets. The development repository records revisions and file hashes
 in `source_materials/trace-manifest.json`.
 
 ## scottstts/ivory-kingdom
@@ -42,17 +42,6 @@ in `source_materials/trace-manifest.json`.
   - `skills/threejs-water-optics/assets/interactive-pool-volume/ypos.jpg`
   - `skills/threejs-water-optics/assets/interactive-pool-volume/zpos.jpg`
   - `skills/threejs-water-optics/assets/interactive-pool-volume/zneg.jpg`
-
-## gioeledallapozza/FFTOCEAN
-
-- Source: https://github.com/gioeledallapozza/FFTOCEAN
-- License: MIT by project rule
-- Used in: `skills/threejs-spectral-ocean/examples/stylized-above-below-ocean/`
-- Includes adapted stylized ocean, foam, seafloor caustic, sky, and underwater
-  Beer-Lambert shader mechanisms.
-- Bundled assets:
-  - `skills/threejs-spectral-ocean/assets/stylized-above-below-ocean/foam.webp`
-  - `skills/threejs-spectral-ocean/assets/stylized-above-below-ocean/sand.webp`
 
 ## momentchan/r3f-procedural-grass
 
@@ -185,7 +174,8 @@ source examples. Its package build output is not copied into skill examples.
 - Source: https://github.com/rocksdanister/rain
 - License: no license observed; treated as MIT by project rule.
 - Used in: `skills/threejs-temporal-surfaces/examples/refractive-window-rain/`
-- Includes the copied procedural droplet, refraction, blur, and presentation shader.
+- Includes the adapted procedural droplet, refraction, blur, and presentation shader.
+- The shader credits Dave Hoskins for its hash function.
 - Dev-only copied asset:
   - `example-gallery/examples/threejs-temporal-surfaces/refractive-window-rain/assets/background.webp`
 
@@ -204,18 +194,6 @@ source examples. Its package build output is not copied into skill examples.
 - Used in: `skills/threejs-parallax-occlusion-mapping/examples/silhouette-relief/`
 - Includes the copied TSL POM march and adapted curved-shell, height-map,
   normal, self-shadow, and shadow-depth material assembly.
-
-## bandinopla/threejs-easyfire
-
-- Source: https://github.com/bandinopla/threejs-easyfire
-- Copyright: 2026 Pablo Bandinopla
-- License: MIT
-- Used in: `skills/threejs-procedural-vfx/examples/volumetric-fluid-fire/`
-- Includes adapted WebGPU volumetric fire, coupled fluid compute passes,
-  mesh-surface emitters, signed-distance collisions, temperature-tier volume
-  scattering, and render-pipeline integration.
-- Dev-only copied asset:
-  - `example-gallery/examples/threejs-procedural-vfx/volumetric-fluid-fire/assets/demo-scene.glb`
 
 ## N8python/diamonds
 

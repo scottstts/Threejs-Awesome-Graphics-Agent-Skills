@@ -8,13 +8,13 @@ material uses WebGPU/TSL. Constants below describe this calibrated flower body.
 
 ## Contents
 
-1. Coordinate and geometry contract
-2. XPBD neo-Hookean mechanics
-3. Damping, contact, and sleep
-4. Refractive receiver and transmissive material
-5. Observed limits and defects
-6. Diagnostics and validation
-7. Failure diagnosis
+- Coordinate and geometry contract
+- XPBD neo-Hookean mechanics
+- Damping, contact, and sleep
+- Refractive receiver and transmissive material
+- Observed limits and defects
+- Diagnostics and validation
+- Failure diagnosis
 
 ## Coordinate and geometry contract
 

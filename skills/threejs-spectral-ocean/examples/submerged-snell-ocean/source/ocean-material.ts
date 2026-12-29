@@ -470,7 +470,7 @@ export function createOceanSurfaceMaterial(
   /**
    * The dedicated structure pass has already solved the optical path and
    * rasterized its vertices at their refracted screen positions. Sample it at
-   * this water pixel directly; depth only reconstructs the source path length
+   * this water pixel directly; depth only reconstructs the optical path length
    * needed by above-water Beer-Lambert attenuation.
    */
   const sampleInterfaceStructure = (

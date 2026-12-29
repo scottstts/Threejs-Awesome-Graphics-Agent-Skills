@@ -9,15 +9,15 @@ camera, orbit controls, and an optional environment texture.
 
 ## Contents
 
-1. Strand and host geometry contract
-2. Root placement and grooming
-3. Verlet compute and hand contact
-4. Tapered ribbon shading
-5. Interactive contract
-6. Reusable API contract
-7. Limits and observed failure patterns
-8. Diagnostics
-9. Failure diagnosis
+- Strand and host geometry contract
+- Root placement and grooming
+- Verlet compute and hand contact
+- Tapered ribbon shading
+- Interactive contract
+- Reusable API contract
+- Limits and observed failure patterns
+- Diagnostics
+- Failure diagnosis
 
 ## Strand and host geometry contract
 

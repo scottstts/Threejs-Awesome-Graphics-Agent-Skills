@@ -7,10 +7,6 @@ description: Build raymarched space phenomena in Three.js. Use for black-hole le
 
 Treat these effects as numerical renderers with explicit integration state. The visual character depends on coordinate choice, step policy, and how rays interact with emissive structures.
 
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
-
 ## Workflow
 
 1. Define the effect-space transform and camera ray.
@@ -32,11 +28,6 @@ Read
 for footprint-filtered skies, flux-conserving star point spreads, dust
 extinction, bright sources under display clipping, progressive accumulation,
 and the bloom kernel a compact source needs.
-
-Read the
-[curved-ray accretion volume](examples/curved-ray-accretion-volume/curved-ray-effect.js)
-for the inverse-square steering loop, thin disk density, front-to-back
-accumulation, deterministic star environment, and integrator diagnostics.
 
 Read the
 [Schwarzschild geodesic black-hole effect](examples/schwarzschild-geodesic-black-hole/geodesic-black-hole-effect.js)

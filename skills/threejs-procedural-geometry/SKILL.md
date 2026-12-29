@@ -10,10 +10,6 @@ Treat polygon operations as the design model and triangle emission as the final
 compilation step. Do not declare an object complete until its topology,
 assembly relationships, semantic measurements, and fixed views all pass.
 
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
-
 ## Craft loop
 
 1. Define units, local/world frames, dimensions, bounds, primary profiles,
@@ -76,12 +72,16 @@ audit contracts.
   built `Object3D` hierarchy for true clipped coplanar overlap, invalid mesh
   data, missing materials, substantial triangle-crossing clashes, unintended
   curved-surface `auditFaceting`, ground-chain `auditSupport`, and group-filtered
-  `auditGroupClearance` (e.g., `['plant', 'solid']`).
+  `auditGroupClearance`. Use `auditBearings` for independent feet and
+  `selfIntersections` for folded surfaces. Gate on `status`, then read
+  `coverage` and drill down by name. A display limit only clips evidence.
 - [geometry-contract.js](assets/geometry-quality-kit/geometry-contract.js)
   runs object-specific measurements without imposing project-specific shape
   semantics.
 - [assembly.js](assets/geometry-quality-kit/assembly.js) preserves named parts
-  for auditing, then builds one draw mesh per material slot after gates pass.
+  for auditing, then builds one draw mesh per slot. Enable `retainParts` for
+  vertex IDs and range lookup. Use `auditMotion` to test the real rig through
+  intermediate poses. All five modules include TypeScript declarations.
 - [selftest.js](assets/geometry-quality-kit/selftest.js) plants known defects
   and verifies the modeling, topology, contract, assembly, z-fight, and clash
   paths; run it after placing or adapting the kit.
@@ -89,13 +89,8 @@ audit contracts.
 ## Mechanism references and implementations
 
 Read [references/profile-sweeps-and-mesh-writers.md](references/profile-sweeps-and-mesh-writers.md)
-for the exact sculpted-frame profile, rail emission, tree rings, semantic mesh
-writer, and their observed scaling limits.
-
-Read the
-[sculpted gallery frame geometry](examples/sculpted-gallery-frame/frame-geometry.js)
-for profile sweeps, miter-like rail mapping, deliberate cap ownership, PBR
-surface bundles, grazing highlights, selective bloom, and geometry diagnostics.
+for a sculpted rail profile, winding at miters, branch rings, material slots
+and detail selection.
 
 Read
 [references/complete-submarine-assembly.md](references/complete-submarine-assembly.md)
@@ -138,11 +133,6 @@ for a 176-object torso/head/arm/hand/hip/leg/foot assembly with five-finger
 hands, 891,809 emitted triangles, fourteen PBR identities, exact polygon cuts,
 angle-limited bevels, split corner normals, and derivative-filtered object-space
 roughness and bump.
-
-Read the
-[procedural financial tower compiler](../threejs-procedural-architecture/examples/procedural-financial-tower/building-system.js)
-for semantic placement compilation and material-slot instancing at building
-scale.
 
 ## Failure conditions
 

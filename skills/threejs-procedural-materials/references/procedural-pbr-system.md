@@ -135,21 +135,16 @@ per object.
 
 ## Gallery authored PBR identities
 
-The `sculpted-gallery-frame` example under `$threejs-procedural-geometry`
-defines distinct frame surfaces with real texture and response bundles:
+Separate substrate, finish and wear. A varnished walnut rail has a dielectric
+base and a clearcoat highlight. Keep grain aligned with the sweep and change
+direction at the mitre. Exposed metal leaf gets its own coverage mask. Treat
+tarnish, dust and chipped areas as changes to the layer stack. Match the width
+of a reflected strip light before using color contrast to distinguish finishes.
 
-| Surface | Roughness | Metalness | Clearcoat | Clearcoat roughness | Bump |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| walnut | 0.42 | 0.04 | 0.62 | 0.28 | 0.022 |
-| antique gold | 0.24 | 0.78 | 0.24 | 0.20 | 0.012 |
-| ebony | 0.40 | 0.03 | 0.70 | 0.24 | 0.018 |
-
-Wall plaster stays near roughness `0.94–0.96`, floor `0.92`, and mat board
-`0.92`. These ranges preserve material separation before bloom.
-
-Chandelier bloom meshes intentionally use `MeshBasicMaterial`, with bulb and
-filament materials marked `toneMapped = false`. That is contribution ownership
-for a stylized light source, not a physically based metal recipe.
+At a grazing angle compare the same rail in clay, with a neutral roughness,
+then with the finish. A kink in all three views belongs to the profile or its
+normals. A seam appearing only with the finish belongs to projection, tangent
+orientation, filtering or a mask.
 
 ## Selection rules and limitations
 
@@ -175,8 +170,6 @@ Observed limits:
   and making backend migration harder.
 - Its custom lighting must be checked for energy consistency and environment
   parity.
-- The gallery’s chandelier basic materials rely on selective bloom and are not
-  a substitute for lit metal in non-emissive views.
 - The game terrain uses undefined reversed-edge `smoothstep` in wetness
   expressions; write portable equivalent logic.
 - The planetary material has approximate rather than exact geometry/material

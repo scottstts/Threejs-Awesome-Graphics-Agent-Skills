@@ -1,15 +1,11 @@
 ---
 name: threejs-procedural-materials
-description: Author production procedural materials in Three.js. Use for simulated paper burning with coupled sheet combustion and pyro fluids, luminescent jellyfish with simulated appendages and layered tissue optics, luminescent butterflies with articulated scale glints and finite wing emitters, hybrid texture-backed PBR soil and moss with procedural displacement and masks, upward-facing model moss accumulation, atlas filtering, specular AA, planet-space fields, terrain wetness, deformable granular sand with mass-coupled grain shading, simulated tearable denim with implicit yarn mechanics, wear-driven failure and frayed fibres, woven cloth with GPU XPBD mechanics and yarn microstructure, simulated fur with interactive grooming and strand shading, lava and emissive surfaces, reflective wave-optical diffraction gratings, air-film-air soap bubbles with Airy interference, raytraced diamond and gem refraction with internal reflection and dispersion, image-space glass transmission with spectral dispersion and volume absorption, deforming softbody jelly materials with XPBD mechanics and refractive caustics, per-instance dissolve, authored PBR identities, derivative normals, and custom direct-light shadow modulation.
+description: Author production procedural materials in Three.js. Use for calibrated PBR ranges, scan projection, triplanar normals, atlas filtering, specular AA, per-instance variation, layered weathering, soil, moss, lava, wetness, derivative normals, thin-film bubbles, diffraction gratings, transmissive glass, diamond dispersion, softbody jelly, granular sand, woven cloth, tearable denim, fur, luminous tissue, butterfly wings and burning paper.
 ---
 
 # Procedural Materials
 
 Build a material from surface identity and causes. Color, roughness, metalness, normal, transmission, and emission should describe the same surface—not unrelated noise textures.
-
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
 
 ## Material graph order
 
@@ -31,16 +27,6 @@ per-instance dissolve, and authored PBR response bundles. Read
 albedo/metal/dielectric/roughness tables, PBR map measurement before
 thresholding, TSL triplanar whiteout normals, multi-scale tiling breakup,
 derived shader maps for basecolor-only models, and thick-media absorption traps.
-
-Read the
-[sculpted gallery frame geometry](../threejs-procedural-geometry/examples/sculpted-gallery-frame/frame-geometry.js)
-for walnut, antique-gold, and ebony texture/roughness/metalness/clearcoat
-bundles under a grazing-light setup.
-
-Read the
-[procedural planet surface](../threejs-procedural-planets/examples/procedural-planet-surface/planet-system.js)
-for shared geological, climate, water, biome, roughness, and derivative-normal
-causes on a procedural planetary surface.
 
 Read the
 [lava flow surface material](examples/lava-flow-surface/lava-surface.js)
@@ -200,6 +186,20 @@ moisture, warped cracks, and upward-facing model moss accumulation.
 - a softbody solver uses variable integration steps or an uncoupled rest-stress split that injects energy after damping;
 - granular displacement, airborne grains, settled-bed shading, and shadow fields advance from different simulation clocks;
 - sand grain sparkle is an unfiltered high-frequency lookup that aliases under grazing motion;
+
+## Test material delivery
+
+Inspect the decoded texture and channel packing, then prove a visible draw
+uses the intended UV set, scale, color space and mip chain. Replace one
+channel with a sentinel and compare the affected pixels. Repeat on the far
+mesh, shadow caster and reflection pass. If a freshly loaded map makes no
+difference, trace material replacement and binding before tuning its gain.
+
+Key reusable material variants by the inputs that change shader structure.
+Keep per-object conditions in instance data when batching. Rebuild cached
+patterns when their geometry or projection contract changes. Check that relief
+dies away under supports using the same clearance field in the displacement,
+normal and depth paths.
 
 ## Routing boundary
 

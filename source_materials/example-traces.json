@@ -34,160 +34,160 @@
         ]
       }
     ],
-  "threejs-water-optics/luminescent-water": [
-    {
-      "source": "author-local-luminescent-water",
-      "files": [
-        "index.html"
-      ],
-      "mechanisms": [
-        "staggered shallow-water transport",
-        "advected luminous film",
-        "RGB caustics",
-        "coupled wet terrain"
-      ],
-      "assets": [
-        {
-          "sourcePath": "rock-ao.jpg",
-          "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-ao.jpg"
-        },
-        {
-          "sourcePath": "rock-basecolor.jpg",
-          "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-basecolor.jpg"
-        },
-        {
-          "sourcePath": "rock-displacement.jpg",
-          "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-displacement.jpg"
-        },
-        {
-          "sourcePath": "rock-normal.jpg",
-          "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-normal.jpg"
-        },
-        {
-          "sourcePath": "rock-roughness.jpg",
-          "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-roughness.jpg"
-        },
-        {
-          "sourcePath": "bg.hdri",
-          "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/bg.hdri"
-        }
-      ],
-      "boundary": "reference-extraction",
-      "divergences": [
-        "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
-        "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
-        "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
-        "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
-        "the inspection document selects the exact Three.js 0.180.0 renderer, TSL and addons; PostProcessing is retained; navigation uses the supplied periodic CPU terrain lookup and nominal water-level clearance without simulation-buffer readback"
-      ]
-    }
-  ],
-  "threejs-procedural-materials/simulated-paper-burning": [
-    {
-      "source": "author-local-simulated-paper-burning",
-      "files": [
-        "index.html"
-      ],
-      "mechanisms": [
-        "coupled sheet combustion",
-        "GPU sheet mechanics",
-        "3D pyro fluid",
-        "soot deposition"
-      ],
-      "assets": [
-        {
-          "sourcePath": "floor-basecolor.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-basecolor.jpg"
-        },
-        {
-          "sourcePath": "floor-height.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-height.jpg"
-        },
-        {
-          "sourcePath": "floor-normal.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-normal.jpg"
-        },
-        {
-          "sourcePath": "floor-roughness.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-roughness.jpg"
-        },
-        {
-          "sourcePath": "env-daylight.hdr",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/env-daylight.hdr"
-        },
-        {
-          "sourcePath": "tibo.png",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/tibo.png"
-        }
-      ],
-      "boundary": "reference-extraction",
-      "divergences": [
-        "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
-        "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
-        "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
-        "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
-        "paper artwork is injected as an already loaded texture; the development adapter awaits all four floor textures before completing setup so a single-frame thumbnail uses the textured receiver; the receiver shader consumes the same soot and fire-light fields; orbit and pan remain above the floor"
-      ]
-    }
-  ],
-  "threejs-procedural-materials/luminescent-jellyfish": [
-    {
-      "source": "author-local-luminescent-jellyfish",
-      "files": [
-        "index.html"
-      ],
-      "mechanisms": [
-        "Verlet appendages",
-        "layered tissue optics",
-        "underwater path radiance",
-        "depth-sliced particles"
-      ],
-      "boundary": "reference-extraction",
-      "divergences": [
-        "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
-        "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
-        "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
-        "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
-        "render-target resizing takes explicit drawing-buffer dimensions; free navigation retains diver float and subject autofocus; query diagnostics become explicit options; the inspection document selects Three.js 0.186.1 including its MRT attachment-clear API"
-      ]
-    }
-  ],
-  "threejs-procedural-materials/luminescent-butterfly": [
-    {
-      "source": "author-local-luminescent-butterfly",
-      "files": [
-        "index.html"
-      ],
-      "mechanisms": [
-        "articulated wing scales",
-        "stochastic microfacet glints",
-        "finite wing emitters",
-        "thin-lens bokeh"
-      ],
-      "assets": [
-        {
-          "sourcePath": "textures/rock-basecolor.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/luminescent-butterfly/assets/rock-basecolor.jpg"
-        },
-        {
-          "sourcePath": "textures/rock-normal.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/luminescent-butterfly/assets/rock-normal.jpg"
-        },
-        {
-          "sourcePath": "textures/rock-roughness.jpg",
-          "localPath": "example-gallery/examples/threejs-procedural-materials/luminescent-butterfly/assets/rock-roughness.jpg"
-        }
-      ],
-      "boundary": "reference-extraction",
-      "divergences": [
-        "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
-        "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
-        "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
-        "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
-        "botany, cave, framing and scene lighting belong to the development adapter; perch contact and complete-stroke clearance remain in the effect with generalized perch identifiers; lens imaging, microfacet glints, wing articulation and finite emission remain coupled; Three.js 0.186.1 is retained, camera-boundary raycasts run only on navigation changes, and viewing resolution uses the gallery's standard fixed DPR"
-      ]
-    }
-  ],
+    "threejs-water-optics/luminescent-water": [
+      {
+        "source": "author-local-luminescent-water",
+        "files": [
+          "index.html"
+        ],
+        "mechanisms": [
+          "staggered shallow-water transport",
+          "advected luminous film",
+          "RGB caustics",
+          "coupled wet terrain"
+        ],
+        "assets": [
+          {
+            "sourcePath": "rock-ao.jpg",
+            "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-ao.jpg"
+          },
+          {
+            "sourcePath": "rock-basecolor.jpg",
+            "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-basecolor.jpg"
+          },
+          {
+            "sourcePath": "rock-displacement.jpg",
+            "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-displacement.jpg"
+          },
+          {
+            "sourcePath": "rock-normal.jpg",
+            "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-normal.jpg"
+          },
+          {
+            "sourcePath": "rock-roughness.jpg",
+            "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/rock-roughness.jpg"
+          },
+          {
+            "sourcePath": "bg.hdri",
+            "localPath": "example-gallery/examples/threejs-water-optics/luminescent-water/assets/bg.hdri"
+          }
+        ],
+        "boundary": "reference-extraction",
+        "divergences": [
+          "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
+          "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
+          "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
+          "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
+          "the inspection document selects the exact Three.js 0.180.0 renderer, TSL and addons; PostProcessing is retained; navigation uses the supplied periodic CPU terrain lookup and nominal water-level clearance without simulation-buffer readback"
+        ]
+      }
+    ],
+    "threejs-procedural-materials/simulated-paper-burning": [
+      {
+        "source": "author-local-simulated-paper-burning",
+        "files": [
+          "index.html"
+        ],
+        "mechanisms": [
+          "coupled sheet combustion",
+          "GPU sheet mechanics",
+          "3D pyro fluid",
+          "soot deposition"
+        ],
+        "assets": [
+          {
+            "sourcePath": "floor-basecolor.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-basecolor.jpg"
+          },
+          {
+            "sourcePath": "floor-height.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-height.jpg"
+          },
+          {
+            "sourcePath": "floor-normal.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-normal.jpg"
+          },
+          {
+            "sourcePath": "floor-roughness.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/floor-roughness.jpg"
+          },
+          {
+            "sourcePath": "env-daylight.hdr",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/env-daylight.hdr"
+          },
+          {
+            "sourcePath": "tibo.png",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/simulated-paper-burning/assets/tibo.png"
+          }
+        ],
+        "boundary": "reference-extraction",
+        "divergences": [
+          "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
+          "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
+          "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
+          "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
+          "paper artwork is injected as an already loaded texture; the development adapter awaits all four floor textures before completing setup so a single-frame thumbnail uses the textured receiver; the receiver shader consumes the same soot and fire-light fields; orbit and pan remain above the floor"
+        ]
+      }
+    ],
+    "threejs-procedural-materials/luminescent-jellyfish": [
+      {
+        "source": "author-local-luminescent-jellyfish",
+        "files": [
+          "index.html"
+        ],
+        "mechanisms": [
+          "Verlet appendages",
+          "layered tissue optics",
+          "underwater path radiance",
+          "depth-sliced particles"
+        ],
+        "boundary": "reference-extraction",
+        "divergences": [
+          "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
+          "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
+          "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
+          "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
+          "render-target resizing takes explicit drawing-buffer dimensions; free navigation retains diver float and subject autofocus; query diagnostics become explicit options; the inspection document selects Three.js 0.186.1 including its MRT attachment-clear API"
+        ]
+      }
+    ],
+    "threejs-procedural-materials/luminescent-butterfly": [
+      {
+        "source": "author-local-luminescent-butterfly",
+        "files": [
+          "index.html"
+        ],
+        "mechanisms": [
+          "articulated wing scales",
+          "stochastic microfacet glints",
+          "finite wing emitters",
+          "thin-lens bokeh"
+        ],
+        "assets": [
+          {
+            "sourcePath": "textures/rock-basecolor.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/luminescent-butterfly/assets/rock-basecolor.jpg"
+          },
+          {
+            "sourcePath": "textures/rock-normal.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/luminescent-butterfly/assets/rock-normal.jpg"
+          },
+          {
+            "sourcePath": "textures/rock-roughness.jpg",
+            "localPath": "example-gallery/examples/threejs-procedural-materials/luminescent-butterfly/assets/rock-roughness.jpg"
+          }
+        ],
+        "boundary": "reference-extraction",
+        "divergences": [
+          "readable JavaScript is reorganized into a reusable effect factory and caller-owned development scene; mathematical kernels, geometry, calibrated constants and effect optics are retained",
+          "page typography, overlays, cinematic controls, FPS displays and playback audio are omitted; navigation remains in the development adapter",
+          "static supporting assets are byte-identical and owned by the development adapter; no runtime or checks depend on the local intake",
+          "visual inspection is explicitly delegated to the author; only nonvisual checks are performed",
+          "botany, cave, framing and scene lighting belong to the development adapter; perch contact and complete-stroke clearance remain in the effect with generalized perch identifiers; lens imaging, microfacet glints, wing articulation and finite emission remain coupled; Three.js 0.186.1 is retained, camera-boundary raycasts run only on navigation changes, and viewing resolution uses the gallery's standard fixed DPR"
+        ]
+      }
+    ],
     "threejs-spectral-ocean/coastal-breaker-ocean": [
       {
         "source": "author-local-coastal-breaker-ocean",
@@ -698,123 +698,8 @@
         "divergences": [
           "the source React components and custom-shader-material hooks are translated into standalone Three.js modules while preserving the material, rain, and splash mechanisms",
           "the click-to-start UI is replaced by an automatic five-second rain-progress ramp for deterministic gallery inspection",
-          "the source thunder flash and audio playback are omitted because this skill pack covers the visual rain, puddle, ripple, and splash effects without scene-flash presentation"
-        ]
-      }
-    ],
-    "threejs-procedural-architecture/procedural-financial-tower": [
-      {
-        "source": "procedural-bank",
-        "files": [
-          "src/kit/building/building-generator.ts",
-          "src/kit/building/compile-building.ts",
-          "src/kit/building/mass-caps.ts",
-          "src/grammar/building-grammar.ts",
-          "src/grammar/mass-grammar.ts",
-          "src/grammar/facade-grammar.ts",
-          "src/grammar/footprint-edge-graph.ts",
-          "src/grammar/placement-factory.ts",
-          "src/grammar/podium-grammar.ts",
-          "src/grammar/shaft-grammar.ts",
-          "src/grammar/crown-grammar.ts",
-          "src/grammar/roof-grammar.ts",
-          "src/grammar/generator-assertions.ts",
-          "src/kit/shared/mesh-writer.ts",
-          "src/kit/shared/module-api.ts",
-          "src/kit/shared/transforms.ts",
-          "src/kit/kit-types.ts",
-          "src/kit/module-registry.ts",
-          "src/kit/financial-core-kit.ts",
-          "src/scene/csm/cached-clipmap-shadow-node.ts",
-          "src/scene/csm/bounded-shadow-node.ts",
-          "src/scene/materials.ts",
-          "src/scene/daylight-lighting.ts",
-          "src/scene/daylight-sky.ts",
-          "src/scene/scene-environment.ts",
-          "src/app/building-canvas.tsx",
-          "src/app/generated-building-mesh.tsx",
-          "src/app/scene-lights.tsx",
-          "src/app/ground-plane.tsx"
-        ],
-        "mechanisms": [
-          "default seed 1042 financial tower settings and exact 3.2 metre bay and 3.35 metre floor anchors",
-          "podium shaft crown bridge and roof intermediate plan before material-slot geometry emission",
-          "reserved central glass shaft corner piers bay rhythms projected colonnade cornices finials and statue roof",
-          "KitMeshWriter material-slot BufferGeometry output with vertex-color node material consumption",
-          "three light-space square WebGPU cached shadow levels with per-level texel snapping and scaled normal bias",
-          "dynamic near level cached coarse levels one-level update budget containment cross-fade and unshadowed outside weight"
-        ],
-        "assets": [
-          {
-            "sourcePath": "public/assets/financial-core/limestone-albedo.png",
-            "localPath": "skills/threejs-procedural-architecture/assets/procedural-financial-tower/limestone-albedo.png"
-          },
-          {
-            "sourcePath": "public/assets/financial-core/limestone-normal.png",
-            "localPath": "skills/threejs-procedural-architecture/assets/procedural-financial-tower/limestone-normal.png"
-          },
-          {
-            "sourcePath": "public/assets/financial-core/ornaments-albedo.png",
-            "localPath": "skills/threejs-procedural-architecture/assets/procedural-financial-tower/ornaments-albedo.png"
-          },
-          {
-            "sourcePath": "public/assets/financial-core/ornaments-normal.png",
-            "localPath": "skills/threejs-procedural-architecture/assets/procedural-financial-tower/ornaments-normal.png"
-          }
-        ],
-        "boundary": "reference-extraction"
-      }
-    ],
-    "threejs-procedural-geometry/sculpted-gallery-frame": [
-      {
-        "source": "mysite-react",
-        "files": [
-          "src/features/art-in-life/ArtInLifeGallery.tsx"
-        ],
-        "mechanisms": [
-          "92-sample crown, bead, groove, shoulder, and cove rail profile",
-          "orientation-specific profile sweep with closed backing and end caps",
-          "desktop frame dimensions and coupled artwork depth",
-          "walnut, antique-gold, and ebony physical-material response bundles",
-          "warm picture spotlights with static high-resolution VSM shadows",
-          "selective bloom by temporary non-contributor material substitution"
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "the inspection scene presents three frames on one wall instead of virtualizing a long scrolling hallway",
-          "painting shadow maps use the reviewed mobile 2048 resolution instead of the desktop 4096 resolution to keep the gallery inspection surface bounded",
-          "the single-bay chandelier point fill uses intensity 18 instead of 70 because the reviewed long hallway distributes multiple chandelier lights over a much larger volume",
-          "procedural placeholder artwork is retained while Instagram CSS3D embeds, navigation, neon signage, and the full chandelier are outside this focused extraction"
-        ],
-        "assets": [
-          {
-            "sourcePath": "src/assets/textures/aged-walnut-frame.webp",
-            "localPath": "skills/threejs-procedural-geometry/assets/sculpted-gallery-frame/aged-walnut-frame.webp"
-          },
-          {
-            "sourcePath": "src/assets/textures/antique-gold-frame.webp",
-            "localPath": "skills/threejs-procedural-geometry/assets/sculpted-gallery-frame/antique-gold-frame.webp"
-          },
-          {
-            "sourcePath": "src/assets/textures/dark-ebony-frame.webp",
-            "localPath": "skills/threejs-procedural-geometry/assets/sculpted-gallery-frame/dark-ebony-frame.webp"
-          },
-          {
-            "sourcePath": "src/assets/textures/gallery-mat-board.webp",
-            "localPath": "skills/threejs-procedural-geometry/assets/sculpted-gallery-frame/gallery-mat-board.webp"
-          },
-          {
-            "sourcePath": "src/assets/textures/gallery-plaster.webp",
-            "localPath": "assets/gallery-plaster.webp"
-          },
-          {
-            "sourcePath": "src/assets/textures/gallery-plaster-bump.webp",
-            "localPath": "assets/gallery-plaster-bump.webp"
-          },
-          {
-            "sourcePath": "src/assets/textures/gallery-floor.webp",
-            "localPath": "assets/gallery-floor.webp"
-          }
+          "the source thunder flash and audio playback are omitted because this skill pack covers the visual rain, puddle, ripple, and splash effects without scene-flash presentation",
+          "Ordered ripple and capsule ramps, guarded slopes in the correct normal frame, deterministic seeded playback, area sampling on upward world faces, clamped flipbook frames, isolated diagnostics and gallery-only edge fade."
         ]
       }
     ],
@@ -838,30 +723,6 @@
           "the source pen is treated as MIT by project rule and its raymarch, material split, glow, ember, fog, vignette, gamma, and grain mechanisms are copied/adapted into the skill example",
           "uniform names and host runtime boundaries are adjusted for this pack",
           "the gallery owns only the fullscreen host camera and renderer wiring"
-        ]
-      }
-    ],
-    "threejs-procedural-planets/procedural-planet-surface": [
-      {
-        "source": "stellar",
-        "files": [
-          "src/game/runtime/solar/terrain.ts",
-          "src/game/runtime/solar/bodySurface.ts",
-          "src/game/runtime/solar/bodyMaterial.ts",
-          "src/game/runtime/solar/definitions/pelagia.ts"
-        ],
-        "mechanisms": [
-          "normalized pre-displacement surfaceDirection retained as an explicit geometry attribute",
-          "terrestrial CPU terrain stack with three-channel warp, continental, highland, and ridge bands",
-          "radius-scaled tangential shader warp for climate and material causes",
-          "altitude, latitude, humidity, slope, coast, snow, aridity, lushness, rock, and water coupling",
-          "screen-derivative procedural bump and normal-variance roughness filtering"
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "the inspection mesh uses 228 by 114 segments, matching the reviewed terrestrial far LOD rather than its 380-segment near LOD",
-          "geometry and shader terrain evaluate the same value-noise field to remove the reviewed source's documented CPU/TSL parity debt",
-          "the focused example intentionally excludes the separate atmosphere system so the surface remains independently inspectable"
         ]
       }
     ],
@@ -1145,105 +1006,6 @@
         ]
       }
     ],
-    "threejs-procedural-vfx/reentry-plasma": [
-      {
-        "source": "stellar",
-        "files": [
-          "src/game/render/createReentryPlasma.ts"
-        ],
-        "mechanisms": [
-          "stacked capsule-profile wake shells with progressively expanded radii and lengths",
-          "coarse and fine advected filament fields moving along the flow axis",
-          "Fresnel-supported closed-surface coverage that remains visible from every angle",
-          "head-to-tail thermal color progression with additive emission hierarchy"
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "the focused effect contains only the wake-shell implementation and no supporting spacecraft asset",
-          "the source node-material logic is translated to explicit WebGL2 GLSL",
-          "the shell stack uses a fixed flow axis suitable for direct reuse with an owning transform"
-        ]
-      }
-    ],
-    "threejs-procedural-vfx/volumetric-fluid-fire": [
-      {
-        "source": "threejs-easyfire",
-        "files": [
-          "src/EasyFire.ts",
-          "src/EasyFireShaderContext.ts",
-          "src/EmitterManager.ts",
-          "src/pass/advectDyePass.ts",
-          "src/pass/advectVelocityPass.ts",
-          "src/pass/curlNoisePass.ts",
-          "src/pass/divergencePass.ts",
-          "src/pass/emitObjectPass.ts",
-          "src/pass/jacobiPass.ts",
-          "src/pass/projectPass.ts",
-          "src/pass/vorticityPass.ts",
-          "src/sdf/CollisionHandler.ts",
-          "src/sdf/sdfSampler.ts",
-          "src/sdf/shape/SDFBox.ts",
-          "src/sdf/shape/SDFEllipsoid.ts",
-          "src/sdf/shape/SDFShape.ts",
-          "src/util/createStorage3D.ts",
-          "demo/demo.ts",
-          "demo/main.ts"
-        ],
-        "mechanisms": [
-          "eleven-texture WebGPU volume with separate physics and render grids for velocity, dye, pressure, divergence, vorticity, curl noise, signed distance, and surface velocity",
-          "fixed compute schedule for curl generation, collider baking, velocity and dye advection, vorticity confinement, Jacobi pressure projection, and mesh-vertex injection",
-          "preallocated mesh-surface emitter buffers carrying proxy transforms, emission multipliers, tint factors, and object velocity",
-          "baked box and ellipsoid signed-distance fields with moving-surface velocity, ejection, friction, and penetration prevention",
-          "temperature-tier HDR volume scattering with animated simplex detail, self-absorption, scene-depth termination, additive composition, and thresholded bloom",
-          "calibrated 100-by-78-by-49 render grid, 80-by-63-by-40 physics grid, 22-step raymarch, and exact fire-motion/material preset"
-        ],
-        "assets": [
-          {
-            "sourcePath": "demo/public/demo-scene.glb",
-            "localPath": "example-gallery/examples/threejs-procedural-vfx/volumetric-fluid-fire/assets/demo-scene.glb"
-          }
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "the reusable TypeScript modules use product-neutral class names and browser-resolvable package imports while retaining the compute formulas, texture contracts, pass order, and public controls",
-          "the reference-specific inspector, browser storage, clipboard, download, and repository-link controls are omitted from the distributed effect",
-          "the GLB stage, camera, lights, teapot, collider animation, scene pass, depth handoff, and bloom composition live in the gallery adapter",
-          "density, temperature, velocity, collider, and no-bloom diagnostics wrap the final branch without altering its formulas",
-          "collider angular speeds use a fixed seeded generator instead of nondeterministic Math.random values",
-          "gallery thumbnail mode advances 120 animation frames before its single still render so the time-dependent volume reaches an established flame state",
-          "the package Three.js dependency is upgraded from 0.184.0 to the implementation's 0.185.1 target"
-        ]
-      }
-    ],
-    "threejs-raymarched-space-effects/curved-ray-accretion-volume": [
-      {
-        "source": "interstellar-three",
-        "files": [
-          "src/three/scenes/11GargantuaSlingshotScene.js"
-        ],
-        "mechanisms": [
-          "128-step artistic inverse-square ray steering inside a bounded effect volume",
-          "source-compatible double ray advance per iteration",
-          "rotating radius-driven deep-noise disk coordinates",
-          "quadratic thin-disk band and three-point hot-to-amber color ramp",
-          "front-to-back alpha and color accumulation around an opaque black core",
-          "deterministic 5200-star equirectangular background sampled after integration"
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "the reviewed TSL node graph is translated to explicit WebGL2 GLSL for a broadly inspectable gallery path",
-          "the sphere proxy is intersected analytically from a full-screen ray instead of relying on front/back proxy fragments",
-          "the source double-advance defect is intentionally preserved so visual parity remains auditable",
-          "the foreground spacecraft model is omitted to keep the inspection surface focused on the numerical renderer"
-        ],
-        "assets": [
-          {
-            "sourcePath": "public/textures/noise_deep.png",
-            "localPath": "skills/threejs-raymarched-space-effects/assets/curved-ray-accretion-volume/noise_deep.png"
-          }
-        ]
-      }
-    ],
     "threejs-raymarched-space-effects/schwarzschild-geodesic-black-hole": [
       {
         "source": "interstellar-three",
@@ -1297,30 +1059,6 @@
           "uses 64 squared simulation grids for deterministic inspection instead of the reviewed 256 squared WebGPU grids",
           "derivatives are assembled by spatial finite differences after transforming height and horizontal displacement instead of transforming every derivative spectrum",
           "spray particles and live GUI controls are omitted from this focused ocean-system parity surface"
-        ]
-      }
-    ],
-    "threejs-spectral-ocean/stylized-above-below-ocean": [
-      {
-        "source": "fftocean",
-        "files": [
-          "src/gpgpu/useOceanGPGPU.js",
-          "src/materials/shaders/ocean/oceanFragment.glsl",
-          "src/materials/shaders/postprocessing/underwaterFragment.glsl",
-          "src/materials/shaders/seafloor/seafloorFragment.glsl",
-          "src/geometry/lod/ClipmapGeometry.js"
-        ],
-        "mechanisms": [
-          "stylized height-gradient water body color and horizon fog",
-          "front/back side normal handling for above and below surface viewing",
-          "depth-colored seafloor refraction and Beer-Lambert absorption",
-          "sun-path glinting, crest scatter, and Jacobian/noise foam",
-          "viewer-scaled ocean geometry and underwater visibility as coupled parts of the ocean system"
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "the focused example keeps a regular high-resolution inspection plane instead of the reviewed clipmap geometry",
-          "the underwater pass is adapted into the gallery render-target composite while preserving the reference depth-aware Beer-Lambert fog and seafloor caustics"
         ]
       }
     ],
@@ -1747,7 +1485,7 @@
         ],
         "boundary": "reference-extraction",
         "divergences": [
-          "the original fragment shader is copied byte-for-byte",
+          "The adapted shader counts the centre as a tap, normalizes by the actual total, orders smoothstep bounds, guards the lightning power and fades to a dry pane at zero intensity. Gallery brightness is 0.9 independently of the tap budget.",
           "the gallery preserves the fixed fullscreen orthographic pass and disables camera interaction",
           "wallpaper integration, file picker, GUI, and video background handling remain dev/runtime concerns"
         ]
@@ -1772,36 +1510,6 @@
           "ParallaxOcclusion.js is copied byte-for-byte",
           "the gallery retains the full procedural wall, deck, columns, and two-pipe composition",
           "GUI, inspector, and optional bloom are omitted while the camera is constrained above the deck"
-        ]
-      }
-    ],
-    "threejs-procedural-vfx/holographic-shape-transition": [
-      {
-        "source": "holographic-shader-visualizer",
-        "files": [
-          "src/shaders/vertexShader.glsl.js",
-          "src/shaders/fragmentShader.glsl.js",
-          "src/constants/params.js",
-          "src/utils/threeHelpers.js",
-          "src/hooks/useHologram.js"
-        ],
-        "mechanisms": [
-          "additive depth-write-free projection shell whose silhouette is carried by squared Fresnel incidence with a grazing falloff",
-          "object-space scanline bands phased on world height at 20 bands per metre drifting at 0.2 metres per second",
-          "height-phased glitch gate built from three incommensurate sines through a smoothstep, displacing world XZ",
-          "one shared normalised sweep range spanning the union of every shape's bounding box with 0.1 metre end margins",
-          "complementary fragment discards that hand the current shape to the next without overlapping coverage",
-          "index-gated participation so an arbitrarily large shape library costs one skipped draw each",
-          "linear 1.5 second progress ramp inside a 4 second dwell with a 0.5 radian per second two-axis spin"
-        ],
-        "boundary": "reference-extraction",
-        "divergences": [
-          "rim incidence is resolved in view space from the inverse-transpose normal matrix and the displaced point's view position instead of a bare model-basis normal multiply, which is exact for rotation and uniform scale and correct under non-uniform scale",
-          "the scanline band is footprint-filtered with fwidth and dissolved into its own 0.25 mean between two samples per period and one, because the band is an unfiltered aliasing source at any frequency",
-          "the tween library is replaced by the mathematically identical linear zero-to-one ramp over the same 1.5 seconds",
-          "renderer, camera, orbit limits, ambient/directional/point lights, the metallic plinth, and the three geometries live in the gallery adapter",
-          "the presentation HUD, screen-wide scanline overlay, vignette, and colour control panel are omitted",
-          "the gallery adds scanline, Fresnel, sweep-range, and glitch-magnitude diagnostic modes through one uniform without changing the final branch"
         ]
       }
     ],

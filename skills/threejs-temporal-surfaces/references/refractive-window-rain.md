@@ -37,8 +37,8 @@ float cy = Drops(uv + e.yx, t, staticDrops, layer1, layer2).x;
 vec2 n = vec2(cx - c.x, cy - c.x);
 ```
 
-Use `n` to offset the background lookup. This is the window's optical surface
-normal; do not replace it with unrelated distortion noise.
+Use `n` to offset the background lookup. These coverage differences are a UV
+offset. They are neither a unit normal nor a physical refraction angle.
 
 ## Blur and presentation
 
@@ -50,10 +50,11 @@ lightning, vignette, and brightness as separable presentation controls.
 
 ## Controls and diagnostics
 
-Expose intensity, speed, normal strength, zoom, blur amount, blur iterations,
-background fit, panning, color processing, lightning, and brightness. Provide
-at least final, unblurred drops, and raw-color inspection modes. Report the
-active layer count and blur tap count.
+The `refractive-window-rain` gallery compares final, `drops` (one tap),
+`raw` (no cool tint) and `no-refraction` (skip the slope calculation).
+Brightness and vignette still apply in all four. Adjust intensity, speed,
+zoom and lightning through the material uniforms. Panning modulates the
+scale of the drop field. Compare the same elapsed time in each mode.
 
 ## Default parameter contract
 
@@ -70,21 +71,24 @@ color processing true
 lightning       false
 ```
 
-Reset elapsed time on a six-hour modulo when an application can run
-indefinitely so floating-point time does not erode cell animation.
+Gallery brightness is 0.90. The update helper wraps elapsed seconds at
+21,600 for precision. That reset can be visible. For uninterrupted playback
+carry per-layer phases across a time rebase or reset during a cut.
 
 ## Layer activation contract
 
 ```glsl
-float staticDrops = smoothstep(-.5, 1., rainAmount) * 2.;
+float rainAmount = clamp(u_intensity, 0., 1.);
+float t = u_time * .2 * u_speed;
+float staticDrops = smoothstep(-.5, 1., rainAmount) * 2. * smoothstep(0., .1, rainAmount);
 float layer1 = smoothstep(.25, .75, rainAmount);
 float layer2 = smoothstep(.0, .5, rainAmount);
-vec2 coverage = Drops(uv, time, staticDrops, layer1, layer2);
+vec2 coverage = Drops(uv, t, staticDrops, layer1, layer2);
 ```
 
-The travelling layers return both drop coverage and trail coverage. Preserve
-the vector result until combination; flattening it to one scalar loses the
-secondary trail droplets.
+The moving layer builds a body, a trail and smaller droplets. The refractive
+offset uses the combined field's first channel. Zero intensity flattens it
+without turning off the separately controlled background blur.
 
 ## Background fit contract
 
@@ -103,10 +107,11 @@ from one because both the procedural coordinate and blur hash use
 
 ## Blur budget
 
-Compile a fixed maximum loop of 64. Exit once the loop index exceeds the
-integer quality uniform. Keep the unblurred background sample before the loop
-and divide the accumulated color by the configured iteration count exactly as
-the implementation does. Use one iteration as the diagnostic no-blur path.
+Count the centre as tap zero. Clamp the requested total to 1–64. Add
+offsets for indices `1 <= m < taps` and divide by `taps`. At one tap the
+centre remains refracted. To test, hold time fixed over a constant-color
+texture. The pixel value at each location should stay constant as the
+budget changes, including at the endpoints.
 
 ## Failure modes
 

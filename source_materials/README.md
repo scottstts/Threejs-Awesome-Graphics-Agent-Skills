@@ -614,7 +614,7 @@ author-supplied read-only neighboring worktree.
 | [jeantimex/geospatial](https://github.com/jeantimex/geospatial) | `d166316ad38f9a21f6d7a3293b808bc7f920283e` | MIT | copied/adapted atmosphere and cloud mechanisms plus dev-only LUT, weather, volume, turbulence, and blue-noise assets |
 | [perplexdotgg/mecs-tower-defense-example](https://codeberg.org/perplexdotgg/mecs-tower-defense-example) | `d7b4e8815fcee18d97e9a12c00f900294773ad1c` | MIT code; CC0 assets | copied/adapted ECS, VFX, and material mechanisms where accepted; no assets copied |
 | [YasirAwan4831/holographic-shader-visualizer-three.Js](https://github.com/YasirAwan4831/holographic-shader-visualizer-three.Js) | `34810a6e09d0d640d06a2e83c5abab749baf04d5` | MIT by project rule | copied/adapted holographic projection-shell and shape-transition mechanisms for `$threejs-procedural-vfx` |
-| [vibe-stack/procedural-bank](https://github.com/vibe-stack/procedural-bank) | `0034e80a61f02b88dbe13a385bdab734a365b82d` | MIT | copied/adapted building, shadow, and material mechanisms plus attributed MIT stone textures |
+| [vibe-stack/procedural-bank](https://github.com/vibe-stack/procedural-bank) | `0034e80a61f02b88dbe13a385bdab734a365b82d` | MIT | workflow evidence for building compilation, cached shadows and material response. The retired exhibit used four MIT stone textures. |
 | [takuma-hmng8/frozen](https://github.com/takuma-hmng8/frozen) | `15a98a5104951a0bd734eb23ab21b7f79741ab09` | MIT by project rule | copied/adapted temporal-surface mechanisms where accepted |
 | [scottstts/Pearl-Sea-Park](https://github.com/scottstts/Pearl-Sea-Park) | `4fbf1f3df59a97c27ad80113711622cb914ab0c3` | MIT by project rule | copied/adapted the whole underwater system — WebGPU spectral ocean, exact Snell/TIR underside, forward-refracted interface layer, aquatic medium, caustics, god rays, particulate, foam, sand-bed saucer, and grade — for `$threejs-spectral-ocean` |
 | [owenyuwono/poseidon](https://github.com/owenyuwono/poseidon) | `caddf773c7e2b7c9b00ad232d21cca4f364d5272` | MIT by project rule | copied/adapted spectral-ocean mechanisms where accepted |
@@ -626,7 +626,7 @@ author-supplied read-only neighboring worktree.
 | [siliconjungle/inkwell-webgpu-flowers](https://github.com/siliconjungle/inkwell-webgpu-flowers) | `88fdb50d74fa160eda9cb8043ff4b2f791f42429` | MIT | copied/adapted the complete raw-WebGPU flower-field engine and its two effect-owned painted atlases for `$threejs-procedural-vegetation` |
 | [achrefelouafi/SnowSystemThreeJS](https://github.com/achrefelouafi/SnowSystemThreeJS) | `c7a3bfbd10c93f8d7b032c322c99b38326edeb80` | MIT | copied/adapted snowfall, snow accumulation, model snow capping, and frozen-lake mechanisms into `$threejs-precipitation-surfaces` |
 | [Faraz-Portfolio/demo-2023-rain-puddle](https://github.com/Faraz-Portfolio/demo-2023-rain-puddle) | `257066b63d08b227df8f982377e60f91752ddc81` | GPL-3.0 | copied/adapted wet asphalt puddle, rain, and splash mechanisms into GPL-covered precipitation example material |
-| [bandinopla/threejs-easyfire](https://github.com/bandinopla/threejs-easyfire) | `994806e27d14b9226c36789ad71ae4b3583dd7db` | MIT | copied/adapted the WebGPU volumetric fire, fluid compute, mesh-emitter, SDF collision, temperature-scattering, and dev-stage mechanisms for `$threejs-procedural-vfx` |
+| [bandinopla/threejs-easyfire](https://github.com/bandinopla/threejs-easyfire) | `994806e27d14b9226c36789ad71ae4b3583dd7db` | MIT | workflow evidence for voxel fire, mesh emission and moving boundaries. The retired gallery stage used the MIT demo GLB. |
 | [N8python/diamonds](https://github.com/N8python/diamonds) | `69b30cc5586195461f47e0b25ccf14578b292cc0` | MIT | copied/adapted the BVH-raytraced diamond refraction material and its faceted gem model for `$threejs-procedural-materials`; the gallery stages it in an authored dark studio |
 
 ### `ez-tree`
@@ -726,7 +726,7 @@ Consumed by:
 - `$threejs-exposure-color-grading`
 - `$threejs-image-pipeline`
 
-The key retained mechanism is explicit compilation and ownership: design plans, material groups, shadow levels, and post signals remain inspectable before final composition.
+The Procedural Financial Tower exhibit was retired after visual review. Its massing and finish were too basic for the gallery. The compiler, shadow module, gallery scene and four stone textures were removed. The architecture, geometry and shadow references retain the techniques for planning exposed edges, compiling material groups and invalidating cached shadow levels. The file and asset hashes in the research manifest document the study.
 
 ### `mecs-tower-defense-example`
 
@@ -1184,7 +1184,7 @@ Accepted consumption:
 
 - `$threejs-temporal-surfaces`
 
-The fragment shader is copied byte-for-byte. The background image remains a
+The adapted fragment shader retains the three-layer field with the corrections listed below. The background image remains a
 dev-gallery inspection asset; wallpaper APIs, file/video selection, and GUI are
 not part of the skill implementation. No license file was observed, so this
 source is treated as MIT under the project rule.
@@ -1258,12 +1258,15 @@ Accepted consumption:
 
 - `$threejs-procedural-vfx`
 
-The reusable example retains the complete authored simulation and shading
-system under product-neutral names. Inspector/browser persistence controls are
-excluded. The copied GLB remains dev-only because it defines the inspection
-stage and emitter presentation rather than the reusable fire effect. Gallery
-diagnostics expose density, temperature, velocity, colliders, and the non-bloom
-baseline without changing the final branch.
+Retired Volumetric Fluid Fire, including its simulation modules, preset,
+thumbnail and gallery stage with demo-scene.glb. The research manifest
+retains the file and asset hashes. Only the fire and smoke workflow remains.
+
+The mesh pass read old dye and overwrote the advected result, with competing
+writes when vertices shared a voxel. The timer lost time below 30 Hz, the
+projection assumed an even iteration count and the collider lookup tested
+the current position instead of the backtrace. The workflow describes how
+to avoid these defects.
 
 ### `diamonds`
 
@@ -1559,3 +1562,26 @@ Version-sensitive Three.js r187 patterns (`LightProbeGrid`, `CSMShadowNode`,
 `GTAONode` + `builtinAOContext`, `RenderPipeline.outputColorTransform`) are
 documented with explicit target-version verification requirements, not as a
 package-wide minimum.
+
+## Workflow and audit revision
+
+Local author-supplied working trees are read-only. Git revisions identify the baseline and the file hashes in `trace-manifest.json` identify the inspected bytes. Unlicensed author material is used with the maintainer's MIT permission. No third-party art is imported from these five projects. Example-specific implementation boundaries are recorded in `example-traces.json`.
+
+- https://github.com/scottstts/Stormwatch at `11c6c302dbb737c7c870c42aa5b0dba5498bd695` — Contact, articulation, shadow refresh and local lighting. Pane bead and run optics with seeded grain.
+- https://github.com/scottstts/Mystique at `1032f9c5f2367c880d377cf129baee1e9a7c28b3` — Fabrication and GPU measurements, passage checks and portal views. Shared rain schedule, reverse flight and surface slope.
+- https://github.com/scottstts/Maples-World at `c9ecb712ed4a2f9c4f443ba691a6e0039c0032dd` — Clipped bearings, independent supports, pavement relief and planted gait.
+- https://github.com/scottstts/Dracarys at `f275d82f0ca1702985d80dd96691f9be58d799b9` — Opposed face overlap, causal contact effects and LOD tests.
+- https://github.com/scottstts/Exponential at `845b20373258a84f42163b2881652453b7ff4b07` — Entrance composition, daylight reach, clear apertures, caster motion and semantic part ownership.
+
+The earlier inventory below the initial consumption map is historical. The active gallery is defined by the example traces. Retired the projection transition, picture frame, artistic accretion volume, planet surface, plasma and stylized ocean. The picture frame used inconsistent rail winding and attributed display-only bloom to geometry.
+
+The physical pane and scheduled impacts trials lost visual detail compared with the mountain refraction and wet asphalt exhibits. Keep their attachment, filtering and event timing methods in the workflows. The gallery retains the two established rain subjects with the following intentional differences.
+
+- Window rain previously summed 18 taps for a divisor of 16. Count the centre once, bound the total to 1–64 and normalize by that total. The gallery uses an explicit 0.9 brightness to preserve the former default exposure. Correct inverted ramps, the dry endpoint and the lightning power. Bypass field evaluation when the pane is dry or refraction is disabled. A zero finite-difference step still disturbed 12 dark texels in a striped 64 × 36 GPU test.
+- Wet pavement previously sampled downward faces and left paused impacts at the origin. Bake upward geometric faces by world area and sample seeded events at elapsed time. Guard ripple centres, transform local gradients once, order smooth ramps and clamp the final tile. Separate the gallery edge treatment from the material.
+- Compare corrected 1920 × 1080 renders with the saved pre-change gallery frames. These are visual regression comparisons, not pixel parity with external applications.
+
+Reusable tools use standalone interfaces. The sunlight query adapts the directional projection in Exponential. The contact field uses the pavement slice and two-channel falloff in Maple's World, adding tile clipping and per-vertex support levels. The light grid generalizes Stormwatch's conservative cone tests to finite point and spot lights and retains the complete candidate list. The stroke planner evaluates the continuous speed profile as a function of time with explicit reversal and braking diagnostics. Frame statistics implement the timing workflow without shipping any profiling harness, project geometry, scenes or assets from these five projects.
+
+- `$threejs-scene-composition` — circulation, first views, focal hierarchy and daylight planning.
+- `$threejs-rendering-performance` — workload isolation, warm-up, GPU time and view-dependent budgets.

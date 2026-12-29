@@ -135,43 +135,36 @@ The metre-scale mechanical constants are:
 normal angular tolerance        0.0025 rad (~0.143 degrees)
 plane separation                0.0015 m
 minimum clipped overlap area    0.0002 m² (2 cm²)
-normal plane-grid cell           0.02
-distance plane-grid cell         0.02 m
 maximum clash depth threshold    0.03 m
 normal-length tolerance          0.001
 ```
 
-Scale every one of these coherently if the project's world unit is not a metre.
-The neighboring-cell lookup requires `planeCellNormal` to be at least
-`2 * sin(angleRadians / 2)` and `planeCellDistance` to be at least
-`planeDistance`; invalid combinations throw instead of silently losing
-comparisons.
+Scale distances linearly and areas quadratically. Angular tolerances and
+normal lengths are dimensionless. Use metres for the reported cm² conversion.
+The legacy plane cell sizes are accepted as positive numbers for compatibility.
+The bounds tree works independently of these sizes.
 
 ## Coplanar overlap audit
 
-For each triangle, compute a unit normal `n`, plane distance `d = dot(n, p0)`,
-world AABB, and area. Canonicalize plane direction so opposed normals share a
-plane bucket. Quantize `(nx, ny, nz, d)` and register the triangle in all
-`2^4 = 16` neighboring cells.
+Build a median-split tree of world triangle boxes. Query each triangle with
+`planeDistance` padding on every axis. Compare each unordered pair once,
+including pairs on opposite sides of a split. Binning the plane offset
+`dot(normal, position)` loses near-parallel pairs far from the origin.
 
-Inside each cell:
+1. Check the absolute normal dot product against the angular tolerance.
+2. Measure the first opposing vertex relative to this plane. For tilted
+   surfaces this is a screening test, sensitive to triangle order.
+3. Project relative to one shared origin, clip convex triangles in a common
+   tangent basis and accumulate positive areas per mesh pair and facing.
+4. Apply `overlapArea` to the sum. Many tiny overlaps can exceed the limit.
+   The reported area sums pairs, so stacked layers can count more than once.
+5. Check same-facing overlap for flicker and opposed area for intended seating.
+   An opposed pair is informational. Inspect contact separately.
 
-1. Sort by minimum world X and sweep until inflated X bounds no longer meet.
-2. Reject Y/Z AABBs separated by more than `0.0015 m`.
-3. Require `abs(dot(ni, nj)) >= cos(0.0025)`.
-4. Require a vertex-to-plane distance no greater than `0.0015 m`.
-5. Project both triangles into one in-plane basis.
-6. Clip one convex triangle against the other.
-7. Report only clipped overlap at least `0.0002 m²`.
-
-The AABB test must be inflated by the plane tolerance. Without inflation, two
-faces separated by `0.5 mm` have disjoint boxes and the exact defect disappears
-before the plane test.
-
-Same-facing overlap is a z-fight. Opposed overlap is counted separately as
-back-to-back information because a closed solid may legitimately butt against
-another closed solid. Back-to-back status is not proof that the construction is
-correct; the semantic contract still owns that decision.
+The default collector retains small valid triangles for crossings. An explicit
+`minArea` restricts both passes and appears in skipped coverage. The mechanical
+preset flags faces below 1e-9 m² as degenerate. For a microscopic assembly
+rescale the model and its dimensional policies before using this preset.
 
 ## Solid-clash audit
 
@@ -195,9 +188,18 @@ finding a substantial solid running through another solid. `clashDepth`,
 options; their defaults are `0.03 m`, `0.4 m`, `256`, and `3`. Use stable
 semantic prefixes in `clashAllow`; never allow entire material classes.
 
+With `strictContact: true`, each triangle must straddle the other plane and
+the two open intervals on their intersection line must overlap beyond
+`contactEpsilon` (default 6 µm). Use this to separate oblique tangencies
+from crossings. A cut exactly along a triangulation edge may lack a strict
+straddle. Supplement with containment and bearing checks. For thin parts
+set a suitable `clashDepth` and `minimumClashCrossings`. Opt in to
+`selfIntersections: true` to apply the interval test within each mesh.
+Indices there address the collected triangle stream.
+
 ## Faceting, support-chain, and group-clearance audits
 
-In addition to `auditGeometry()`, `geometry-audit.js` exports three scene-wide
+In addition to `auditGeometry()`, `geometry-audit.js` exports additional scene-wide
 audits that catch whole-scene smoothing, floating, and vegetation-vs-solid
 defects:
 
@@ -221,7 +223,9 @@ const plantClearance = auditGroupClearance(root, {
   breaks across edges whose adjacent faces meet between `1°` and `50°` (catching
   low-segment curved parts split by a naive crease threshold as well as
   unshared-vertex flat normals). Opt out intentionally faceted meshes with
-  `mesh.userData.faceted = true`.
+  `mesh.userData.faceted = true`. Missing or incomplete vertex normals count
+  as skipped unless the material already forces flat shading. In that case
+  `facetEdges` is null because the material alone establishes the finding.
 - **`auditSupport`:** builds a contact graph from `mesh.userData.ground = true`
   or `groundHeight(x, z)` via vertex-to-triangle proximity (`contactTol = 2 cm`)
   and closed-solid penetration, then reports every disconnected floating
@@ -231,6 +235,40 @@ const plantClearance = auditGroupClearance(root, {
   reporting penetration deeper than `seat` (`1 cm`). Edge sampling catches thin
   branches, rails, or beams passing straight through a solid even when no
   vertices lie inside it.
+
+Check `summary.skipped` for excluded visible meshes and instance counts on
+all three reports. Include instances explicitly with `includeInstanced: true`.
+Expand batched draws to ordinary meshes first. For mirrored objects, use the
+full parent transform. Keep the vertex order consistent with the local
+outward face before reflection.
+
+A connected assembly can stand on three legs with one foot in air.
+Run an independent bearing check on the named load faces in world Y-up.
+Filter by height too if an object has multiple downward-facing ledges.
+
+```js
+const seats = auditBearings(root, {
+  feet: (name, face) => name.includes("foot") && face.every(v => v[1] < .02),
+  supports: name => name.endsWith("floor"),
+  tolerance: .0001, minimumFraction: .95
+});
+if (seats.status !== "pass" || seats.bearings.length !== expectedFeet)
+  throw new Error(JSON.stringify(seats));
+```
+
+Downward triangles flat within 5 µm join at welded corners per part. Clip
+each connected patch in XZ against upward triangles and the two height
+tolerance planes. Inspect contact and penetration in m². A positive gap
+is recorded for fully separated overlaps. A null gap can mean no receiver.
+A retained part ID resolves to `partId` and `partName` on each bearing.
+A bearing run with no feet or skipped geometry reports incomplete unless a
+failure was found. Inspect `seats.skipped` and run against a complete subset.
+Select one non-overlapping bed and restrict to nearby geometry because this
+check pairs selected faces directly. Use a local frame for wall mounts.
+The clearance test probes vertices, edge interiors and centroids against
+closed components. Three independent ray parities must agree on inside.
+Check `summary.open` and `summary.capped`. A sampled pass can miss a thin
+incursion. Reverse a directed group test when either part may contain the other.
 
 Triage hits by **visibility** (visible from any reachable camera angle vs buried
 or closed-interior) and fix every visible defect **as a class at the generator
@@ -276,6 +314,23 @@ Contract check identifiers must be unique and severity is exactly `"error"` or
 `"warning"`; misspellings fail at contract construction time.
 
 ## Support, clearance, and motion
+
+Use `auditMotion({poses, apply, inspect, restore})` from `assembly.js` with
+the real animation evaluator and a synchronous inspect callback returning
+`auditGeometry(root, options)`. Save and restore the starting state. Include
+end stops, latch transitions, maximum extension, the return path and any
+coupled steering or suspension extremes. Halve the step around suspect
+intervals. A point at radius r moves at most r times the angular step in
+radians plus translation for a single rigid joint. Bound the total across
+parents against the smallest gap before claiming clearance between samples.
+
+Use `smoothShade(mesh, angleDegrees, "area")` when a narrow fillet pulls a
+broad panel normal off axis. Uniform weighting remains useful on regular
+rings. Split hard edges explicitly. With `retainParts: true`, resolve a merged
+vertex through `group.userData.parts[geometry.getAttribute("part").getX(i)]`.
+`geometry.userData.partRanges` stores start and count in vertices. Keep the
+named hierarchy for clashes between parts merged into one draw.
+
 
 A support check needs declared targets. Test the lowest/downward-facing sample
 points of the part against the surfaces it is permitted to touch, or compare
@@ -325,8 +380,10 @@ paper-thin, faceted, or poorly finished even when no numeric gate fires.
 
 - Triangle truncation makes a report incomplete; `truncated` is a failure for a
   release gate, not a performance success.
-- Tiny triangles below the overlap-area threshold cannot create a reportable
-  overlap, but they still require topology and visual checks.
+- In large worlds, inspect spatial subsets with a halo at least as wide as
+  the search distance. Include whole parts intersecting the halo, then
+  deduplicate named pairs. Verify each cross-boundary pair has a shared run.
+  The triangle cap limits comparison after collection, so bound input first.
 - The clash pass detects triangle crossings, not complete containment without
   boundary crossings; add an object-specific containment test where relevant.
 - Skinned, morph-targeted, shader-displaced, and procedurally animated vertices
@@ -343,17 +400,15 @@ paper-thin, faceted, or poorly finished even when no numeric gate fires.
 
 ## Diagnostics
 
-Log both summary and evidence:
+Use counts for decisions and `top` for presentation. Check the skipped
+mesh, instance, bounds and area counts, even when a failure takes precedence.
+Disabling clash checks, omitting instances or capping triangles can yield
+`incomplete`. Visibility defines the input. Supply a visible named hierarchy
+for an all-parts inspection. Expand batched geometry before checking it.
 
 ```js
 const report = logAuditReport(auditGeometry(root));
-if (
-  report.truncated ||
-  report.zfight.length ||
-  report.defects.length ||
-  report.noMaterial.length ||
-  report.clash.length
-) {
+if (report.status !== "pass") {
   throw new Error("geometry quality gate failed");
 }
 ```
@@ -365,7 +420,7 @@ camera/pose that exposed a visual defect.
 ## Failure diagnosis
 
 - Missing known z-fight: confirm bounds include it, triangles were not
-  truncated, the overlap exceeds `2 cm²`, and all sixteen plane cells remain.
+  truncated, the overlap exceeds `2 cm²`, and the facing and height tests agree.
 - Many false z-fights: separate same-facing from opposed faces and inspect true
   clipped area rather than bounding boxes.
 - Missed collision: add containment or swept-volume logic when no triangle

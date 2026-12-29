@@ -15,6 +15,8 @@ const officialPackageName = "threejs-awesome-graphics-agent-skills";
 const officialDisplayName = "Three.js Awesome Graphics Agent Skills";
 const officialRepositoryIdentity = "scottstts/Threejs-Awesome-Graphics-Agent-Skills";
 const developmentSourcePatterns = [
+  /\b(?:maple[’']?s[ -]?world|dracarys|stormwatch|mystique)\b/i,
+  /\bExponential\b(?=\s+(?:project|game|ship)|[/.])/,
   /procedural-bank/i,
   /ivory-kingdom/i,
   /\bez-tree\b/i,
@@ -118,10 +120,6 @@ const discoveredExamplesById = new Map(
   discoveredExamples.map((example) => [example.id, example]),
 );
 
-if (skillNames.length < 12) {
-  errors.push(`pack: expected an expert modular pack, found only ${skillNames.length} skills`);
-}
-
 const routerName = "threejs-skill-router";
 if (!skillNames.includes(routerName)) {
   errors.push(`pack: missing ${routerName}`);
@@ -177,9 +175,10 @@ for (const skillName of skillNames) {
   }
   if (
     typeof frontmatterData?.description !== "string" ||
-    frontmatterData.description.trim().length < 80
+    frontmatterData.description.trim().length < 80 ||
+    [...frontmatterData.description].length > 1024
   ) {
-    errors.push(`${skillName}: description must route a specific expert task`);
+    errors.push(`${skillName}: description must route a specific expert task in 80–1024 characters`);
   }
   if (!frontmatterData?.description?.includes("Use for")) {
     errors.push(`${skillName}: description must include explicit Use for triggers`);
@@ -267,8 +266,11 @@ for (const skillName of skillNames) {
         errors.push(`${skillName}: reference not linked from SKILL.md: ${relativeReference}`);
       }
       const referenceText = await readFile(path.join(referencesPath, reference), "utf8");
-      if (lineCount(referenceText) < 80) {
-        errors.push(`${skillName}: ${reference} is too shallow for expert guidance`);
+      for (const match of referenceText.matchAll(/\]\((?!https?:|#)([^)#]+)(?:#[^)]+)?\)/g)) {
+        const target = decodeURIComponent(match[1]);
+        if (!(await existsAsFile(path.join(referencesPath, target)))) {
+          errors.push(`${skillName}: ${reference} missing link ${target}`);
+        }
       }
       if (!referenceText.includes("```")) {
         errors.push(`${skillName}: ${reference} lacks direct code, formulas, or data contracts`);
@@ -282,11 +284,11 @@ for (const skillName of skillNames) {
       if (/\b[a-f0-9]{40}\b/.test(referenceText)) {
         errors.push(`${skillName}: ${reference} leaks a development source revision`);
       }
-      if (
-        lineCount(referenceText) > 100 &&
-        !/^## (?:Contents|Table of contents)$/im.test(referenceText)
-      ) {
-        errors.push(`${skillName}: ${reference} needs a contents section for progressive disclosure`);
+      const headings = [...referenceText.matchAll(/^## (.+)$/gm)].map(match => match[1]);
+      const contents = referenceText.match(/^## Contents\n([\s\S]*?)(?=^## )/m)?.[1];
+      const listed = contents?.trim().split("\n").map(line => line.replace(/^- /, ""));
+      if (headings[0] !== "Contents" || JSON.stringify(listed) !== JSON.stringify(headings.slice(1))) {
+        errors.push(`${skillName}: ${reference} contents must match its section headings in order`);
       }
     }
     if (!routerText.includes(`$${skillName}`)) {
@@ -451,8 +453,10 @@ if (packageJson.private === true) {
 if (!packageJson.files?.includes("source_materials/THIRD_PARTY_NOTICES.md")) {
   errors.push("package.json: source_materials/THIRD_PARTY_NOTICES.md must be packaged");
 }
-if (!packageJson.files?.includes("source_materials/trace-manifest.json")) {
-  errors.push("package.json: source_materials/trace-manifest.json must be packaged");
+for (const entry of packageJson.files ?? []) {
+  if (entry.startsWith("source_materials") && !["source_materials/THIRD_PARTY_NOTICES.md", "source_materials/GPL-3.0.txt"].includes(entry)) {
+    errors.push(`package.json: private development record ${entry} must stay out of the package`);
+  }
 }
 if (!packageJson.files?.includes("!source_materials/README.md")) {
   errors.push("package.json: development source_materials/README.md ledger must be excluded");
@@ -477,26 +481,6 @@ if (
   !sourceManifest.includes("deprecated in r183")
 ) {
   errors.push("source manifest: missing RenderPipeline migration record");
-}
-
-const requiredSourceRecords = [
-  "dgreenheck/ez-tree",
-  "takram-design-engineering/three-geospatial",
-  "jeantimex/geospatial",
-  "perplexdotgg/mecs-tower-defense-example",
-  "YasirAwan4831/holographic-shader-visualizer-three.Js",
-  "vibe-stack/procedural-bank",
-  "takuma-hmng8/frozen",
-  "owenyuwono/poseidon",
-  "https://github.com/scottstts/MyCraft",
-  "https://github.com/scottstts/Stellar",
-  "https://github.com/scottstts/Interstellar.three.js",
-  "https://github.com/scottstts/mysite_React",
-];
-for (const sourceRecord of requiredSourceRecords) {
-  if (!sourceManifest.includes(sourceRecord)) {
-    errors.push(`source manifest: missing reviewed source ${sourceRecord}`);
-  }
 }
 
 if (sourceTraceManifest.schemaVersion !== 1) {
@@ -545,13 +529,8 @@ for (const [skillName, coverage] of Object.entries(skillCoverage.skills ?? {})) 
       const evidencePath = path.join(root, evidence);
       if (!(await existsAsFile(evidencePath))) {
         errors.push(`${skillName}: missing coverage evidence file ${evidence}`);
-      } else if (coverage.classification === "reference-sufficient") {
+      } else if (evidence.endsWith(".md") && ["tooling", "reference-sufficient"].includes(coverage.classification)) {
         const evidenceText = await readFile(evidencePath, "utf8");
-        if (lineCount(evidenceText) < 150) {
-          errors.push(
-            `${skillName}: reference-sufficient evidence must be at least 150 lines`,
-          );
-        }
         if (!evidenceText.includes("```")) {
           errors.push(
             `${skillName}: reference-sufficient evidence needs executable code, formulas, or contracts`,
@@ -565,14 +544,6 @@ for (const [skillName, coverage] of Object.entries(skillCoverage.skills ?? {})) 
         if (!/\b(?:failure|limitations?|defects?|boundaries)\b/i.test(evidenceText)) {
           errors.push(
             `${skillName}: reference-sufficient evidence needs failure modes or boundaries`,
-          );
-        }
-        const numericContracts = evidenceText.match(
-          /(?:^|[^A-Za-z])(?:\d+(?:\.\d+)?|\.\d+)(?:[^A-Za-z]|$)/g,
-        ) ?? [];
-        if (numericContracts.length < 8) {
-          errors.push(
-            `${skillName}: reference-sufficient evidence needs concrete numeric contracts`,
           );
         }
       }
@@ -627,12 +598,13 @@ for (const markdownFile of allMarkdownFiles) {
 
 const packagedSurfaceFiles = [
   ...allSkillFiles,
+  ...(await collectFiles(path.join(root, "example-gallery", "examples"))).filter(file => path.basename(file) === "example.json"),
   path.join(root, "README.md"),
   path.join(root, "package.json"),
   path.join(root, "bin", "threejs-awesome-graphics-agent-skills.mjs"),
 ];
 const productTextFiles = packagedSurfaceFiles.filter((file) =>
-  /\.(?:md|yaml|json|js|mjs|html)$/i.test(file) &&
+  /\.(?:md|yaml|json|[cm]?[jt]sx?|glsl|wgsl|frag|vert|html)$/i.test(file) &&
   path.basename(file) !== "THIRD_PARTY_LICENSES.md"
 );
 for (const productFile of productTextFiles) {

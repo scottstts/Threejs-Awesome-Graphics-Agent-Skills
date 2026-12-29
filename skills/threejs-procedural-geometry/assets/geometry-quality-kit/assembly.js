@@ -1,7 +1,7 @@
 /**
  * Build one mesh per named part for quality gates, then merge by material slot
  * only after those gates pass. Part identity is intentionally retained in the
- * audit hierarchy and intentionally discarded in the draw-call hierarchy.
+ * audit hierarchy. Set retainParts for dense per-vertex IDs in the draw meshes.
  */
 import { Group, Mesh } from "three";
 import { buildGroup, cleanMesh, toGeometry } from "./procedural-mesh.js";
@@ -57,11 +57,38 @@ export function buildNamedAuditGroup(parts, materials, options = {}) {
 }
 
 export function buildMergedAssembly(parts, materials, options = {}) {
-  const slots = {};
+  const slots = Object.create(null);
+  const names = new Set(), partIds = options.retainParts ? new Map() : null;
+  const records = [];
   for (const part of parts.map(normalizePart)) {
-    (slots[part.slot] ??= []).push(preparedMeshData(part, options.clean !== false));
+    if (names.has(part.name)) throw new Error(`duplicate assembly part name "${part.name}"`);
+    names.add(part.name);
+    const mesh = preparedMeshData(part, options.clean !== false);
+    if (partIds) {
+      partIds.set(mesh,records.length);
+      records.push({name:part.name,slot:part.slot,contract:part.contract ?? null});
+    }
+    (slots[part.slot] ??= []).push(mesh);
   }
-  return buildGroup(slots, materials, { ...options, clean: false });
+  const group = buildGroup(slots, materials, { ...options, partIds, clean: false });
+  if (partIds) group.userData.parts = records;
+  return group;
+}
+
+// Sample the actual pose evaluator. Restore even if a measurement throws.
+export function auditMotion({poses, apply, inspect, restore}) {
+  if (typeof restore !== "function" || !poses?.length) throw new TypeError("provide poses and restore");
+  const samples = [];
+  try {
+    for (const pose of poses) {
+      apply(pose);
+      const report = inspect(pose);
+      if (!["pass","fail","incomplete"].includes(report?.status)) throw new TypeError("inspect must return an audit status");
+      samples.push({pose,report});
+    }
+  } finally { restore(); }
+  return {sampled:true, samples, failures:samples.filter(s=>s.report.status === "fail"),
+    incomplete:samples.filter(s=>s.report.status === "incomplete")};
 }
 
 export function disposeHierarchy(root, disposeMaterials = false) {

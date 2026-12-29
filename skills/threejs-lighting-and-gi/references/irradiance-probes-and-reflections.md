@@ -100,9 +100,9 @@ Choose one explicit reflection mechanism per surface class rather than forcing o
 | --- | --- | --- |
 | Large flat floors (polished stone, wet plaza, marble) | Planar mirror render (TSL `reflector`) | Mirror camera across floor plane, clip geometry below the plane, blur by roughness using mips, clamp normal-map UV distortion near wall bases |
 | Open ocean and bounded water | Waterline-clipped planar mirror + slope-integrated sky reflection (`$threejs-spectral-ocean`, `$threejs-water-optics`) | Clip strictly at waterline; integrate across wave slope distribution |
-| Hero glossy objects (vehicles, chrome, glass, gems) | Local cube probe or box-projected reflection probe | Update **all `6` faces every frame** when surroundings move; never rotate one face per frame |
+| Hero glossy objects (vehicles, chrome, glass, gems) | Local cube probe or box-projected reflection probe | Refresh coherently for visible motion, cache stable content and test seams |
 | General matte-to-satin scene surfaces | Sun-stripped environment map (`scene.environment`) + local probes | Attenuate indoor specular IBL using probe irradiance or AO so shaded glass does not reflect bright open sky |
-| Screen-space reflections (SSR) | Secondary enhancement only | Require a `15–20%` guard band (`$threejs-temporal-stability`) and a matched local-probe fallback so reflections never vanish at screen edges |
+| Screen-space reflections (SSR) | Secondary enhancement only | Size any guard band from ray reach (`$threejs-temporal-stability`) and a matched local-probe fallback so reflections never vanish at screen edges |
 
 ## Reflection content and clipping invariants
 
@@ -133,7 +133,7 @@ export function attachPlanarFloorReflection(floorMaterial, {
 
 When using a local `THREE.CubeCamera` for a glossy vehicle, sculpture, or interior room:
 1. Hide the reflective subject itself before calling `cubeCamera.update(renderer, scene)`.
-2. Render all `6` faces every frame whenever reflected sky, lights, or nearby objects animate; set `needsUpdate` once on load only for strictly static interiors.
+2. Use a full six-face capture as a control. Compare the candidate schedule on a moving highlight, across a face seam and on the frame after a cut. Refresh all faces together if partial refresh shows a discontinuity. For stable rough environments reuse the cached probe until light, geometry or capture pose changes.
 3. Match `cubeCamera.near` and `cubeCamera.far` to real surrounding geometry so distant skylines do not clip mid-reflection.
 
 ## Observed limits and defects
@@ -159,4 +159,4 @@ Failure diagnosis:
 - **Light leaks along interior wall bases:** probe cell spacing straddles a thin wall; tighten probe spacing, thicken walls, or separate interior/exterior grids.
 - **Dark blotches on columns or ceilings:** a probe sits inside solid geometry; shift grid origin/resolution or apply normal-bias offset during sampling.
 - **Bright dashed line where wall meets polished floor:** planar reflection normal-map offset reads behind the wall; clamp distortion offset and verify clip-plane alignment.
-- **Reflections stutter during motion:** cube faces are amortised across frames (`1` face/frame) or updated every `N` frames; update all `6` faces per frame for moving content.
+- **Reflections stutter during motion.** Compare with a synchronous probe capture. Correct mismatched timestamps across visible faces or choose a planar capture for a critical flat surface.

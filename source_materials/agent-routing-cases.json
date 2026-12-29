@@ -1,50 +1,50 @@
 {
   "schemaVersion": 1,
   "cases": [
-  {
-    "request": "A shallow-water river with coupled flow, bioluminescent excitation, advected foam, dispersive caustics, wet rock and moonlit optics.",
-    "routes": [
-      {
-        "skill": "threejs-water-optics",
-        "signals": [
-          "luminescent shallow-water rivers"
-        ]
-      }
-    ]
-  },
-  {
-    "request": "A crumpled sheet whose material-lattice combustion drives fracture, char, ash, volumetric flames, smoke, soot and nearby illumination.",
-    "routes": [
-      {
-        "skill": "threejs-procedural-materials",
-        "signals": [
-          "simulated paper burning"
-        ]
-      }
-    ]
-  },
-  {
-    "request": "Swimming jellyfish with simulated appendages, layered translucent tissue, bioluminescent photocytes and underwater light transport.",
-    "routes": [
-      {
-        "skill": "threejs-procedural-materials",
-        "signals": [
-          "luminescent jellyfish"
-        ]
-      }
-    ]
-  },
-  {
-    "request": "An articulated butterfly whose microscopic wing scales, coherent luminescent masks and finite wing emitters illuminate a dew-covered perch.",
-    "routes": [
-      {
-        "skill": "threejs-procedural-materials",
-        "signals": [
-          "luminescent butterflies"
-        ]
-      }
-    ]
-  },
+    {
+      "request": "A shallow-water river with coupled flow, bioluminescent excitation, advected foam, dispersive caustics, wet rock and moonlit optics.",
+      "routes": [
+        {
+          "skill": "threejs-water-optics",
+          "signals": [
+            "luminescent shallow-water rivers"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "A crumpled sheet whose material-lattice combustion drives fracture, char, ash, volumetric flames, smoke, soot and nearby illumination.",
+      "routes": [
+        {
+          "skill": "threejs-procedural-materials",
+          "signals": [
+            "simulated paper burning"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Swimming jellyfish with simulated appendages, layered translucent tissue, bioluminescent photocytes and underwater light transport.",
+      "routes": [
+        {
+          "skill": "threejs-procedural-materials",
+          "signals": [
+            "luminescent jellyfish"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "An articulated butterfly whose microscopic wing scales, coherent luminescent masks and finite wing emitters illuminate a dew-covered perch.",
+      "routes": [
+        {
+          "skill": "threejs-procedural-materials",
+          "signals": [
+            "luminescent butterflies"
+          ]
+        }
+      ]
+    },
     {
       "request": "Frame a scale-aware chase camera with thrust lag and a side-camera handoff.",
       "routes": [
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "request": "Compile a financial tower from massing tiers, façade bays, cornices, roof modules, and material slots.",
+      "request": "Plan a courtyard building with stepped massing tiers, exposed façade bays, cornices and roof modules. Batch the geometry by material slot.",
       "routes": [
         {
           "skill": "threejs-procedural-architecture",
@@ -890,6 +890,122 @@
           ]
         }
       ]
+    },
+    {
+      "request": "The room looks empty from the entrance and its focal object disappears on the first turn.",
+      "routes": [
+        {
+          "skill": "threejs-scene-composition",
+          "signals": [
+            "first-turn framing"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Check where daylight reaches the reading desk after moving the tall partition.",
+      "routes": [
+        {
+          "skill": "threejs-scene-composition",
+          "signals": [
+            "daylight reach"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "The first mirror view stalls even though the same route runs smoothly on revisit.",
+      "routes": [
+        {
+          "skill": "threejs-rendering-performance",
+          "signals": [
+            "first-use hitches"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Find which GPU passes dominate this scene and compare equal-resolution runs.",
+      "routes": [
+        {
+          "skill": "threejs-rendering-performance",
+          "signals": [
+            "GPU pass timing"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Make water stick to the glass while the observer moves inside the room.",
+      "routes": [
+        {
+          "skill": "threejs-temporal-surfaces",
+          "signals": [
+            "pane-local droplets"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Lock reverse falling beads and wet ground rings to a single clock.",
+      "routes": [
+        {
+          "skill": "threejs-precipitation-surfaces",
+          "signals": [
+            "scheduled rain impacts"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Stop paws sliding sideways during a walking turn and a reversal.",
+      "routes": [
+        {
+          "skill": "threejs-procedural-animation",
+          "signals": [
+            "planted gait"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Make a glancing strike push sparks along the receiving surface.",
+      "routes": [
+        {
+          "skill": "threejs-procedural-vfx",
+          "signals": [
+            "causal surface impacts"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "In a fixed shot the refractive window rain brightens when I change the blur tap count.",
+      "routes": [
+        {
+          "skill": "threejs-temporal-surfaces",
+          "signals": [
+            "refractive window rain"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Track the falling rain against wet asphalt, then cut inside a moving vehicle and hold beads on the pane.",
+      "routes": [
+        {
+          "skill": "threejs-precipitation-surfaces",
+          "signals": [
+            "wet asphalt puddles"
+          ]
+        },
+        {
+          "skill": "threejs-temporal-surfaces",
+          "signals": [
+            "pane-local droplets"
+          ]
+        }
+      ]
     }
   ],
   "boundaries": [
@@ -898,7 +1014,8 @@
       "mustMention": [
         "$threejs-camera-direction",
         "$threejs-lighting-and-gi",
-        "$threejs-visual-validation"
+        "$threejs-visual-validation",
+        "$threejs-scene-composition"
       ]
     },
     {
@@ -909,7 +1026,9 @@
         "$threejs-atmosphere-aerial-perspective",
         "$threejs-exposure-color-grading",
         "$threejs-bloom",
-        "$threejs-reference-reading"
+        "$threejs-reference-reading",
+        "$threejs-scene-composition",
+        "$threejs-rendering-performance"
       ]
     },
     {
@@ -918,7 +1037,8 @@
         "$threejs-temporal-surfaces",
         "$threejs-procedural-animation",
         "$threejs-image-pipeline",
-        "$threejs-visual-validation"
+        "$threejs-visual-validation",
+        "$threejs-rendering-performance"
       ]
     },
     {
@@ -935,7 +1055,8 @@
       "skill": "threejs-camera-direction",
       "mustMention": [
         "$threejs-reference-reading",
-        "$threejs-procedural-animation"
+        "$threejs-procedural-animation",
+        "$threejs-scene-composition"
       ]
     },
     {
@@ -1039,7 +1160,8 @@
       "mustMention": [
         "$threejs-lighting-and-gi",
         "$threejs-screen-space-ambient-occlusion",
-        "$threejs-temporal-stability"
+        "$threejs-temporal-stability",
+        "$threejs-rendering-performance"
       ]
     },
     {
@@ -1057,7 +1179,8 @@
         "$threejs-screen-space-ambient-occlusion",
         "$threejs-bloom",
         "$threejs-exposure-color-grading",
-        "$threejs-temporal-stability"
+        "$threejs-temporal-stability",
+        "$threejs-rendering-performance"
       ]
     },
     {
@@ -1073,6 +1196,39 @@
       "mustMention": [
         "$threejs-exposure-color-grading",
         "$threejs-raymarched-space-effects"
+      ]
+    },
+    {
+      "skill": "threejs-scene-composition",
+      "mustMention": [
+        "$threejs-reference-reading",
+        "$threejs-camera-direction",
+        "$threejs-procedural-architecture",
+        "$threejs-lighting-and-gi",
+        "$threejs-visual-validation"
+      ]
+    },
+    {
+      "skill": "threejs-procedural-architecture",
+      "mustMention": [
+        "$threejs-scene-composition"
+      ]
+    },
+    {
+      "skill": "threejs-visual-validation",
+      "mustMention": [
+        "$threejs-scene-composition",
+        "$threejs-rendering-performance"
+      ]
+    },
+    {
+      "skill": "threejs-rendering-performance",
+      "mustMention": [
+        "$threejs-image-pipeline",
+        "$threejs-temporal-stability",
+        "$threejs-shadow-systems",
+        "$threejs-lighting-and-gi",
+        "$threejs-visual-validation"
       ]
     }
   ]

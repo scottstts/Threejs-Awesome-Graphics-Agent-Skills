@@ -1,15 +1,11 @@
 ---
 name: threejs-procedural-vfx
-description: Author production real-time VFX in Three.js. Use for filmic HDR lens-flare compositors, highlight-derived ghosts, field-angle pupil deformation, localized glare and bloom, raymarched aurora curtains, finite-footprint emissive slabs, uniform volume integration, equirectangular radiance probes, WebGPU voxel fire and smoke, coupled volumetric fluid fields, mesh-surface emitters, signed-distance fire collisions, ship-conforming reentry plasma, generated capsule wakes, instanced analytic sparks, timed dissolving debris, dense-swap effect pools, additive holographic projections, Fresnel rim shells, scanline banding, glitch displacement, swept shape-to-shape handovers, and explicit scene-relative HDR emission hierarchy.
+description: Author production real-time VFX in Three.js. Use for causal surface impacts, filmic HDR lens-flare compositors, highlight-derived ghosts, field-angle pupil deformation, localized glare and bloom, raymarched aurora curtains, finite-footprint emissive slabs, uniform volume integration, equirectangular radiance probes, WebGPU voxel fire and smoke, coupled volumetric fluid fields, mesh-surface emitters, signed-distance fire collisions, ship-conforming reentry plasma, generated capsule wakes, instanced analytic sparks, timed dissolving debris, dense-swap effect pools, additive holographic projections, Fresnel rim shells, scanline banding, glitch displacement, swept shape-to-shape handovers, and explicit scene-relative HDR emission hierarchy.
 ---
 
 # Procedural VFX
 
 Build effects from an event envelope, motion field, geometry representation, and shading response. Avoid independent particle emitters that happen to share a color.
-
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
 
 ## Effect graph
 
@@ -27,10 +23,10 @@ for ship-conforming reentry shells, capsule wakes, dense instanced
 spark/debris pools, holographic projection shells, HDR hierarchy, and
 implementation limits.
 
-Read [references/volumetric-fluid-fire.md](references/volumetric-fluid-fire.md)
-for three-dimensional texture ownership, fixed fluid-compute scheduling,
-mesh-surface injection, pressure projection, moving SDF boundaries,
-temperature-mapped HDR raymarching, exact presets, and failure diagnostics.
+Read [Voxel fire and smoke](references/voxel-fire-and-smoke.md) when a plume
+must react to a moving emitter or obstacle. It covers fixed simulation steps,
+mesh injection, pressure projection, moving boundaries and depth-aware HDR
+composition.
 
 Read [references/volumetric-aurora-curtains.md](references/volumetric-aurora-curtains.md)
 for finite emissive-slab bounds, warped curtain density, uniform ray steps,
@@ -41,24 +37,6 @@ Read [references/filmic-lens-flare.md](references/filmic-lens-flare.md) for HDR
 emitter extraction, optical-axis invariants, field-angle pupil deformation,
 finite ghost families, spectral rings, localized bloom, film response, exact
 constants, limits, and failure diagnostics.
-
-Read the [reentry plasma implementation](examples/reentry-plasma/reentry-plasma.js)
-for closed layered wake shells, flow-axis deformation, advected filament
-fields, opacity shaping, and additive emission diagnostics.
-
-Read the
-[hologram projection material](examples/holographic-shape-transition/hologram-material.js)
-for the additive rim shell itself: squared Fresnel incidence with grazing
-falloff, footprint-filtered object-space scanlines, height-phased glitch
-displacement, and index-gated participation. Read its
-[shape-transition driver](examples/holographic-shape-transition/hologram-transition.js)
-for the shared sweep range across a shape set, the linear progress ramp inside a
-longer dwell, and the complementary-discard handover.
-
-Read the
-[volumetric fluid fire implementation](examples/volumetric-fluid-fire/volumetric-fluid-fire.js)
-for the complete WebGPU/TSL velocity, dye, pressure, vorticity, emitter,
-collision, raymarch, and diagnostic system plus its calibrated fire preset.
 
 Read the
 [raymarched aurora implementation](examples/raymarched-aurora-curtains/aurora-curtains.js)
@@ -84,9 +62,8 @@ ring and star response, localized bloom, and the complete filmic composite.
 - Keep aurora emission separable from sky, stars, atmosphere, terrain lighting,
   weather, and grading; expose the same radiance through perspective and
   equirectangular materials.
-- Convert velocity to volume UVW with the world-size vector; never advect a
-  non-cubic volume as though its axes had equal scale.
-- Keep the pressure ping-pong endpoint consistent with the projection read.
+- For fluid advection, express velocity in the volume frame and divide by the
+  physical size along each axis. Project with the most recent pressure field.
 - Use normalized lifetime curves instead of scattered time constants.
 - Derive secondary motion from the same flow or event direction.
 - Keep bloom as a response to HDR emission, not as the effect's only shape.
@@ -103,6 +80,21 @@ ring and star response, localized bloom, and the complete filmic composite.
   discards, never per-shape ranges or overlapping coverage.
 - Expose spawn, simulation, overdraw, and luminance debug views.
 - Include a non-bloom baseline that remains legible.
+
+## Make impacts follow the hit
+
+Resolve the first surface along the swept path. Preserve hit time, position,
+outward normal, incident velocity, receiver ID and material. Use the same
+event for scorch, impulse, sparks, illumination and residue. Attach persistent
+marks in the receiver frame. Stop at an occluder and test grazing edges.
+
+For normalized travel d and unit normal n, project t = d − n dot(d,n).
+Its length measures grazing incidence. A shallow hit sends debris along t,
+a normal hit spreads radially. When t nearly vanishes, cross n with an axis
+away from parallel and normalize before forming the second tangent. Accumulate
+fractional emissions across frames. Reset the remainder and any path history
+on cuts or replay. Compare wall, ground, glancing and missed hits with a
+fixed seed at two frame rates.
 
 ## Routing boundary
 

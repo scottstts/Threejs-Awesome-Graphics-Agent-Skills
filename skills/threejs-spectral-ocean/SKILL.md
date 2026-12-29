@@ -11,10 +11,6 @@ band-limited wave field, coast representation, swash state, foam history, and
 sand response. Do not reduce either target to scrolling normal maps or unrelated
 foam noise.
 
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
-
 ## Spectral build order
 
 1. Define the sea-state spectrum and deterministic Gaussian seed.
@@ -43,13 +39,6 @@ FFT, derivative, Jacobian, foam-history, and shading contracts. Its WebGL2
 fragment-FFT backend is an explicit compatibility tier; preserve the
 production WebGPU/TSL architecture described in the reference when the target
 supports it.
-
-Read the
-[stylized above/below ocean material](examples/stylized-above-below-ocean/stylized-ocean-material.js)
-when the target needs a stylized FFT ocean that can be inspected from both
-above and below the surface: height-gradient water color, sun-path glints,
-crest scatter, Jacobian foam, water-tinted seafloor caustics, and an
-underwater Beer-Lambert composite driven by scene depth.
 
 Read the
 [submerged Snell ocean system](examples/submerged-snell-ocean/underwater-snell-ocean.ts)

@@ -1,4 +1,4 @@
 interface:
   display_name: "Three.js Temporal Surfaces"
   short_description: "Build wet-glass and history surface effects"
-  default_prompt: "Use $threejs-temporal-surfaces to build view-aligned wet-window rain or a persistent touch-history frost surface with optical normals, refraction, blur, and diagnostics."
+  default_prompt: "Use $threejs-temporal-surfaces to build pane-local wet-window rain or a persistent touch-history frost surface with optical normals, refraction, blur, and diagnostics."

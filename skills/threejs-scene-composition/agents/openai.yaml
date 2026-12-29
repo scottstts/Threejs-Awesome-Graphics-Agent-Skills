@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Scene Composition"
+  short_description: "Stage spaces for arrival, movement and changing light"
+  default_prompt: "Use $threejs-scene-composition to stage a walkable interior around arrival and first-turn views, prove daylight reaches the focal object and test circulation before detailing."

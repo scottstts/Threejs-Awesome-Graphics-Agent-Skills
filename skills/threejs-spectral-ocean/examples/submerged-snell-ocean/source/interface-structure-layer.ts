@@ -72,7 +72,7 @@ const ACTIVE_CAMERA_DISTANCE = 90
  * interface: tan(asin(n_air / n_water)). A ray inside water that connects to a
  * source in air cannot meet the surface beyond the critical angle, so its
  * crossing point is confined to this multiple of its plane distance however far
- * away the source is — the crossing radius saturates, it does not keep growing.
+ * away the feature is — the crossing radius saturates, it does not keep growing.
  */
 const CRITICAL_TANGENT = Math.tan(Math.asin(AIR_IOR / WATER_IOR))
 
@@ -120,7 +120,7 @@ export interface InterfaceStructureRegistration {
   /**
    * Give a stable mean-plane image the interface's real apparent motion.
    * Requires `maxEdgeLength`: both the resolvable slope and the bound that
-   * keeps the moving image from folding derive from the source tessellation.
+   * keeps the moving image from folding derive from the input tessellation.
    */
   liveInterfaceMotion?: boolean
   /** Skip this scene-scale target entirely for cameras clearly above water. */
@@ -528,7 +528,7 @@ export class InterfaceStructureLayer {
       const shift = tilt
         .sub(direction.mul(dot(tilt, direction)))
         .mul(float(1).sub(float(1).div(stretch)).clamp(-1, 1))
-      // Folding is a resolution failure, so bound it with the source's own
+      // Folding is a resolution failure, so bound it with the input field’s own
       // resolution: the shift may not exceed half an edge's apparent angular
       // size, and two projected neighbours therefore cannot cross. Snell
       // compression divides that budget, which quiets the window rim — where
@@ -594,7 +594,7 @@ export class InterfaceStructureLayer {
           if (liveInterfaceMotion) {
             // The slope this image can carry, measured at the scale it is
             // built from. A point sample of the derivative map would deliver
-            // wave bands shorter than the source tessellation (cascade 0
+            // wave bands shorter than the input tessellation (cascade 0
             // alone reaches ~2.8 m against 1.2 m edges), and those arrive as
             // uncorrelated per-vertex jitter rather than motion. A central
             // difference of the same heightfield over one source edge IS the
@@ -667,7 +667,7 @@ export class InterfaceStructureLayer {
         // Scene-scale imagery keeps the stable mean-plane path solve and takes
         // the wave's contribution as a bounded rotation of the resulting
         // apparent direction — an angular quantity, so it is independent of
-        // how far away the source is and cannot be amplified by distance.
+        // how far away the feature is and cannot be amplified by distance.
         const apparentDirection = interfaceTilt
           ? applyInterfaceMotion(meanDirection, interfaceTilt, sourceDistance)
           : meanDirection

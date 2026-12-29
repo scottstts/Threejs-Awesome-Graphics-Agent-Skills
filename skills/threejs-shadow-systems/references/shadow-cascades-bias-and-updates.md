@@ -47,7 +47,7 @@ Key stability rules:
 
 - **Texel snapping:** lock each cascade's orthographic origin to its light-space texel grid so shadow edges never crawl or shimmer during slow camera pans.
 - **Smooth handover at `maxFar`:** enable `csm.fade = true` and match baked terrain self-shadowing or long-range maps cleanly to `maxFar` so shadows never slice off abruptly along a moving circle.
-- **Complete participation:** every visible mass — terrain, architecture, vegetation, vehicles, characters, props — casts and receives shadows. Never exempt buildings or hero subjects from casting/receiving to fake a hero angle.
+- **Caster coverage.** Include off-camera contributors whose shadows can reach visible receivers. Compare with all casters enabled. Bake static coverage or omit surface detail when the shadow difference stays below the intended pixel budget.
 
 ## Depth-range fitting, bias, and small-relief casting
 
@@ -55,7 +55,7 @@ Shadow **depth bias** operates in normalized light-camera depth (`[0, 1]`), mean
 
 ```text
 worldDepthOffset ≈ abs(shadow.bias) * (shadowCamera.far - shadowCamera.near)
-minimumCastableRelief > worldTexelWidth + abs(shadow.normalBias) + worldDepthOffset
+approximate relief visibility scale ≈ worldTexelWidth + abs(shadow.normalBias) + worldDepthOffset
 ```
 
 Calibration procedure:
@@ -72,8 +72,8 @@ Calibration procedure:
 | Caster class | Required update policy | Banned shortcut |
 | --- | --- | --- |
 | Static architecture, cliffs, terrain | Render once after build (`renderer.shadowMap.autoUpdate = false`, trigger `needsUpdate = true` on change) | Re-rendering static shadow maps unnecessarily when budget is tight |
-| Wind-blown vegetation, characters, vehicles, animated doors | **Update every frame** (`1:1` with presentation) | Updating every `N` frames (stepped stutter) or keeping frozen proxy shadows under moving foliage |
-| Mixed static + dynamic scenes | Separate static/dynamic shadow layers or measure every-frame full-pass cost first (often `1–3 ms`) | Freezing dynamic casters indefinitely in coarse cascades |
+| Wind-blown vegetation, characters, vehicles, animated doors | Refresh affected visible footprints at presentation rate when motion is resolvable | Reusing stale shadows where contact or silhouettes visibly slide |
+| Mixed static + dynamic scenes | Separate static/dynamic shadow layers or measure full refresh cost before introducing a cache | Freezing dynamic casters indefinitely in coarse cascades |
 
 ## Single-sun agreement and test-plane isolation
 

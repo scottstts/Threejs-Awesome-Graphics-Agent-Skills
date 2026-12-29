@@ -13,11 +13,13 @@ Use this reference to couple visible light fixtures and emissive surfaces to the
 
 ## Practical light fixtures
 
-Every visible light fixture (lantern, street lamp, sconce, candle, interior ceiling fixture) must act as a coherent physical source rather than an isolated glowing mesh:
+Check the emitter, nearby surfaces and reflections together. A practical
+that appears bright enough to cast a pool of light needs a visible response
+on the receivers it can reach.
 
-1. **Physical falloff and range:** place a real `PointLight` or `SpotLight` at the fixture with inverse-square decay (`decay = 2`) and a finite `distance` range that fades smoothly to zero without hard cutoffs.
+1. **Falloff and range.** A compact fixture can use a point or spot with inverse-square decay and a finite range. Check attenuation at the farthest important receiver. For dense installations choose a representation by coverage and cost.
 2. **Color temperature anchors:**
-   - candle / open flame: `~1900 K` (`#ff9329` linear warm orange);
+   - candle / open flame: `~1900 K` (`#ff9329` as an approximate sRGB swatch);
    - tungsten / incandescent lantern: `~2700 K` (`#ffc58f`);
    - warm halogen / architectural spot: `~3200 K`;
    - high-pressure sodium street lamp: `~2100 K` deep amber-orange;
@@ -61,47 +63,51 @@ export function conserveSubPixelBulb({
 
 ## Scaling dense light populations
 
-Scenes with dozens or hundreds of lanterns, street lamps, or illuminated windows cannot evaluate live shadow-casting lights for every fixture:
+Separate the visible emitter, direct light, occlusion and baked indirect
+response. For a static fixture, a baked lightmap can carry direct lighting
+and bounce. A diffuse irradiance grid alone cannot recover a tight pool of
+light on a glossy floor. Include each contribution once and check what
+remains when a lamp is switched off.
 
-```text
-near hero fixtures (top 2-8 closest/largest)   -> live PointLight/SpotLight (shadows where brackets/alcoves read)
-mid/far static fixtures                        -> baked into LightProbeGrid, vertex colors, or per-instance light attributes at load
-moving practicals (vehicles, torches)          -> live non-overlapping local lights updated every frame
-```
+### Conservative light lists
 
-Baking static practical illumination into a `LightProbeGrid` (`references/irradiance-probes-and-reflections.md`) or vertex irradiance at startup delivers both direct falloff and colored wall bounce at negligible runtime cost.
-
-### Live-versus-baked fixture partitioning
-
-Partition dense lamp arrays deterministically by camera distance and luminous importance so dynamic lights stay within budget (`<= 6–8` live local lights, `<= 2–3` shadow-casting) without popping:
+Use [lightGrid](../scripts/light-grid.mjs) when many finite lights can
+reach nearby regions. Pass world-space metre triples. A spot additionally
+takes a world-space aim point and a cone half-angle in radians.
 
 ```js
-// Deterministic split between live local lights and probe-baked practicals
-export function partitionFixtureLights(fixtures, cameraPos, {
-  maxLive = 6,
-  maxShadowCasters = 2,
-  fadeRadiusM = 28,
-} = {}) {
-  const scored = fixtures.map((f) => {
-    const dist = f.position.distanceTo(cameraPos);
-    const weight = (f.luminousFlux ?? 1) / Math.max(dist * dist, 1.0);
-    return { fixture: f, dist, weight };
-  }).sort((a, b) => b.weight - a.weight);
-
-  const live = scored.slice(0, maxLive).filter((entry) => entry.dist < fadeRadiusM);
-  return {
-    shadowLive: live.slice(0, maxShadowCasters).map((e) => e.fixture),
-    unshadowedLive: live.slice(maxShadowCasters).map((e) => e.fixture),
-    bakedOnly: scored.slice(live.length).map((e) => e.fixture),
-  };
-}
+const {offsets, indices, peak, overflow} = lightGrid(lamps, {
+  origin: [-8, 0, -8], step: [1, 2, 1], shape: [16, 3, 16], capacity: 12
+});
+const cell = x + 16 * (y + 3 * z);
+const candidates = indices.subarray(offsets[cell], offsets[cell + 1]);
 ```
 
-Match the baked probe radiance at `fadeRadiusM` to the smooth distance attenuation of the promoted live light so approaching or leaving a street lantern never produces an abrupt brightness jump on adjacent masonry.
+Cells use integer coordinates starting at zero. Each lamp is
+`{at, range}` or `{at, range, aim, angle}`. Keep unbounded lights in a
+separate list. The CPU builder tests range against the nearest point of
+each box. It rejects spots wholly behind the cone apex or beyond the cone
+flank even with the box's bounding radius. This costs one test per lamp
+per cell. Rebuild changing lights separately if a full rebuild is costly.
+
+The lists include false positives. Evaluate the real light response and
+visibility at the receiver. `capacity` reports overflowing cell IDs without
+dropping candidates. Split the list, use another pass or fall back to the
+complete set there and outside the grid. Test corners, seams, cutouts and
+moving lights against an all-lights baseline.
+
+### Live and baked transitions
+
+Rank eligible live lights by contribution to visible receivers. Filter range
+and visibility before taking the top slots. Compute the remaining set by
+fixture identity. Slicing by the number selected after rejecting a distant
+bright lamp can double-light one fixture and lose another. Reserve slots
+for a handover, use hysteresis near the cutoff and cross-fade only the
+matching direct contribution. Test the switch in motion from both directions.
 
 ## Emissive surfaces lighting surroundings
 
-No luminous surface should sit inside an unlit void. Glowing water, molten lava, crystal clusters, neon signs, projection screens, and volumetric holograms must cast light onto adjacent stone, floors, and props:
+For a broad bright emitter, check where its spill should land and what its shape contributes to a reflection.
 
 - **Point/area/probe coupling:** attach a bounded local light, `RectAreaLight` (or area approximation), or probe contribution matching the emitter's color and spatial extent.
 - **Extent-accurate reflections:** glossy floors and wet ground below an emissive sign, window, or hologram must reflect the emitter's actual shape via a planar mirror render (`reflector`) or area-light specular term — never a single point-light highlight standing in for a `4 m` neon strip.
@@ -139,7 +145,7 @@ export function createMotivatedBounceLight({
 ### Checklist for practical and emissive coherence
 
 - Toggle all practical lights off and back on: adjacent walls, plinths, and floors must change brightness and hue clearly.
-- Orbit `360°` around every illuminated statue or character: confirm no hero-only floating fill light clips into geometry or creates unnatural rim flashes from behind.
+- Inspect the reachable orbit around each focal subject for fill leaks and rim flashes.
 - Inspect every glowing liquid, hologram, or window at grazing floor angle: confirm its reflection matches its true geometric shape rather than collapsing to a tiny specular dot.
 
 ## Observed limits and defects

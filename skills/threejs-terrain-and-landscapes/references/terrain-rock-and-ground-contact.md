@@ -9,6 +9,7 @@ Use this reference to construct believable geological rock, multi-scale terrain,
 - Multi-scale terrain and landform anatomy
 - Sand dunes and snow deposition
 - Built-to-ground contact and foundations
+- Contact field baking
 - Observed limits and defects
 - Diagnostics and failure diagnosis
 
@@ -125,6 +126,37 @@ Structures placed on sloping or uneven land must show real architectural groundi
 1. **Level terraces:** cut level pads into slopes with crisp retaining walls or embankments rather than sinking half a house diagonally into a hillside.
 2. **Foundations and plinths:** extend structural masonry foundations downward past the lowest surrounding terrain height so no corner ever floats above a dip.
 3. **Zero bare wall-foot rings:** when clearing grass or ground cover around building footprints, clear strictly inside the wall footprint (`0–10 cm` margin), never a wide circular exclusion ring that leaves a flat bare halo around every building. Run soil, weeds, moss, and stone paving directly up to the wall base.
+
+## Contact field baking
+
+Use [contactField](../scripts/contact-field.mjs) for static posts, shoes and
+plinths already seated on the ground. Pass packed world XYZ in metres and
+optional triangle indices. Expand instance transforms and exclude the ground
+itself. The default cut is 0.25 mm above the base surface. Keep it below
+the smallest contact feature and above vertex noise.
+
+```js
+const field = contactField(solids, {origin: [minX, minZ], size: 1024, span: 16, level});
+const map = new THREE.DataTexture(field.data, field.size, field.size, THREE.RGFormat);
+map.minFilter = map.magFilter = THREE.LinearFilter;
+map.needsUpdate = true;
+```
+
+Supply `level(x,z)` in metres. The baker linearly interpolates relative
+height on each triangle. Split triangles at abrupt changes of level and
+subdivide across nonlinear slopes. Sample at `(worldXZ - origin) / span`.
+Use level zero and no color conversion. Outside the tile return (1,1).
+Include solids within four texels of a border in both tile queries.
+
+Green encodes perimeter distance. Multiply fine displacement by
+`smoothstep(.4, .98, g)` and derive normals from the resulting height.
+Red is a local contact darkening factor. Check indirect lighting alone
+before using it, especially with baked occlusion. The field stores two
+bytes per texel and stamps an 8 × 8 neighbourhood twice per texel of
+intersection length. Inspect the returned triangle, segment and stamp
+counts. Zero segments can mean an incorrect level or missing geometry.
+This is a perimeter treatment. Check actual support and penetration with
+`$threejs-procedural-geometry` before applying it.
 
 ## Observed limits and defects
 

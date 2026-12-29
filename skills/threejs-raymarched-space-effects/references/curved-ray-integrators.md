@@ -236,8 +236,7 @@ otherwise the throat reads as a black hole rather than a window.
 
 ## Accretion-volume integration
 
-The `curved-ray-accretion-volume` example is evaluated on a sphere surrounding
-the effect. Defaults:
+For an artistic steering approximation, integrate inside a bounding sphere. Calibrate these values together in normalized effect coordinates.
 
 ```text
 iterations = 128

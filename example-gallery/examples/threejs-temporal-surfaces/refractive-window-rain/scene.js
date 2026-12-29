@@ -36,6 +36,8 @@ export default {
         background.image.height,
       ),
     });
+    // Keep the exhibition exposure independent of blur quality.
+    material.uniforms.u_brightness.value = 0.9;
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
     scene.add(pane);
 

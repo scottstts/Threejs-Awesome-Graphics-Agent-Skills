@@ -7,10 +7,6 @@ description: Generate authored procedural trees, grass, ivy, flowers, and vegeta
 
 Represent a plant as a growth hierarchy plus rendering adaptations. Do not model it as randomly scattered cylinders.
 
-This skill contains exemplary examples and assets beyond descriptive guidance,
-they're worth studying, referencing, or even copying. Use them sufficiently
-when relevant and do NOT blindly skip them.
-
 ## Build sequence
 
 1. Define a per-level species table: length, radius, taper, child count, emergence range, angle, twist, gnarliness, sections, radial segments.
@@ -86,6 +82,16 @@ only implementation; the entry file only re-exports them.
 - distant flower LOD replaces species identity with one generic sprite;
 - compaction and direct rendering reconstruct different roots or acceptance;
 - flower heads stay world-up after their stems bend.
+
+## Protect the growth envelope
+
+Place roots against the rendered ground and test the mature branch and crown
+envelope against solids, paths and movable openings. Separate permitted root
+embed from intrusion into a wall. Use group clearance in
+`$threejs-procedural-geometry` for closed receivers, then test wind extrema
+and the shadow pose. Prune or redirect an offending branch with its children.
+Check that canopy coverage and ground shade survive thinning and LOD handover
+from a moving path, including a return trip across the threshold.
 
 ## Routing boundary
 
