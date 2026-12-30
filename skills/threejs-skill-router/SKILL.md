@@ -17,7 +17,8 @@ specific mechanism it supplies.
 | Required result | Load |
 | --- | --- |
 | walkable rooms, entrance and first-turn framing, focal hierarchy, daylight reach, circulation, negative space, environmental storytelling, set dressing | `$threejs-scene-composition` |
-| GPU pass timing, CPU submission stalls, shader compilation, warm-up, first-use hitches, texture binding, pixel budgets, DPR, render target memory, device loss | `$threejs-rendering-performance` |
+| pre-ship or post-commit rendering codebase audits, WGSL NaN and bloom black-flash hunting, cyclic normalWorld and tangent-space normal bugs, layer-mask and nested-pass leaks, shadow-before-culling order bugs, mirrored-space UV and material-slot defects, offline-bake signature validation, async abort, resize, and disposal leaks | `$threejs-rendering-audit` |
+| free-win loading and FPS optimization, GPU pass timing, GPU frame pacing, CPU submission stalls, shader and pipeline compilation deduplication, zero-cold-compile warm-up, first-use hitches, uniformArray and writeBuffer storms, hybrid batching, TSL shader compaction, worker boot parallelism, texture binding, pixel budgets, DPR, VRAM and backing-store release, device loss | `$threejs-rendering-performance` |
 | decoding a visual reference into physical element identities, construction methods, light evidence, style-decides-method rules, misreading prevention, open design for silent or off-frame areas | `$threejs-reference-reading` |
 | pinhole camera solving from image cues (FOV, pitch, roll, eye height, back-projected landmarks, real-world scale cues), level true-shaped layout, shot composition, chase/side/orbit rigs, camera handoffs, projection ownership, pointer look, floating origins | `$threejs-camera-direction` |
 | planted gait, foot contacts, articulated mechanisms, launch and docking timelines, procedural transform phases, springs, staging, rotating-frame alignment, debris motion | `$threejs-procedural-animation` |
@@ -52,7 +53,7 @@ specific mechanism it supplies.
 2. Stage the view sequence with `$threejs-scene-composition` and solve the lens with `$threejs-camera-direction`. Block scale, silhouettes, motion envelopes and light access together.
 3. Prove the highest-risk feature early. That may be a load-bearing contact, material response under a grazing light, an animated joint or an expensive nested view. Use the owning skill and a small representative build.
 4. Refine the geometry, material, lighting and motion together. Inspect single-sided clay and the lit view. Revisit framing after changes to mass or illumination.
-5. Establish image and history ownership before dependent passes. Measure cold and warm cost with `$threejs-rendering-performance`. Check motion with `$threejs-temporal-stability` and the complete route with `$threejs-visual-validation`.
+5. Establish image and history ownership before dependent passes. Audit shaders, pass order, offline bakes, and lifecycle cleanup with `$threejs-rendering-audit`, measure cold and warm cost with `$threejs-rendering-performance`, check motion with `$threejs-temporal-stability`, and verify the complete route with `$threejs-visual-validation`.
 
 ## Routing constraints
 

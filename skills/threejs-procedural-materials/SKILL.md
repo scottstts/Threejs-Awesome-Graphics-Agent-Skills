@@ -210,9 +210,9 @@ luminescent river; `luminescent-jellyfish` owns submerged animal tissue and
 its surrounding transport.
 
 Use `$threejs-procedural-fields` when the main problem is designing shared
-scalar/vector causes. Use `$threejs-procedural-planets` for a complete
-orbit-to-close-approach body, not merely its material. Use
-`$threejs-parallax-occlusion-mapping` when a height field must own ray-marched
-intersection, silhouette coverage, or relief-aware shadows. Use
+scalar/vector causes, `$threejs-rendering-audit` for static WGSL/TSL shader
+hazard checks, `$threejs-procedural-planets` for a complete orbit-to-close-approach
+body, `$threejs-parallax-occlusion-mapping` when a height field must own
+ray-marched intersection, silhouette coverage, or relief-aware shadows, and
 `$threejs-temporal-surfaces` for view-aligned wet-glass optics and screen-space
 history; this skill owns the optical path through a transmissive body itself.

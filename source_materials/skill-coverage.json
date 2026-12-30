@@ -249,9 +249,22 @@
       "classification": "tooling",
       "evidence": [
         "skills/threejs-rendering-performance/references/frame-investigation.md",
-        "skills/threejs-rendering-performance/scripts/frame-stats.mjs"
+        "skills/threejs-rendering-performance/references/webgpu-boot-and-compilation.md",
+        "skills/threejs-rendering-performance/references/zero-loss-runtime-optimization.md",
+        "skills/threejs-rendering-performance/scripts/frame-stats.mjs",
+        "skills/threejs-rendering-performance/scripts/webgpu-probe.mjs"
       ],
-      "rationale": "GPU attribution needs measured workloads, controlled switches and separate cold and warm runs."
+      "rationale": "Free-win WebGPU loading, shader deduplication, upload hygiene, batching, and VRAM optimization require measured traces, drop-in WebGPU runtime instrumentation, controlled ablations, zero-cold-compile gates, and executable frame/snapshot checks."
+    },
+    "threejs-rendering-audit": {
+      "classification": "tooling",
+      "evidence": [
+        "skills/threejs-rendering-audit/references/wgsl-tsl-and-shader-hazards.md",
+        "skills/threejs-rendering-audit/references/render-graph-and-bake-integrity.md",
+        "skills/threejs-rendering-audit/references/runtime-lifecycle-and-hygiene.md",
+        "skills/threejs-rendering-audit/scripts/audit-webgpu-tsl.mjs"
+      ],
+      "rationale": "Pre-ship WebGPU/TSL bug sweeps require explicit WGSL NaN/UB contracts, pass-ordering and nested-camera invariants, offline-bake validation, lifecycle hygiene rules, and a standalone static hazard scanner."
     }
   }
 }

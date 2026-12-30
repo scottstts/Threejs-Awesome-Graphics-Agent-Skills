@@ -78,9 +78,8 @@ Use triplanar projection on steep terrain, cliffs, rock outcrops, and organic fo
 import {
   texture,
   positionWorld,
-  normalWorld,
+  normalWorldGeometry,
   abs,
-  pow,
   vec3,
   float,
   normalize,
@@ -89,7 +88,9 @@ import {
 } from "three/tsl";
 
 const triWeights = Fn(([n]) => {
-  const w = pow(abs(n), vec3(6)); // sharpness 4-8 reduces blend smear on blocky rock
+  const a = abs(n);
+  const a2 = a.mul(a);
+  const w = a2.mul(a2).mul(a2); // sharpness 6 without negative-base pow
   return w.div(w.x.add(w.y).add(w.z));
 });
 
@@ -98,7 +99,7 @@ const triSample = (map, p, w) =>
     .add(texture(map, p.xz).mul(w.y))
     .add(texture(map, p.xy).mul(w.z));
 
-// Whiteout normal blend in world space
+// Whiteout normal blend in world space (read normalWorldGeometry, never normalWorld)
 const triNormal = (map, p, w, n, strength = 1) => {
   const tx = texture(map, p.zy).xyz.mul(2).sub(1);
   const ty = texture(map, p.xz).xyz.mul(2).sub(1);
@@ -112,12 +113,14 @@ const triNormal = (map, p, w, n, strength = 1) => {
 
 // Usage:
 // const p = positionWorld.mul(tilesPerMetre);
-// const w = triWeights(normalWorld); // flip normalWorld by faceDirection on double-sided materials
+// const ng = normalWorldGeometry; // flip by faceDirection on double-sided materials
+// const w = triWeights(ng);
 // material.colorNode = triSample(maps.basecolor, p, w).rgb;
 // material.roughnessNode = triSample(maps.roughness, p, w).r;
-// material.normalNode = transformNormalToView(triNormal(maps.normal, p, w, normalWorld, 1.0));
+// material.normalNode = transformNormalToView(triNormal(maps.normal, p, w, ng, 1.0));
 ```
 
+- **Normal-space invariants:** Always read `normalWorldGeometry` (never perturbed `normalWorld`, which creates a dependency cycle with `material.normalNode`). Never pass triplanar normal samples into UV tangent-space `normalMap()` or add raw decoded tangent normals directly to world `ng` (which biases every face toward `+Z`). When rotating or anisotropically scaling triplanar UVs (such as vertical wood grain), apply the same transform to normal samples and transpose the whiteout tangent axes to match. Gate fixed-axis `+Y` heightfield normals on closed solids to aligned faces (`ng.y > 0.9`).
 - **Displacement parity:** when displacing vertices from a height map, sample the height map with the **exact same** triplanar axes, `tilesPerMetre`, and offset as the shading maps so geometric cracks align with visual cracks (`$threejs-terrain-and-landscapes`).
 
 ## Eliminating repetition, arc-length UVs, and texel density
@@ -132,7 +135,9 @@ const triNormal = (map, p, w, n, strength = 1) => {
 
 - **Arc-length UVs:** compute `U` from cumulative path/profile arc length on sweeps, lofts, and lathes — never raw segment index — so textures do not stretch across unevenly spaced segments.
 - **Consistent texel density:** anchor `tilesPerMetre` to real physical dimensions (`~75 mm` brick courses, `0.4–0.9 m` paving slabs, true wood grain width) and keep density continuous across adjacent walls, trims, and mouldings.
-- **Specular AA:** add normal-derivative variance (`fwidth(normalWorld)`) into roughness alongside anisotropic filtering (`8–16x`) so gold carving, wet stone, and fine mouldings do not shimmer in motion (`$threejs-temporal-stability`).
+- **Specular AA & periodic moiré control:** add normal-derivative variance (`fwidth(N)` on the **final** perturbed normal) into roughness alongside anisotropic filtering (`8–16x`) so gold carving, wet stone, and fine mouldings do not shimmer in motion (`$threejs-temporal-stability`). For periodic tiling textures (especially prime-count roof channels or tight fabric weaves inside power-of-2 mipmaps), attenuate normal relief and blend albedo/AO maps smoothly toward coarse mip averages across Euclidean pixel footprint before Nyquist, and replace periodic `i % 2` / `i % 4` per-element brightness cycles with aperiodic variation (such as golden-angle phase).
+- **Turned-vessel seam continuity:** on cylindrical or turned surfaces, sample circumferential procedural noise on periodic `(cos(U), sin(U))` rather than raw `uv().x` so no seam forms at `u = 0 / 1`, and wrap `U = fract(uv().x) * 2π` when inner walls offset `u` into higher integer bands.
+- **Physical wrapper & environment parity:** when wrapping a base material in `MeshPhysicalNodeMaterial` (clearcoat, sheen, iridescence), carry custom specular-IBL `emissiveNode` forward, recompute `specAA` and `envSpec` whenever overriding `roughnessNode` or `normalNode`, mask `clearcoatNode` to `0` over matte dirt/clay patches, and silence `scene.environment` with `material.envNode = vec3(0)` instead of relying on `envMapIntensity = 0` when `envMap` is unset (`$threejs-rendering-audit`).
 
 ## Realistic metals, whites, and thick transparent media
 

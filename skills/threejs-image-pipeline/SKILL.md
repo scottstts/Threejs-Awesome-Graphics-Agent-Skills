@@ -52,7 +52,7 @@ and jitter before subtracting depth or reprojecting between views.
 
 ## Routing boundary
 
-Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls.
+Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls, and `$threejs-rendering-audit` for pass-order, context-isolation, and WGSL/TSL correctness audits.
 
 Use this skill when multiple image-space systems must share buffers, ordering,
 guard bands, or output ownership. For a single effect go directly to `$threejs-lighting-and-gi`

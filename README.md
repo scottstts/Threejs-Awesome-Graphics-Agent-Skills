@@ -30,7 +30,10 @@ For an assembly, check [geometry and contact](skills/threejs-procedural-geometry
 [actuator reversals](skills/threejs-procedural-animation/scripts/stroke-plan.mjs)
 and [ground relief](skills/threejs-terrain-and-landscapes/scripts/contact-field.mjs).
 Compare [frame times](skills/threejs-rendering-performance/scripts/frame-stats.mjs)
-over the same route before and after each change.
+and [WebGPU runtime probe](skills/threejs-rendering-performance/scripts/webgpu-probe.mjs)
+snapshots over the same route before and after each change, and run the
+[WebGPU/TSL hygiene audit](skills/threejs-rendering-audit/scripts/audit-webgpu-tsl.mjs)
+before sign-off.
 
 The gallery stages each subject independently. Its lighting, supporting
 scenery and controls make the mechanism legible while the reusable code
@@ -41,7 +44,8 @@ stays with the owning skill.
 | Skill | Expertise |
 | --- | --- |
 | `threejs-scene-composition` | Entrance and first-turn staging, focal hierarchy, daylight queries and circulation checks. |
-| `threejs-rendering-performance` | GPU pass attribution, frame statistics, warm-up, resource budgets and recovery tests. |
+| `threejs-rendering-audit` | Pre-ship WebGPU/TSL bug sweeps: WGSL `NaN` and bloom-flash guards, normal/material traps, pass-order and layer-mask contracts, offline-bake integrity, runtime lifecycle hygiene, and static scanning. |
+| `threejs-rendering-performance` | Free-win WebGPU loading and FPS optimization: drop-in WebGPU runtime profiling, GPU pass attribution, frame pacing, shader deduplication, zero-cold-compile warm-up, `uniformArray`/`writeBuffer` hygiene, hybrid batching, TSL compaction, mobile/multi-zone scaling, and VRAM cleanup. |
 | `threejs-skill-router` | Decompose a visual target into the smallest relevant expert systems. |
 | `threejs-reference-reading` | Decode visual references into physical identities, construction methods, light evidence, style-decides-method rules, misreading prevention, and open design. |
 | `threejs-camera-direction` | Pinhole camera solving and real-world scale cues, authored lenses and shots, chase/side/orbit rigs, body-relative frames, handoffs, pointer look, floating origins. |

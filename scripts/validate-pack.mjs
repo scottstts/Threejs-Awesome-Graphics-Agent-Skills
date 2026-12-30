@@ -15,7 +15,7 @@ const officialPackageName = "threejs-awesome-graphics-agent-skills";
 const officialDisplayName = "Three.js Awesome Graphics Agent Skills";
 const officialRepositoryIdentity = "scottstts/Threejs-Awesome-Graphics-Agent-Skills";
 const developmentSourcePatterns = [
-  /\b(?:maple[’']?s[ -]?world|dracarys|stormwatch|mystique)\b/i,
+  /\b(?:maple[’']?s[ -]?world|dracarys|stormwatch|mystique|dyson[- ]?city)\b/i,
   /\bExponential\b(?=\s+(?:project|game|ship)|[/.])/,
   /procedural-bank/i,
   /ivory-kingdom/i,

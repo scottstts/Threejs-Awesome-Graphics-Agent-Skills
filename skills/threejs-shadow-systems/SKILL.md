@@ -52,6 +52,6 @@ for moving detail if rebuilding the sun map dominates GPU time.
 
 ## Routing boundary
 
-Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls.
+Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls, and `$threejs-rendering-audit` for pass-ordering, layer-mask, and shader-hazard audits.
 
 This skill owns light-space directional shadow coverage, cascades, clipmaps, bias, and caster update policies. Use `$threejs-lighting-and-gi` for sun direction coherence, sun-to-sky ratios, irradiance-probe GI, and reflections; `$threejs-screen-space-ambient-occlusion` for view-dependent contact AO (AO never replaces cast shadows); and `$threejs-temporal-stability` for general frame-to-frame motion audits.

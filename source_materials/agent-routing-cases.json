@@ -1006,6 +1006,53 @@
           ]
         }
       ]
+    },
+    {
+      "request": "Audit the last two commits for strict WebGPU/TSL rendering bugs: WGSL NaN bloom flashes, cyclic normalWorld reads, missing CubeCamera layers, shadow-before-culling pop-in, and async abort leaks.",
+      "routes": [
+        {
+          "skill": "threejs-rendering-audit",
+          "signals": [
+            "WGSL NaN and bloom black-flash hunting",
+            "cyclic normalWorld",
+            "shadow-before-culling order bugs",
+            "async abort, resize, and disposal leaks"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Do a free-win loading and FPS optimization sweep without losing visual quality or introducing mid-game cold compiles: fix uniformArray writeBuffer storms, deduplicate shaders, and drop dead post-bake VRAM.",
+      "routes": [
+        {
+          "skill": "threejs-rendering-performance",
+          "signals": [
+            "free-win loading and FPS optimization",
+            "uniformArray and writeBuffer storms",
+            "shader and pipeline compilation deduplication",
+            "VRAM and backing-store release"
+          ]
+        }
+      ]
+    },
+    {
+      "request": "Before shipping, sweep this WebGPU scene for strict shader or offline-bake bugs and cut boot and frame-time waste without altering visuals.",
+      "routes": [
+        {
+          "skill": "threejs-rendering-audit",
+          "signals": [
+            "pre-ship or post-commit rendering codebase audits",
+            "offline-bake signature validation"
+          ]
+        },
+        {
+          "skill": "threejs-rendering-performance",
+          "signals": [
+            "free-win loading and FPS optimization",
+            "zero-cold-compile warm-up"
+          ]
+        }
+      ]
     }
   ],
   "boundaries": [
@@ -1028,7 +1075,8 @@
         "$threejs-bloom",
         "$threejs-reference-reading",
         "$threejs-scene-composition",
-        "$threejs-rendering-performance"
+        "$threejs-rendering-performance",
+        "$threejs-rendering-audit"
       ]
     },
     {
@@ -1073,7 +1121,8 @@
         "$threejs-procedural-fields",
         "$threejs-procedural-planets",
         "$threejs-parallax-occlusion-mapping",
-        "$threejs-temporal-surfaces"
+        "$threejs-temporal-surfaces",
+        "$threejs-rendering-audit"
       ]
     },
     {
@@ -1161,7 +1210,8 @@
         "$threejs-lighting-and-gi",
         "$threejs-screen-space-ambient-occlusion",
         "$threejs-temporal-stability",
-        "$threejs-rendering-performance"
+        "$threejs-rendering-performance",
+        "$threejs-rendering-audit"
       ]
     },
     {
@@ -1169,7 +1219,8 @@
       "mustMention": [
         "$threejs-lighting-and-gi",
         "$threejs-spectral-ocean",
-        "$threejs-image-pipeline"
+        "$threejs-image-pipeline",
+        "$threejs-rendering-audit"
       ]
     },
     {
@@ -1180,7 +1231,8 @@
         "$threejs-bloom",
         "$threejs-exposure-color-grading",
         "$threejs-temporal-stability",
-        "$threejs-rendering-performance"
+        "$threejs-rendering-performance",
+        "$threejs-rendering-audit"
       ]
     },
     {
@@ -1218,7 +1270,8 @@
       "skill": "threejs-visual-validation",
       "mustMention": [
         "$threejs-scene-composition",
-        "$threejs-rendering-performance"
+        "$threejs-rendering-performance",
+        "$threejs-rendering-audit"
       ]
     },
     {
@@ -1228,7 +1281,19 @@
         "$threejs-temporal-stability",
         "$threejs-shadow-systems",
         "$threejs-lighting-and-gi",
-        "$threejs-visual-validation"
+        "$threejs-visual-validation",
+        "$threejs-rendering-audit"
+      ]
+    },
+    {
+      "skill": "threejs-rendering-audit",
+      "mustMention": [
+        "$threejs-rendering-performance",
+        "$threejs-visual-validation",
+        "$threejs-image-pipeline",
+        "$threejs-procedural-materials",
+        "$threejs-shadow-systems",
+        "$threejs-lighting-and-gi"
       ]
     }
   ]

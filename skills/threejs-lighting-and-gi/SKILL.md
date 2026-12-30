@@ -71,7 +71,7 @@ separately. A visibility connection alone cannot justify illuminating a room.
 
 ## Routing boundary
 
-Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls.
+Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls, and `$threejs-rendering-audit` for pass-order, layer-mask, and offline-bake integrity audits.
 
 Use `$threejs-scene-composition` for spatial staging, first-turn views and circulation.
 

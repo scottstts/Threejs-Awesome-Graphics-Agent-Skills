@@ -67,6 +67,8 @@ opaque depth + normalView prePass
 ```
 
 - **Single tone-map invariant:** when `pipeline.outputColorTransform = true`, `outputNode` is scene-referred and tone mapping runs automatically after it. When adding display-referred grading or lens traits after tone mapping, set `pipeline.outputColorTransform = false` and call `renderOutput(...)` once.
+- **Avoid mid-pass MSAA depth copies:** Reading `viewportDepthTexture` / `copyFramebufferToTexture` mid-way through a `4×` MSAA HDR pass ends the render pass, forces a full MSAA resolve/store/copy/reload, and breaks Hi-Z fast-depth on discrete IMR GPUs. Gate depth-reading transparents strictly when visible (never trigger copies inside rooms that do not need them), or source depth from a single dedicated pre-pass.
+- **Post-tonemap `RGBA8` SMAA 1× over linear-HDR `4×` MSAA:** Because `4×` MSAA resolves in linear HDR before tone mapping, `20:1–100:1` sunlit/sky silhouettes and alpha-tested cutouts (`alphaTest`) can still snap after AgX/ACES compression. Layering post-tonemap SMAA 1× in perceptual sRGB `[0..1]` space using `UnsignedByteType` (`RGBA8`, `depthBuffer: false`) targets suppresses residual edge shimmer at low bandwidth without temporal smear; bypass SMAA on diagnostic passes and pre-decode its embedded area/search LUTs during boot so live frames trigger zero late texture allocations.
 - This graph uses 4× MSAA. Compare edge coverage, temporal stability and attachment cost for the target backend.
 - Measure lookup reach, include the filter radius and reserve overscan where justified. Check the crop and out-of-frame fallback with `$threejs-temporal-stability`.
 

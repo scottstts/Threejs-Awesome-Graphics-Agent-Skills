@@ -312,6 +312,15 @@ Evaluate the shadow filter, then select `1` outside the level's projected
 XYZ range. This keeps the comparison sample in
 uniform control flow while preventing out-of-bounds projection from shadowing.
 
+When WebGPU explicit-mip comparison (`textureSampleCompareLevel`) is available,
+you can evaluate a **live camera-centered radial cross-fade** (`fadeOuter + step <= 0.96 * halfWidth`)
+strictly inside each committed texel-snapped box: only pixels inside the
+transition ring sample the secondary level, so background recentering produces
+zero visible cascade snap. During fast camera flights (such as room-to-exterior
+transitions), pause local clipmap recentering while a static whole-scene base
+layer covers the hull so flight frames do not stall on per-frame `4096²`
+re-renders.
+
 ## 9. Scale normal bias by texel size
 
 Record the directional light’s bias values before cloning.

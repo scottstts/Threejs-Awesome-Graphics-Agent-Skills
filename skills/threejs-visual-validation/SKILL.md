@@ -69,7 +69,7 @@ plausibility and readability in the actual moving image.
 
 ## Routing boundary
 
-Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls.
+Use `$threejs-rendering-performance` for GPU attribution, memory budgets and first-use stalls, and `$threejs-rendering-audit` for static WGSL/TSL hazard checks, pass-order/layer-mask bugs, offline-bake mismatches, and runtime resource hygiene.
 
 Use `$threejs-scene-composition` for spatial staging, first-turn views and circulation.
 

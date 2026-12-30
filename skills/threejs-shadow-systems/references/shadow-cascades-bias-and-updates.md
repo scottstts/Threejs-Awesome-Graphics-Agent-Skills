@@ -63,9 +63,9 @@ Calibration procedure:
 1. **Fit near/far tightly to actual casters:** shrink the shadow camera depth range around casters that can actually shadow visible receivers (`lightMargin` only as deep as tall off-screen occluders require).
 2. **Start both biases at `0`:** inspect the worst grazing surface (large flat floor/wall at low sun angle) for self-shadowing acne.
 3. **Raise `normalBias` first:** `normalBias` offsets lookups along the surface normal in world units, clearing grazing acne with far less contact detachment than depth bias. Scale `normalBias` proportionally with each cascade's world texel width.
-4. **Verify thin-contact peter-panning:** inspect thin posts, balustrade rails, wheels, and tree trunks where they meet the ground; lower bias or tighten depth range if any shadow gap opens, and seat trunks/posts solidly into their support.
-5. **Verify small-relief shadows:** if architectural mouldings, carved panels, or cliff fractures cast no shadow, compare their relief depth against `worldTexelWidth + normalBias`. Tighten the near cascade's `maxFar`/width or add a local hero shadow map — never blur a coarse map to hide blocky texels.
-6. **Physical penumbra softness:** size PCF filter radius to approximate the sun's `~0.53°` angular diameter (penumbra growing with occluder distance) or the physical size of a practical lamp.
+4. **Verify thin-contact peter-panning and avoid double-counted bias:** inspect thin posts, balustrade rails, wheels, small tabletop props, and tree trunks where they meet their support. Do not stack scalar `normalBias` on top of per-tap receiver-plane depth bias (RPDB); compute anisotropic per-tap RPDB from exact light-space derivatives `(dz/du, dz/dv)` using each axis's actual world texel width (`tu`, `tv`). For FP16 radial/local shadow atlases, store `1 / max(d, near)` rather than `1 / (1 + d)` to retain uniform relative precision (`~0.05% · d`) near lamps.
+5. **Verify small-relief shadows and sub-texel contacts:** if architectural mouldings, carved panels, or cliff fractures cast no shadow, compare their relief depth against `worldTexelWidth + normalBias`. Tighten the near cascade's `maxFar`/width or add a local hero shadow map — never blur a coarse map to hide blocky texels. When whole-scene map texels (`4–7 mm`) physically exceed small-prop base chamfers, layer a short-range (`0–4 cm`) screen-space contact shadow march against full-resolution depth strictly on close sunlit opaque pixels inside `scenePass` (bypassing probe and reflection passes).
+6. **Physical penumbra softness and grazing-angle aliasing:** replace axis-aligned `3×3` PCF grids with rotated Golden-Angle Vogel disks of hardware bilinear compares (`Depth16Unorm` + `textureSampleCompareLevel`) to eliminate diagonal staircasing. On steep curved grazing surfaces (`|slope| > 1.6`) where isotropic filters still scallop along a texel column, stretch an anisotropic grazing filter along the zero-depth-slope tangent `T = (-slopeV, slopeU) / |slope|` (`dz/dT = 0`) while keeping the slope axis tight.
 
 ## Static versus dynamic caster update policy
 
@@ -73,7 +73,9 @@ Calibration procedure:
 | --- | --- | --- |
 | Static architecture, cliffs, terrain | Render once after build (`renderer.shadowMap.autoUpdate = false`, trigger `needsUpdate = true` on change) | Re-rendering static shadow maps unnecessarily when budget is tight |
 | Wind-blown vegetation, characters, vehicles, animated doors | Refresh affected visible footprints at presentation rate when motion is resolvable | Reusing stale shadows where contact or silhouettes visibly slide |
-| Mixed static + dynamic scenes | Separate static/dynamic shadow layers or measure full refresh cost before introducing a cache | Freezing dynamic casters indefinitely in coarse cascades |
+| Mixed static + dynamic scenes | Split a static high-res map (`autoUpdate = false`) from a compact texel-snapped live map covering only dynamic actors/props, combined in `shadowNode` with an edge fade | Redrawing hundreds of thousands of static triangles every frame or freezing dynamic casters indefinitely |
+
+- **Shadows-before-mesh-culling frame order:** Always update cached and live shadow maps **before** main-camera frustum or portal mesh culling sets `mesh.visible = false` (or restore culled visibility before shadow passes and force listed casters visible inside `try/finally`). Otherwise off-frustum casters are baked missing and pop into view on a later hysteresis step (`$threejs-rendering-audit`).
 
 ## Single-sun agreement and test-plane isolation
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Rendering Audit"
+  short_description: "Audit WebGPU/TSL scenes for strict bugs and hygiene"
+  default_prompt: "Use $threejs-rendering-audit to sweep this Three.js WebGPU codebase for WGSL NaN hazards, TSL material bugs, pass-order or layer-mask leaks, offline-bake mismatches, and runtime lifecycle leaks without changing intended design."

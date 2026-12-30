@@ -33,4 +33,7 @@ Read [references/gtao-bent-normal-pipeline.md](references/gtao-bent-normal-pipel
 
 ## Routing boundary
 
+Use `$threejs-rendering-audit` for static WGSL/TSL hazard checks and AO prepass
+exemption audits.
+
 This skill owns small-scale contact GTAO, bent normals, bilateral denoising, horizon-safe distance fading, and indirect-only AO application. Use `$threejs-lighting-and-gi` for room/alcove-scale occluded indirect light (`LightProbeGrid`) and reflections; `$threejs-spectral-ocean` for water-side horizon barcode checks; `$threejs-temporal-stability` for motion-grain audits; and `$threejs-image-pipeline` only when depth/normal buffers or pass order must be coordinated across multiple image-space systems.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Three.js Rendering Performance"
-  short_description: "Measure stalls, GPU cost, memory and first-use hitches"
-  default_prompt: "Use $threejs-rendering-performance to isolate a slow view, separate first-use compilation from steady GPU cost and verify a measured change at equal visual quality."
+  short_description: "Free-win WebGPU loading, FPS, memory and stall tuning"
+  default_prompt: "Use $threejs-rendering-performance to profile boot and runtime bottlenecks, apply zero-visual-loss WebGPU compilation, upload, batching, and shader optimizations, and verify speedups at equal visual quality."
